@@ -53,7 +53,7 @@ The project examines whether AlphaZero-style self-play-trained Reversi agents ex
    **Why read:** Prior Othello-specific work comparing self-play and learning against a fixed opponent. Reviewed in [Paper 5](lit-reviews/paper-5-vanderree-2013.md): each run trains on one source of games, with no search and no failure analysis, so mixed-opponent training and its transfer remain open.
 
 ### Additional related direction
-- Czempin & Gleave (2022), **Reducing Exploitability with Population Based Training**. ICML AdvML workshop. https://arxiv.org/abs/2208.05083. Reviewed in [Paper 6](lit-reviews/paper-6-czempin-2022.md): the exploitability framing for the Greedy result, and the population defence as a Phase 2 contrast to fixed hand-written opponents.
+- Czempin & Gleave (2022), **Reducing Exploitability with Population Based Training**. ICML AdvML workshop. https://arxiv.org/abs/2208.05083. Reviewed in [Paper 6](lit-reviews/paper-6-czempin-2022.md): the exploitability framing for the Greedy result, and the population defense as a Phase 2 contrast to fixed hand-written opponents.
 
 ## Scope and claims
 - Othello is substantially smaller than Go, but supports inexpensive controlled experiments, strong reference engines, and detailed failure analysis.

@@ -11,7 +11,7 @@ against the random-playout search, the held-out opponent that finds the same hol
 with no knowledge of Greedy and on different boards.
 
 The checkpoints trained without any searched rows sit at zero on the axis and are
-drawn as a grey band, since on the held-out row they spread from 21 to 39 and no
+drawn as a gray band, since on the held-out row they spread from 21 to 39 and no
 single checkpoint of 200 games separates a trained group from them; the exact
 one-move check on the untrained control, which removes the wipeouts without
 training, is the dashed reference line.
@@ -47,7 +47,7 @@ GRID = "#e6e5e1"
 BAND = "#e3e2de"
 
 # One hue per route, in a fixed order; the three validate as a set on a scatter.
-ROUTE_COLOUR = {
+ROUTE_COLOR = {
     "games": "#2a78d6",  # more external games
     "weight": "#eb6834",  # a weight on the searched rows
     "both": "#1baf7a",  # both at once
@@ -273,13 +273,13 @@ def draw_panel(
             ax.plot(
                 [cx, p["x"]],
                 [cy, p[key]],
-                color=ROUTE_COLOUR[p["route"]],
+                color=ROUTE_COLOR[p["route"]],
                 linewidth=1.2,
                 alpha=0.55,
                 zorder=2,
             )
     for p in points:
-        c = ROUTE_COLOUR[p["route"]]
+        c = ROUTE_COLOR[p["route"]]
         ax.plot(
             p["x"],
             p[key],
@@ -403,7 +403,7 @@ def main() -> None:
             [],
             [],
             marker="o",
-            color=ROUTE_COLOUR[r],
+            color=ROUTE_COLOR[r],
             markersize=7,
             linestyle="none",
             label=ROUTE_LABEL[r],

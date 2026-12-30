@@ -214,7 +214,7 @@ def write_tournament(
 # The same tournament, with the pairings spread across processes
 # ---------------------------------------------------------------------------
 #
-# The pairings of a round robin are independent, so they parallelise perfectly.
+# The pairings of a round robin are independent, so they parallelize perfectly.
 # Each process builds its own agents from an ``EntrantSpec`` and loads its own
 # copy of any network, so there is no shared state and nothing to deadlock on.
 #

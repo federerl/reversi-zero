@@ -18,7 +18,7 @@ is exactly the kind of event that leaves half-written files.
 **Every individual write is atomic too** -- to a temporary name, then renamed --
 so a file never exists under its real name with partial contents.
 
-**What gets saved beyond the weights.** The optimiser state is the piece people
+**What gets saved beyond the weights.** The optimizer state is the piece people
 forget: AdamW keeps a running estimate per parameter, and resuming without it
 means the first few hundred steps after every restart are taken with the wrong
 step sizes. The step counter matters for the same reason -- it is what the
@@ -269,8 +269,8 @@ class CheckpointManager:
         if version < FORMAT_VERSION:
             log.warning(
                 "%s is format version %d (pre-resume). Its weights can be loaded, "
-                "but it carries no optimiser or RNG state, so a resume from it will "
-                "restart the optimiser.",
+                "but it carries no optimizer or RNG state, so a resume from it will "
+                "restart the optimizer.",
                 path.name,
                 version,
             )

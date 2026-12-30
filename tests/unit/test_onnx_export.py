@@ -109,7 +109,7 @@ def test_one_position_is_scored_the_same_alone_as_in_a_batch(
     """Batching must not change an answer.
 
     It would be an easy thing to break -- a batch norm left in training mode
-    normalises across the batch, so a position's score would depend on which
+    normalizes across the batch, so a position's score would depend on which
     other positions happened to be searched with it.
     """
     import onnxruntime as ort
@@ -153,7 +153,7 @@ def test_the_export_is_one_self_contained_file(model_path: Path, tmp_path: Path)
     torch's newer exporter writes tensors to a sibling `.onnx.data` when it
     judges them large enough, and the `.onnx` then refers to it by name. The
     browser cannot follow that reference -- it fails with "Module.MountedFiles is
-    not available" -- and because the behaviour depends on the torch version, it
+    not available" -- and because the behavior depends on the torch version, it
     embedded on the machine this was written on and split on CI.
     """
     from reversi.nn.onnx import _has_external_data

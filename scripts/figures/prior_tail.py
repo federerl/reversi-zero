@@ -6,11 +6,11 @@ for Greedy that takes every disc. At each one the probe records the prior the
 policy head gives that wiping reply at the position one ply later, with Greedy to
 move. The search spends simulations in proportion to the prior, so a reply with a
 prior under 5% is one a 50-simulation search rarely looks at: that share is the
-tail of the blind spot, and the median prior is its centre.
+tail of the blind spot, and the median prior is its center.
 
 This figure puts both against the axis the chain figure uses, the number of fatal
 searched opponent rows a run delivered times the weight on them in the policy loss.
-The checkpoints trained without searched rows sit at zero and are drawn as a grey
+The checkpoints trained without searched rows sit at zero and are drawn as a gray
 band. The tail closes from 65% to about 10% by a weighted count of 320 and stops
 there; the median keeps rising, a little, past it.
 
@@ -36,7 +36,7 @@ from chain import (
     INK,
     INK_2,
     INK_3,
-    ROUTE_COLOUR,
+    ROUTE_COLOR,
     ROUTE_LABEL,
     SURFACE,
     fatal_rows,
@@ -156,7 +156,7 @@ def draw_panel(
             ax.plot(
                 [cx, p["x"]],
                 [cy, p[key]],
-                color=ROUTE_COLOUR[p["route"]],
+                color=ROUTE_COLOR[p["route"]],
                 linewidth=1.2,
                 alpha=0.55,
                 zorder=2,
@@ -167,7 +167,7 @@ def draw_panel(
             p[key],
             marker="o",
             markersize=7.5,
-            markerfacecolor=ROUTE_COLOUR[p["route"]],
+            markerfacecolor=ROUTE_COLOR[p["route"]],
             markeredgecolor=SURFACE,
             markeredgewidth=1.2,
             linestyle="none",
@@ -229,7 +229,7 @@ def main() -> None:
         points,
         "median",
         reference["median"],
-        title="The centre: the median prior on the wiping reply",
+        title="The center: the median prior on the wiping reply",
         ylabel="prior, median over the 63 positions",
         label_offsets={
             "120 games": (9, 0),
@@ -258,7 +258,7 @@ def main() -> None:
             [],
             marker="o",
             markersize=7,
-            markerfacecolor=ROUTE_COLOUR[r],
+            markerfacecolor=ROUTE_COLOR[r],
             markeredgecolor=SURFACE,
             linestyle="none",
             label=ROUTE_LABEL[r],

@@ -179,9 +179,9 @@ That sounds like a detail. It is not. The tree search flips this sign at every
 level as it passes values back up the tree, and if the convention is
 inconsistent anywhere, the search confidently prefers losing moves. It does not
 crash and the loss curve looks fine. One convention everywhere, no exceptions,
-is the defence. This is **contract C2**.
+is the defense. This is **contract C2**.
 
-Note also that colours are *stored* as colours — `black` is always black's
+Note also that colors are *stored* as colors — `black` is always black's
 discs. The "current player's view" is produced later, in one place, where the
 neural network's input is built. Keeping that conversion in a single location is
 the point.
@@ -270,7 +270,7 @@ not adjacent on the board. Every sideways shift has to drop the discs already
 against that edge first.
 
 **"What would you do differently with more time?"**
-Profile before optimising further. Right now the engine is fast enough that it
+Profile before optimizing further. Right now the engine is fast enough that it
 is unlikely to be the bottleneck — the tree search and the neural network will
-dominate. The plan is to measure on day 8 and only optimise what the measurement
+dominate. The plan is to measure on day 8 and only optimize what the measurement
 points at.

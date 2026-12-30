@@ -178,7 +178,7 @@ def test_the_trained_agent_plays_legal_moves_and_is_deterministic() -> None:
 # ---------------------------------------------------------------------------
 
 
-class ColourRecorder:
+class ColorRecorder:
     """Plays randomly, and counts how many games it started as black.
 
     Being asked to move in the *opening* position is exactly what it means to be
@@ -202,10 +202,10 @@ class ColourRecorder:
 def test_a_match_gives_each_agent_black_exactly_half_the_time() -> None:
     """Black moves first, and that is worth something.
 
-    An unequal split measures the colour as much as it measures the agent -- and
+    An unequal split measures the color as much as it measures the agent -- and
     it would do so invisibly, since the totals still add up.
     """
-    recorder = ColourRecorder()
+    recorder = ColorRecorder()
     result = play_match(recorder, RandomAgent(), games=20, board_size=8, seed=1)
 
     assert recorder.games_as_black == 10, "exactly half the games, as black"
@@ -215,7 +215,7 @@ def test_a_match_gives_each_agent_black_exactly_half_the_time() -> None:
     assert result.draws_as_black + result.draws_as_white == result.draws
 
 
-def test_the_colour_split_is_reported_separately() -> None:
+def test_the_color_split_is_reported_separately() -> None:
     """An agent winning 90% as black and 40% as white has learned an opening,
     not Reversi. The split is what makes that visible."""
     result = play_match(GreedyAgent(), RandomAgent(), games=40, board_size=8, seed=3)

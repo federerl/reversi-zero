@@ -1,12 +1,12 @@
 """Turning a training checkpoint into something the web app can serve.
 
-A training checkpoint carries the optimiser state, the RNG state, the replay
+A training checkpoint carries the optimizer state, the RNG state, the replay
 manifest hash, the git commit, the environment -- everything needed to *resume*.
 An export carries only what is needed to *play*: the weights and the architecture
 that shapes them.
 
 **Why that separation is worth a module.** A training checkpoint here is about
-9 MB, most of it optimiser state that is meaningless outside the run that made
+9 MB, most of it optimizer state that is meaningless outside the run that made
 it. An export is under 2 MB and is a plain artifact: no run directory, no
 lineage, nothing that only makes sense in context. That is what gets attached to
 a release and downloaded by anyone who wants to play against the agent.

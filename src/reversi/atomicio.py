@@ -31,7 +31,7 @@ def atomic_write_text(path: Path, text: str, *, encoding: str = "utf-8") -> None
 
 
 def atomic_write_json(path: Path, payload: Any, *, indent: int = 2) -> None:
-    """Serialise ``payload`` as JSON and write it atomically."""
+    """Serialize ``payload`` as JSON and write it atomically."""
     text = json.dumps(payload, indent=indent, sort_keys=True, default=str) + "\n"
     atomic_write_text(path, text)
 
@@ -42,7 +42,7 @@ def atomic_write_with(path: Path, writer: Callable[[Path], object]) -> None:
     ``writer`` may return anything (``Path.write_bytes`` returns an ``int``); the
     return value is ignored.
 
-    Use this for binary formats with their own serialiser (``torch.save``,
+    Use this for binary formats with their own serializer (``torch.save``,
     ``numpy.savez_compressed``) that need a path rather than a buffer.
     """
     _atomic(path, writer)

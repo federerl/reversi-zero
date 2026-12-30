@@ -7,7 +7,7 @@ than it was when it started -- measured by playing, not by looking at a loss.
 
 It runs the real `smoke4x4` profile end to end -- twelve generations of self-play
 and training, about eight minutes on a laptop CPU -- and then plays 200
-colour-balanced games against each opponent.
+color-balanced games against each opponent.
 
 **If this fails, nothing downstream is trustworthy.** A rules bug, an inverted
 value sign, a policy target that does not mean what the trainer thinks it means:
@@ -33,8 +33,8 @@ means much here.
 ``tests/unit/test_solved_4x4.py`` -- the whole game is 3,306 positions. So a
 trained agent scoring near 100% as white and lower as black is not lopsided, it
 is correct: as black it is playing a theoretically lost game and can only win
-when its opponent errs. An agent that scored *equally* with both colours on this
-board would be the surprising one, and the colour test below is set accordingly.
+when its opponent errs. An agent that scored *equally* with both colors on this
+board would be the surprising one, and the color test below is set accordingly.
 """
 
 from __future__ import annotations
@@ -147,12 +147,12 @@ def test_the_training_fits_the_time_budget(trained: TrainedRun) -> None:
 # ===========================================================================
 
 
-def test_the_agent_wins_with_both_colours(trained: TrainedRun) -> None:
-    """A large colour gap would mean an opening was learned rather than the game.
+def test_the_agent_wins_with_both_colors(trained: TrainedRun) -> None:
+    """A large color gap would mean an opening was learned rather than the game.
 
     Some gap is expected and correct: white wins 4x4 with perfect play, so black
     is defending a lost position. The floor is therefore set well below the
-    headline bar -- the point is to catch a *collapse* with one colour, not to
+    headline bar -- the point is to catch a *collapse* with one color, not to
     demand symmetry the game itself does not have.
     """
     result = _match(trained, RandomAgent())

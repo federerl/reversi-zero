@@ -21,7 +21,7 @@ Used in: section 2.
 
 **Browne, C. B., Powley, E., Whitehouse, D., Lucas, S. M., Cowling, P. I., Rohlfshagen, P., Tavener, S., Perez, D., Samothrakis, S., & Colton, S. (2012). "A Survey of Monte Carlo Tree Search Methods." *IEEE Transactions on Computational Intelligence and AI in Games* 4(1), 1–43.**
 DOI [10.1109/TCIAIG.2012.2186810](https://doi.org/10.1109/TCIAIG.2012.2186810)
-The survey; its section on MCTS enhancements is where the solver and first-play-urgency ideas are catalogued.
+The survey; its section on MCTS enhancements is where the solver and first-play-urgency ideas are cataloged.
 Used in: section 2, section 8 (the residue of the check is a first-play-urgency effect).
 
 **Winands, M. H. M., Björnsson, Y., & Saito, J.-T. (2008). "Monte-Carlo Tree Search Solver." In *Computers and Games* (CG 2008), LNCS 5131, pp. 25–36. Springer.**
@@ -59,7 +59,7 @@ Used in: sections 1, 3, 10.
 
 **Tseng, T., McLean, E., Pelrine, K., Wang, T. T., & Gleave, A. (2025). "Can Go AIs Be Adversarially Robust?" *Proceedings of the AAAI Conference on Artificial Intelligence* 39(26), 27662–27670.**
 DOI [10.1609/aaai.v39i26.34980](https://doi.org/10.1609/aaai.v39i26.34980), preprint [arXiv:2406.12843](https://arxiv.org/abs/2406.12843)
-Three defences, none of which survives an adaptive attacker. The "fixed opponents are not adaptive adversaries" limit. Review: [paper 2](lit-reviews/paper-2-tseng-2025.md).
+Three defenses, none of which survives an adaptive attacker. The "fixed opponents are not adaptive adversaries" limit. Review: [paper 2](lit-reviews/paper-2-tseng-2025.md).
 Used in: sections 3, 10.
 
 **Lan, L.-C., Zhang, H., Wu, T.-R., Tsai, M.-Y., Wu, I.-C., & Hsieh, C.-J. (2022). "Are AlphaZero-like Agents Robust to Adversarial Perturbations?" In *Advances in Neural Information Processing Systems* 35 (NeurIPS 2022).**
@@ -134,4 +134,4 @@ Used in: section 4.3.
 ## Not yet found, and wanted
 
 - A published source for **first-play urgency** as the engines implement it. Leela Zero and Leela Chess Zero document it in their repositories, not in a paper; Browne et al. 2012 is the nearest citable survey. The report should cite the engine documentation by URL and say that no paper defines the 0.25.
-- A source for the **"usually favourable state with one refuting reply"** pattern outside this project: a second game with a documented one-move tactical blind spot in a learned evaluator. None has been located; its absence is what makes the Phase 2 second-game item worth running.
+- A source for the **"usually favorable state with one refuting reply"** pattern outside this project: a second game with a documented one-move tactical blind spot in a learned evaluator. None has been located; its absence is what makes the Phase 2 second-game item worth running.

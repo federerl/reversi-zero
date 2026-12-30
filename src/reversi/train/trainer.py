@@ -1,4 +1,4 @@
-"""One optimisation step, and the bookkeeping around it.
+"""One optimization step, and the bookkeeping around it.
 
 Nothing here is unusual -- it is a standard supervised training step. The parts
 worth knowing about:
@@ -10,14 +10,14 @@ generation of progress. Clipping the total gradient size caps the damage any
 single batch can do, at the cost of slowing down the rare batch that really did
 deserve a big step.
 
-**Weight decay is on the optimiser, not in the loss.** The plan writes the
+**Weight decay is on the optimizer, not in the loss.** The plan writes the
 objective as including an L2 penalty on the weights, and that is what
 ``weight_decay`` does -- torch applies it as part of the update. Writing it into
 the loss as well would apply it twice.
 
 **SGD for the long run, AdamW for the short ones.** AdamW converges faster from a
 cold start, which is what you want when iterating on a ten-minute pipeline test.
-SGD with momentum generalises slightly better and is what the AlphaZero lineage
+SGD with momentum generalizes slightly better and is what the AlphaZero lineage
 uses, which matters more when the run is eight hours and the result is the
 headline number. The config picks per profile.
 """
@@ -44,7 +44,7 @@ log = logging.getLogger(__name__)
 
 
 class Trainer:
-    """Owns the optimiser and the step counter for one run."""
+    """Owns the optimizer and the step counter for one run."""
 
     def __init__(
         self,
@@ -155,7 +155,7 @@ class Trainer:
     def state_dict(self) -> dict[str, Any]:
         """Everything needed to carry on exactly where this left off.
 
-        Used by the checkpoint manager on day 7. The optimiser state is the part
+        Used by the checkpoint manager on day 7. The optimizer state is the part
         people forget: AdamW keeps a running estimate per parameter, and resuming
         without it means the first few hundred steps after a restart are taken
         with the wrong step sizes.

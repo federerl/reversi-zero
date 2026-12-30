@@ -36,7 +36,7 @@ def test_run_ids_sort_chronologically() -> None:
 def test_init_run_writes_every_required_artifact(run_root: Path, smoke_config: Config) -> None:
     paths = init_run(smoke_config, argv=["reversi", "train", "-c", "configs/smoke4x4.yaml"])
 
-    assert paths.root.is_relative_to(run_root), "RZ_RUN_ROOT must be honoured"
+    assert paths.root.is_relative_to(run_root), "RZ_RUN_ROOT must be honored"
     for name in REQUIRED_FILES:
         assert (paths.root / name).is_file(), f"missing {name}"
     for name in REQUIRED_DIRS:
@@ -96,7 +96,7 @@ def test_git_json_identifies_the_code(run_root: Path, smoke_config: Config) -> N
     assert git["diff_sha256"]
 
 
-def test_environment_info_is_json_serialisable() -> None:
+def test_environment_info_is_json_serializable() -> None:
     json.dumps(environment_info(), default=str)
 
 

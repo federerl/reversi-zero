@@ -33,7 +33,7 @@ counts are untouched. So `π(g·s) = g·π(s)` and `v(g·s) = v(s)` for all eigh
 
 ## The subtlety worth writing down
 
-**Only four of the eight stabilise the standard opening position.**
+**Only four of the eight stabilize the standard opening position.**
 
 The four starting discs sit on a 2×2 diagonal arrangement. Rotating by 90°
 produces the *other* diagonal — a position that is perfectly legal Othello and
@@ -53,13 +53,13 @@ true because the rules commute with `g`, not because `g·s` is reachable. The
 network is learning a function of a board, and the function genuinely has this
 symmetry everywhere on its domain — including on positions no game will reach.
 
-Using only the four that stabilise the opening would halve the multiplier to buy
+Using only the four that stabilize the opening would halve the multiplier to buy
 a distributional purity that has no measured value. And there is a plausible
 argument the other way: positions off the reachable manifold are still positions
-where the same tactics apply, so learning them may generalise rather than waste
+where the same tactics apply, so learning them may generalize rather than waste
 capacity.
 
-**This is a judgement call, not a proof.** It is written down because a reader
+**This is a judgment call, not a proof.** It is written down because a reader
 should know it was made deliberately rather than overlooked, and because if the
 agent ever behaves oddly in a way that smells distributional, this is one of the
 first things to test — restrict to four and compare.
@@ -97,6 +97,6 @@ the test suite.
 ## Revisit if
 
 * A distributional problem is suspected. The experiment is cheap: restrict to the
-  four opening-stabilising symmetries, retrain, compare ratings.
-* The starting position becomes configurable. The stabiliser subgroup depends on
+  four opening-stabilizing symmetries, retrain, compare ratings.
+* The starting position becomes configurable. The stabilizer subgroup depends on
   it, and the "only four" observation above would need recomputing.

@@ -8,7 +8,7 @@ This paper compares three ways of producing the training games for an Othello ag
 
 ## Key Findings
 
-Agents train for 2,000,000 games and are tested on 236 four-ply openings with both colours.
+Agents train for 2,000,000 games and are tested on 236 four-ply openings with both colors.
 
 - Q-learning and Sarsa score highest against the opponent they trained against (0.87 against BENCH after training on BENCH, compared with 0.72 from self-play) and lose that advantage against a different one: training on HEUR gives 0.58 against BENCH, below self-play.
 - TD-learning, which learns state values rather than action values, learns best from self-play and gains little or nothing from a fixed opponent.

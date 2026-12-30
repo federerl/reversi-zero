@@ -143,7 +143,7 @@ def main() -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "protocol": "research/eval-protocol-frozen.json: 200 games per pairing, "
-            "50 simulations, 4-ply openings played with both colours, seed 20261025",
+            "50 simulations, 4-ply openings played with both colors, seed 20261025",
             "rows": {row: list(opponents) for row, opponents in ROWS},
             "pairings": table,
         }

@@ -26,7 +26,7 @@
 # The plan's original 2500 games at 300 simulations would take **2.5 hours per
 # generation** on this hardware -- about three generations per overnight session,
 # which is not enough to show a rating curve. That figure was written for a
-# data-centre GPU; this is a laptop.
+# data-center GPU; this is a laptop.
 #
 # So the trade is made explicitly: 200 simulations and 600 games. Measured on the
 # first real run that is a **12.2 minute** generation, not the 25 estimated here
@@ -64,7 +64,7 @@ replay:
 train:
   steps_per_generation: 800
   batch_size: 1024
-  optimizer: sgd              # better generalisation than AdamW at this scale
+  optimizer: sgd              # better generalization than AdamW at this scale
   lr: 0.02
   momentum: 0.9
   weight_decay: 0.0001

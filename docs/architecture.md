@@ -86,7 +86,7 @@ mapping in the engine, the feature encoder, the symmetry permutations, the API
 JSON and the board on screen. `encode(state)` returns `[own, opp, legal_mask]`
 for the player to move.
 
-> **Test:** a position and its colour-swapped counterpart, with `to_move` also
+> **Test:** a position and its color-swapped counterpart, with `to_move` also
 > swapped, must encode to **identical** tensors.
 
 *Why it fails silently:* a transposed board is still a board. The network learns
@@ -163,7 +163,7 @@ position at ply `t` with mover `m`, `z_t = result_for(m)`.
    nothing to mask, so a masking bug cannot exist.
 3. **API** — the server re-derives the legal moves and returns **422** with the
    legal set for an illegal client move; the agent's own move is asserted legal
-   before serialisation.
+   before serialization.
 
 > **Tests:** 1000 scripted API games → zero illegal moves; 10k simulations on
 > adversarial positions → zero visits on illegal indices.
@@ -179,7 +179,7 @@ position at ply `t` with mover `m`, `z_t = result_for(m)`.
 * **Value:** unchanged.
 
 Reversi's rules commute with all of D4, so `π(g·s) = g·π(s)` and `v(g·s) = v(s)`
-hold for all 8 regardless of reachability. **Only 4 of the 8 stabilise the
+hold for all 8 regardless of reachability. **Only 4 of the 8 stabilize the
 standard opening**; the other 4 produce positions that are legal but not reachable
 from the standard start. That shifts the training distribution slightly off-policy
 and is **accepted** — see ADR-0003.
@@ -191,7 +191,7 @@ sample per epoch. Eight times less disk, and better epoch-to-epoch variety.
 
 Applied **iff** `dirichlet_eps > 0` **and** the node is the current search root
 **and** the caller is self-play. At the root, after legal masking and
-normalisation:
+normalization:
 
 ```
 P'(a) = (1−ε)·P(a) + ε·η(a),   η ~ Dir(α) over legal actions only
@@ -201,7 +201,7 @@ P'(a) = (1−ε)·P(a) + ε·η(a),   η ~ Dir(α) over legal actions only
 **Re-sampled fresh at every move's root, never accumulated.**
 
 **ε = 0 in:** the arena, calibration, the API, the browser, and every test unless
-explicitly parameterised. `arena/tournament.py`, `difficulty/calibrate.py` and
+explicitly parameterized. `arena/tournament.py`, `difficulty/calibrate.py` and
 `api/service.py` each **assert** `eps == 0` at construction, because an agent
 playing a rated match with exploration noise on is quietly playing worse than it
 can — and the resulting rating would describe something nobody meant to measure.

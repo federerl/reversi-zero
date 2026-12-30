@@ -28,7 +28,7 @@ landing it now buys 1.0 no capability, no measurement and no user-visible change
 Against that, it is the single largest remaining item, and it touches the
 checkpoint format, the shard format and the training loop: the three places where
 a mistake is expensive to discover. It has to be done as four separate changes,
-each green on all four gates, each proving Reversi's behaviour is byte-identical
+each green on all four gates, each proving Reversi's behavior is byte-identical
 — a shard's sha256 unchanged on a fixed seed, batched self-play still producing
 the same games, the released `gen60.pt` still opening. That is careful work, and
 careful work done against a deadline for a benefit that arrives later is how the

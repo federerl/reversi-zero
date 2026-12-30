@@ -7,7 +7,7 @@
 
 ## 1. What was run
 
-Six entrants in a round robin: three networks (Run 1 generation 60; the `control` run's generation 120, which is the same recipe trained longer; the `e2-ownership` run's generation 120, which adds an ownership head), Greedy, Minimax-d4 and Random. 15 pairings, 200 games each: 100 seeded 4-ply random openings, every opening played once with each colour. 50 search simulations per move, no exploration noise, seed 20261025. Every move was recorded, with the network's value estimate before and after search at each of its moves.
+Six entrants in a round robin: three networks (Run 1 generation 60; the `control` run's generation 120, which is the same recipe trained longer; the `e2-ownership` run's generation 120, which adds an ownership head), Greedy, Minimax-d4 and Random. 15 pairings, 200 games each: 100 seeded 4-ply random openings, every opening played once with each color. 50 search simulations per move, no exploration noise, seed 20261025. Every move was recorded, with the network's value estimate before and after search at each of its moves.
 
 One line of code changed between freezing the protocol and running it: the tournament now caps numpy's BLAS library at one thread per worker process, because six workers each reserving memory for a 24-thread pool ran the laptop out of memory before the first game. Moves and search values were checked to be identical with and without the cap (commit `c26093d`). Nothing in the protocol changed.
 
@@ -46,9 +46,9 @@ Of the 179 games the three networks lost to Greedy, 177 ended with the network h
 
 So the "64%" has a shape. Against Greedy the networks win almost every game that reaches the middlegame and lose a third of their games before it starts. The historical description, "weaker against Greedy than against Minimax", was true and was the wrong description.
 
-## 4. Colour
+## 4. Color
 
-No pairing shows a colour effect the data can support. The colour difference below is the first-named agent's score with black minus its score with white, with a 95% bootstrap interval that resamples opening pairs rather than games, because the two games of a pair share a position.
+No pairing shows a color effect the data can support. The color difference below is the first-named agent's score with black minus its score with white, with a 95% bootstrap interval that resamples opening pairs rather than games, because the two games of a pair share a position.
 
 | pairing | first agent as black | as white | black minus white [95%] | wiped out as black / as white (network) |
 |---|---:|---:|---|---|
@@ -58,7 +58,7 @@ No pairing shows a colour effect the data can support. The colour difference bel
 | Minimax-d4 vs gen60 | 5.0% | 3.5% | +1.5 pts [-4, +7] | 0 / 1 |
 | gen60 vs gen120 | 26.0% | 35.0% | -9.0 pts [-22, +4.5] | |
 
-Every interval includes zero. gen60's wipeouts split 35 as black and 35 as white. The withdrawn historical claim of a 90%/50% colour split for gen60 against Greedy stays withdrawn: on 200 games gen60 scores 64% with black and 65% with white. The one difference worth a second look, Greedy doing ten points better with black against control120, is within what 100 opening pairs produce by chance and is not pursued further unless it recurs.
+Every interval includes zero. gen60's wipeouts split 35 as black and 35 as white. The withdrawn historical claim of a 90%/50% color split for gen60 against Greedy stays withdrawn: on 200 games gen60 scores 64% with black and 65% with white. The one difference worth a second look, Greedy doing ten points better with black against control120, is within what 100 opening pairs produce by chance and is not pursued further unless it recurs.
 
 ## 5. The two one-variable comparisons
 
@@ -71,7 +71,7 @@ The three checkpoints were chosen so that each step changes one thing.
 
 **More self-play does not touch it.** Sixty more generations bought the control about 57 rating points, and head to head it beats gen60 65% of the time, yet against Greedy it scores the same and is wiped out just as often. Whatever the network learns between generations 60 and 120, it is not how to survive an opponent that flips as many discs as it can.
 
-**The ownership head halves it.** At the same generation, the network trained with the ownership head is wiped out 35 times instead of 72. The ownership head trains the network to predict which colour will own each square at the end of the game, which is sixty-four targets per position about *where* discs will end up rather than one target about *who* wins. A plausible reading is that this teaches the network to care about its disc count in a way the win/loss target alone did not; that is a hypothesis for Step 2, not a finding here. Both comparisons rest on one training run per recipe. The second seed of the ownership recipe (`e2-ownership-seed2`, Run 7) exists and is the cheap way to check that the second comparison is the head and not the seed.
+**The ownership head halves it.** At the same generation, the network trained with the ownership head is wiped out 35 times instead of 72. The ownership head trains the network to predict which color will own each square at the end of the game, which is sixty-four targets per position about *where* discs will end up rather than one target about *who* wins. A plausible reading is that this teaches the network to care about its disc count in a way the win/loss target alone did not; that is a hypothesis for Step 2, not a finding here. Both comparisons rest on one training run per recipe. The second seed of the ownership recipe (`e2-ownership-seed2`, Run 7) exists and is the cheap way to check that the second comparison is the head and not the seed.
 
 ## 6. What this changes for Step 2
 
@@ -88,5 +88,5 @@ Each of these is cheap and none requires training. Items 1 and 2 are analysis of
 
 - It does not show *why* the ownership head helps, or that it is the only recipe change that would.
 - It does not show that self-play's training distribution caused the weakness. Item 2 above would be evidence toward that, not proof of it.
-- It does not generalise beyond Greedy. Whether other disc-hungry opponents produce the same wipeouts is a Step 3 question, and the held-out roster in [held-out-opponents.md](held-out-opponents.md) should include at least one such opponent for exactly this reason.
+- It does not generalize beyond Greedy. Whether other disc-hungry opponents produce the same wipeouts is a Step 3 question, and the held-out roster in [held-out-opponents.md](held-out-opponents.md) should include at least one such opponent for exactly this reason.
 - It does not establish a non-transitive cycle. Every network beats Greedy; the finding is about the margin and the manner, not the direction.

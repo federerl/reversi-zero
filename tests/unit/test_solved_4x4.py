@@ -15,7 +15,7 @@ proves the thing they agree on is Reversi.
 4x4 agent scores near 100% as white and noticeably less as black. That asymmetry
 is correct and expected: **white wins 4x4 with perfect play**, so black is playing
 a theoretically lost game and can only win when the opponent errs. An agent that
-scored *equally* with both colours on this board would be the surprising one.
+scored *equally* with both colors on this board would be the surprising one.
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ def test_a_perfect_white_player_never_loses_to_any_black_play() -> None:
 
     Whatever black plays first, white still has a winning reply -- which is what
     "solved for white" actually means, and what the trained agent has to have
-    picked up to score as it does with that colour.
+    picked up to score as it does with that color.
     """
     start = rules.initial_state(4)
     for action in rules.legal_actions(start):

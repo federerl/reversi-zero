@@ -102,7 +102,7 @@ def test_the_bootstrap_covers_the_truth_about_as_often_as_it_claims() -> None:
     """A 95% interval should contain the true mean about 95% of the time.
 
     Checked by simulation rather than asserted: an interval that is wrong about
-    its own coverage is worse than no interval, because it looks like rigour.
+    its own coverage is worse than no interval, because it looks like rigor.
     """
     rng = np.random.default_rng(0)
     true_mean = 0.3
@@ -191,7 +191,7 @@ def test_sequential_elo_does_depend_on_order() -> None:
 
 
 def test_a_perfect_record_gives_a_large_but_finite_rating() -> None:
-    """Without regularisation this is infinite and the fit does not converge.
+    """Without regularization this is infinite and the fit does not converge.
 
     "Won every game" from a finite sample means "very strong", not "infinitely
     strong", and the number has to reflect that.

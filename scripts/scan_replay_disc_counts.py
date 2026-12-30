@@ -4,7 +4,7 @@ Step 2, question 2 of ``research/step1-pilot-results.md``. The replay window
 is the set of self-play positions the trainer learned from; each stored
 position has both sides' discs as 64-bit boards. This script counts how many
 of those positions have a side holding very few discs, overall and by stage
-of the game, and what outcome those positions were labelled with. If such
+of the game, and what outcome those positions were labeled with. If such
 positions are nearly absent, the network had little chance to learn that a
 tiny disc count is dangerous.
 

@@ -7,8 +7,8 @@ the same tree search the trained agent does.
 
 **Why it exists.** The research plan trains the agent against Greedy and
 Minimax and then asks whether it got better against opponents it never
-trained against. That question needs test opponents whose judgement comes
-from somewhere the training opponents' judgement does not. Greedy and Minimax
+trained against. That question needs test opponents whose judgment comes
+from somewhere the training opponents' judgment does not. Greedy and Minimax
 both encode human Othello knowledge in code; the network learned from
 self-play; Edax learned from a database of games. Random playouts encode
 nothing. Whatever this agent knows about a position it found by trying moves

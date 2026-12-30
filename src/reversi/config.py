@@ -162,7 +162,7 @@ class SelfPlayConfig(_Base):
     record_opponent_positions: bool = Field(
         default=False,
         description="In games against fixed opponents, also record the positions "
-        "where the opponent is to move, labelled with the result from the opponent's "
+        "where the opponent is to move, labeled with the result from the opponent's "
         "side and with no policy target, so they train the value head only. Off "
         "records only the network's own decisions (the Step 3 rule). See "
         "selfplay/opponents.py for why the difference matters to the search.",
@@ -235,9 +235,9 @@ class ReplayConfig(_Base):
 
 
 class TrainConfig(_Base):
-    """Optimisation.
+    """Optimization.
 
-    SGD for the full 8x8 run (better generalisation, AlphaZero-lineage default);
+    SGD for the full 8x8 run (better generalization, AlphaZero-lineage default);
     AdamW for smoke/dev where iteration speed beats final quality.
     """
 
@@ -289,7 +289,7 @@ class ArenaConfig(_Base):
     """Evaluation protocol.
 
     Fairness is structural, not incidental: every matchup uses a seeded random
-    opening book, each opening played twice with colours swapped, and exploration
+    opening book, each opening played twice with colors swapped, and exploration
     noise disabled.
     """
 
@@ -299,9 +299,7 @@ class ArenaConfig(_Base):
         description="Rate the newest checkpoint inside the training loop this often. "
         "0 turns the quick evaluation off.",
     )
-    games: int = Field(
-        default=200, ge=2, description="Per matchup; must be even for colour balance"
-    )
+    games: int = Field(default=200, ge=2, description="Per matchup; must be even for color balance")
     quick_games: int = Field(
         default=20,
         ge=2,
@@ -333,10 +331,10 @@ class ArenaConfig(_Base):
     @model_validator(mode="after")
     def _check_even(self) -> ArenaConfig:
         if self.games % 2 != 0:
-            msg = f"arena.games must be even so colours split 50/50, got {self.games}"
+            msg = f"arena.games must be even so colors split 50/50, got {self.games}"
             raise ValueError(msg)
         if self.quick_games % 2 != 0:
-            msg = f"arena.quick_games must be even so colours split 50/50, got {self.quick_games}"
+            msg = f"arena.quick_games must be even so colors split 50/50, got {self.quick_games}"
             raise ValueError(msg)
         if not self.quick_opponents:
             msg = "arena.quick_opponents must name at least one opponent"
@@ -414,7 +412,7 @@ class Config(_Base):
 
         return self
 
-    # ---- derived / serialisation ------------------------------------------
+    # ---- derived / serialization ------------------------------------------
 
     def to_dict(self) -> dict[str, Any]:
         return self.model_dump(mode="json")

@@ -3,7 +3,7 @@
  *
  * The stylesheet reads one attribute, `data-theme` on the root element. Absent,
  * the page is dark; set to "light", the light palette applies. That keeps every
- * colour on the page flowing from the same tokens whichever way it was chosen.
+ * color on the page flowing from the same tokens whichever way it was chosen.
  *
  * The choice is remembered in the browser only. A tiny inline script in each
  * page's `<head>` applies it before the first paint, so a visitor who chose

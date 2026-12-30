@@ -12,13 +12,13 @@ re-run on the same range. If which games were external depended on anything
 else, a re-run could play a different mix and the generation would not
 reproduce. So the schedule is a pure function of the game index: external
 games are spread evenly through the index range, each one is assigned its
-opponent in turn, and the network's colour alternates per opponent. Every
+opponent in turn, and the network's color alternates per opponent. Every
 worker, every re-run and every resume gets the same answer.
 
 **Which positions of an external game are recorded.** By default only the
 network's own decisions, as in the Step 3 runs: the opponent's moves advance
 the game and leave nothing behind. With ``record_opponent_positions`` the
-positions where the opponent is to move are recorded as well, labelled with
+positions where the opponent is to move are recorded as well, labeled with
 the game's result from the opponent's side and with no policy target
 (``schema.Sample.pi_valid`` false), so they train the value head only.
 
@@ -46,7 +46,7 @@ policy head what the network itself would do from the opponent's seat, which
 is the quantity the search reads (``research/step5-design.md``).
 
 **What it does not do.** Nothing here touches the value target: a position
-from an external game is labelled with that game's result, as a self-play
+from an external game is labeled with that game's result, as a self-play
 position is. Whether that is the right choice is an experimental question and
 is argued in the design document, not decided in code.
 """
@@ -65,7 +65,7 @@ __all__ = ["Assignment", "OpponentSchedule", "build_opponents"]
 
 @dataclass(frozen=True, slots=True)
 class Assignment:
-    """One external game: who the network plays, and as which colour."""
+    """One external game: who the network plays, and as which color."""
 
     opponent: str
     network: Player
@@ -133,11 +133,11 @@ class OpponentSchedule:
         return before if after > before else None
 
     def assignment(self, index: int) -> Assignment | None:
-        """The opponent and the network's colour for game ``index``, if it is external.
+        """The opponent and the network's color for game ``index``, if it is external.
 
-        Opponents take turns in the order given; the network's colour flips each
+        Opponents take turns in the order given; the network's color flips each
         time the list wraps around, so every opponent is met equally often with
-        each colour.
+        each color.
         """
         k = self.ordinal(index)
         if k is None:

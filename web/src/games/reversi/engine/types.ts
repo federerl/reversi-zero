@@ -77,5 +77,5 @@ export type WorkerRequest =
 export type WorkerResponse =
   | { readonly type: "loaded"; readonly id: number; readonly modelId: string }
   | { readonly type: "thought"; readonly id: number; readonly thought: Thought }
-  | { readonly type: "cancelled"; readonly id: number }
+  | { readonly type: "canceled"; readonly id: number }
   | { readonly type: "error"; readonly id: number; readonly message: string };

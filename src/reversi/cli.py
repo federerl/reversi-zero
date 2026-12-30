@@ -216,7 +216,7 @@ def train(
         )
     if resume == "off":
         typer.secho(
-            "--resume off: starting from freshly initialised weights even if this "
+            "--resume off: starting from freshly initialized weights even if this "
             "directory already holds checkpoints.",
             fg=typer.colors.YELLOW,
             err=True,
@@ -353,7 +353,7 @@ def arena(
 ) -> None:
     """Play a tournament and report ratings with confidence intervals.
 
-    Every entrant plays every other, the same number of colour-balanced games
+    Every entrant plays every other, the same number of color-balanced games
     from the same seeded openings, and the whole result matrix is fitted at once
     (Bradley-Terry, anchored at random play = 0). That is what turns "it won 60%
     of its games" into a rating with an error bar, on a scale that Random, Greedy
@@ -655,7 +655,7 @@ def export_cmd(
 ) -> None:
     """Write a play-only copy of a checkpoint, for serving or releasing.
 
-    A training checkpoint carries optimiser and RNG state that only mean anything
+    A training checkpoint carries optimizer and RNG state that only mean anything
     inside the run that made them. An export carries the weights and the
     architecture, and nothing else -- about half the size, and no run directory
     required to use it.

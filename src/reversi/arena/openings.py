@@ -11,8 +11,8 @@ playing a few random moves. Now the agents are compared across 100 genuinely
 different openings, and the result says something about how they play Reversi
 rather than how they play one line of it.
 
-**Each opening is played twice, with the colours swapped.** Black moves first and
-that is worth something, so an opening that happens to favour the first player
+**Each opening is played twice, with the colors swapped.** Black moves first and
+that is worth something, so an opening that happens to favor the first player
 would otherwise flatter whoever drew it. Playing it both ways cancels that out
 exactly -- both agents face the identical position from the identical side.
 
@@ -50,7 +50,7 @@ def random_openings(
     An opening is rejected unless **both** sides still have at least
     ``min_branching`` legal moves at the end of it. A position where one side is
     already forced is not a fair starting point -- it hands part of the game to
-    whichever agent happens to be on the good side of it, and no amount of colour
+    whichever agent happens to be on the good side of it, and no amount of color
     swapping fixes a position that is simply lopsided.
 
     Duplicates are rejected too: a book with the same line twice is a book with

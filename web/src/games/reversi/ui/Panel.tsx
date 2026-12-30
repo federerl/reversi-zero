@@ -79,14 +79,14 @@ export function signedElo(elo: number): string {
  * -- so a score is never floating at a corner with nothing to attach it to.
  */
 export function PlayerPlate({
-  colour,
+  color,
   name,
   detail,
   count,
   active,
   thinking,
 }: {
-  colour: "black" | "white";
+  color: "black" | "white";
   name: string;
   /** A word under the name: how hard this level is. The human gets none. */
   detail?: string | undefined;
@@ -98,7 +98,7 @@ export function PlayerPlate({
     <div className={`plate ${active ? "text-ink" : "text-muted"}`}>
       <span
         aria-hidden="true"
-        className={`chip ${colour === "black" ? "chip-black" : "chip-white"} size-8 shrink-0`}
+        className={`chip ${color === "black" ? "chip-black" : "chip-white"} size-8 shrink-0`}
       />
 
       <span className="flex min-w-0 flex-col leading-tight">
@@ -322,7 +322,7 @@ export function LevelDetails({
               {Math.round(rung.interval[1])}
             </>
           )}
-          . Neighbouring levels can overlap, which is the honest way to say they are close.
+          . Neighboring levels can overlap, which is the honest way to say they are close.
         </p>
         {rung.usesNetwork && budget && (
           <p>

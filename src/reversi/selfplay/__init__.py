@@ -4,7 +4,7 @@ This is where almost all the compute goes. One generation of the full 8x8 profil
 is roughly 2,500 games x 58 moves x 300 simulations, which is around 44 million
 network calls -- against a few seconds of actual training afterwards. The ratio is
 about a hundred to one, so any effort spent making the trainer faster is effort
-wasted; the thing to optimise is here.
+wasted; the thing to optimize is here.
 
 Day 5 ships the simple version: one process, one game at a time, one position per
 network call. It is correct and easy to reason about, and it is fast enough for

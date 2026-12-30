@@ -3,7 +3,7 @@
 Two phases:
 
 **Warmup.** Start near zero and ramp up over the first couple of hundred steps.
-A freshly initialised network produces nonsense, so its first gradients are large
+A freshly initialized network produces nonsense, so its first gradients are large
 and point in arbitrary directions; taking full-sized steps along them can wreck
 the weights before any signal has arrived. Ramping up costs a few seconds and
 removes that whole failure mode.

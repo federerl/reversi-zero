@@ -8,7 +8,7 @@ returns fixed numbers and imports nothing heavier than numpy.
 That seam is doing real work. Because the search only depends on this protocol:
 
 * every search test runs in milliseconds against a stub, with no model to build,
-  no weights to initialise, and no torch import at all;
+  no weights to initialize, and no torch import at all;
 * the trickiest bugs in the whole project -- the sign of the value as it comes
   back up the tree, whether illegal moves can be reached -- get tested against an
   evaluator whose answers we chose, so a failure can only be the search's fault;
@@ -58,7 +58,7 @@ class StubEvaluator:
 
     Defaults to "no opinion": every move equally likely, every position a draw.
     That default is useful on its own -- a search driven by it has no information
-    beyond what it discovers by playing moves out, so its behaviour is pure PUCT
+    beyond what it discovers by playing moves out, so its behavior is pure PUCT
     and can be predicted by hand.
 
     Counts its own calls, so tests can assert things like "terminal positions are

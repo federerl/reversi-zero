@@ -160,7 +160,7 @@ def play_game(
     record_opponent: bool = False,
     search_opponent: bool = False,
 ) -> tuple[GameRecord, list[int]]:
-    """Play one game against yourself, or against ``opponent`` as colour ``network``.
+    """Play one game against yourself, or against ``opponent`` as color ``network``.
 
     Returns the record and the branching seen. ``rng`` drives the exploration
     noise inside the search, the sampling of which move to play and the

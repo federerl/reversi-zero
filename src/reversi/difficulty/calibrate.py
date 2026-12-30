@@ -383,7 +383,7 @@ def _judge(
     """Apply S15 to what was measured. Each check reports its own numbers.
 
     Takes anything carrying a ``ratings`` table rather than a whole
-    ``TournamentResult``, so the judgement can be tested against hand-built
+    ``TournamentResult``, so the judgment can be tested against hand-built
     ladders. Checking that a ladder which does not separate is *reported* as
     failing needs ladders that do not separate, and playing thousands of real
     games to manufacture one would be absurd.
@@ -584,7 +584,7 @@ def _unused(agent: Agent) -> None:  # pragma: no cover - keeps the Agent import 
 # is why this criterion went unmet for so long: it was never a missing function,
 # it was a two-day job nobody could schedule.
 #
-# The pairings are independent, so they parallelise perfectly, and the arena
+# The pairings are independent, so they parallelize perfectly, and the arena
 # already established the pattern that makes this safe -- separate processes,
 # each loading its own copy of the network, no shared state and nothing to
 # deadlock on.

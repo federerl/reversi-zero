@@ -9,7 +9,7 @@ outside.
 `Edax <https://github.com/abulmo/edax-reversi>`_ is the reference Othello engine
 -- open source, widely used, and far stronger than anything here at full
 strength. Running it as one more agent in the same round robin puts our ratings
-next to something a reader can recognise and, if they doubt it, download and
+next to something a reader can recognize and, if they doubt it, download and
 check.
 
 **It is a reference point, not a target.** Edax at its default level is
@@ -25,7 +25,7 @@ the `Agent` protocol. Through GTP the moves would have to be replayed from the
 start of the game, which would mean threading a move list through the arena for
 one agent's benefit.
 
-**On the opening book.** Turned off. Edax ships a book of memorised lines, and
+**On the opening book.** Turned off. Edax ships a book of memorized lines, and
 with it the early moves would come from a lookup rather than from the search --
 so "Edax at level 4" would not mean what it says, and the arena's own opening
 book (which is what keeps the games varied and fair) would be fighting it.
@@ -85,7 +85,7 @@ def square_name(action: Action) -> str:
     """An action as Edax writes it: ``19`` becomes ``D3``.
 
     The two agree already -- index ``row * 8 + col`` with row 0 at the top reads
-    the board in the same order Edax does, so this is a relabelling rather than a
+    the board in the same order Edax does, so this is a relabeling rather than a
     transformation. Worth stating explicitly all the same: a silent disagreement
     here would show up as an opponent that plays legally and badly.
     """
@@ -129,7 +129,7 @@ def obf_string(state: State) -> str:
     """A position in the notation Edax's problem files use: ``X``/``O``/``-``.
 
     The same 64 squares as ``board_string`` with different letters for the
-    colours. A separate function rather than a parameter because the two are read
+    colors. A separate function rather than a parameter because the two are read
     by different things and a file in the wrong alphabet fails obscurely: Edax
     reads a ``.obf`` line whose discs are ``*`` as an empty board, then solves it
     and reports a disagreement that looks like a solver bug.

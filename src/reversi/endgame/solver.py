@@ -98,7 +98,7 @@ def _terminal_margin(mine: Bitboard, theirs: Bitboard, size: int, empties_to_win
 
     Othello tooling more often awards the empty squares to the winner, and Edax
     does. On a game that fills the board the two agree; on one that ends early
-    they differ by the number of empty squares, and they optimise *different*
+    they differ by the number of empty squares, and they optimize *different*
     objectives, so they can prefer different moves.
 
     Both live here so the solver can be checked against Edax in Edax's own terms

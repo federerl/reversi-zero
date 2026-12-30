@@ -104,7 +104,7 @@ export function levelById(id: string): Level {
  *
  * The guardrail is applied *before* sampling, never after. Sampling first and
  * then checking would mean a genuinely bad move gets played whenever it happens
- * to be drawn, which is exactly the behaviour the guardrail exists to prevent.
+ * to be drawn, which is exactly the behavior the guardrail exists to prevent.
  */
 export function chooseMove(
   result: { actions: number[]; visits: number[]; qValues: number[] },

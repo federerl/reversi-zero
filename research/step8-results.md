@@ -9,7 +9,7 @@
 
 ![The Greedy-family and held-out wipeouts of every checkpoint from Steps 5 to 8, against the fatal searched rows it was trained on times the weight on them](figures/chain-weighted-count.png)
 
-*The series on one axis. Left: wipeouts summed over the four disc-hungry opponents, the positions the searched rows came from; right: wipeouts against the random-playout search, the held-out boards. The grey band is the nine checkpoints trained without searched rows, the dashed line the exact one-move check on the untrained control. The family keeps falling along the axis to weight 8; the held-out row reads 17 to 27 from a weighted count of 200 on, except one of the combined group's three seeds, at 12. Drawn by `scripts/figures/chain.py` from the JSON under `research/results/`.*
+*The series on one axis. Left: wipeouts summed over the four disc-hungry opponents, the positions the searched rows came from; right: wipeouts against the random-playout search, the held-out boards. The gray band is the nine checkpoints trained without searched rows, the dashed line the exact one-move check on the untrained control. The family keeps falling along the axis to weight 8; the held-out row reads 17 to 27 from a weighted count of 200 on, except one of the combined group's three seeds, at 12. Drawn by `scripts/figures/chain.py` from the JSON under `research/results/`.*
 
 ## 1. What was run
 

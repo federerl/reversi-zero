@@ -19,7 +19,7 @@ where ``z`` alone misleads. Two choices of ``share``:
 
 * ``"current"``: the split *in this position*, (mine - theirs) / (mine + theirs),
   read off the input planes. This is the one the research design uses: it pulls
-  a one-disc position that self-play labelled +1 to about 0 at ``w = 0.5``.
+  a one-disc position that self-play labeled +1 to about 0 at ``w = 0.5``.
 * ``"final"``: the split *when the game ended*, the sum of the ownership target
   over the board divided by the number of squares. The usual "score" target in
   engines that use one. It does not change the sign of a one-disc position that

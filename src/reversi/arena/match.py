@@ -2,11 +2,11 @@
 
 "Fairly" is doing real work in that sentence. Black moves first in Reversi, and
 first-move advantage is not zero, so a match where one agent plays black more
-often is measuring the colour as much as the agent. Every match here therefore
-plays an **exactly equal number of games as each colour**, and refuses to run an
+often is measuring the color as much as the agent. Every match here therefore
+plays an **exactly equal number of games as each color**, and refuses to run an
 odd number of games rather than silently rounding.
 
-Results are reported split by colour too. That split is a diagnostic worth
+Results are reported split by color too. That split is a diagnostic worth
 looking at: an agent that wins 90% as black and 40% as white has not learned
 Reversi, it has learned an opening.
 
@@ -14,8 +14,8 @@ Reversi, it has learned an opening.
 exploration noise and no temperature, two trained agents play the identical game
 every time from the standard start -- a 200-game match would be one game counted
 200 times. So each pair of games starts from a different seeded random position,
-and each of those positions is played **twice with the colours swapped** so that
-an opening favouring the first player cannot flatter whoever drew it. See
+and each of those positions is played **twice with the colors swapped** so that
+an opening favoring the first player cannot flatter whoever drew it. See
 ``openings.py``.
 
 **Still missing until day 10:** Wilson intervals and Bradley-Terry ratings, which
@@ -104,7 +104,7 @@ def play_match(
     ``games.py``. Recording never changes which moves are played.
 
     With ``opening_plies > 0``, ``games // 2`` random opening positions are drawn
-    from ``seed`` and each is played twice with the colours swapped. That is the
+    from ``seed`` and each is played twice with the colors swapped. That is the
     arrangement contract S13 asks for, and it is what makes a match between two
     deterministic agents measure more than a single line of play.
 

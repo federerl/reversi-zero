@@ -81,14 +81,14 @@ first thing to suspect if the differential test ever fails.
 
 ## What we did not do
 
-**numba or a C extension.** The pre-committed rule was to optimise only with a
+**numba or a C extension.** The pre-committed rule was to optimize only with a
 measurement in hand. Bitboards were fast enough that `game/` never dominated a
 profile, so the next step was never taken — and the repository is simpler and more
 portable for it.
 
-**Canonicalise colour into the state.** Tempting, since the network only ever sees
+**Canonicalize color into the state.** Tempting, since the network only ever sees
 the mover's perspective. Rejected: the *state* stays literal — black is black —
-and canonicalisation happens in the encoder. Baking it into the representation
+and canonicalization happens in the encoder. Baking it into the representation
 would have made every debug print and every API payload lie about whose discs
 were whose. See ADR-0002.
 

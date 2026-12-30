@@ -107,7 +107,7 @@ def fit_bradley_terry(
     anchor: str = "random",
     bootstrap: int = 0,
     rng: np.random.Generator | None = None,
-    regularisation: float = 1e-3,
+    regularization: float = 1e-3,
 ) -> RatingTable:
     """Fit ratings to a set of pairwise results.
 
@@ -117,7 +117,7 @@ def fit_bradley_terry(
     ``bootstrap`` resamples the *games* -- not the agents -- to put an interval on
     each rating. Zero skips it, which is much faster and fine while iterating.
 
-    ``regularisation`` pulls strengths gently toward zero. Without it, an agent
+    ``regularization`` pulls strengths gently toward zero. Without it, an agent
     that won every one of its games has an infinite maximum-likelihood strength,
     and the fit either fails to converge or returns an absurd number. A small
     penalty makes "won everything" mean "very strong" rather than "infinitely
@@ -153,7 +153,7 @@ def fit_bradley_terry(
         msg = "every matchup had zero games"
         raise ArenaError(msg)
 
-    theta = _solve(rows, len(names), anchor_index, regularisation)
+    theta = _solve(rows, len(names), anchor_index, regularization)
     elos = (theta - theta[anchor_index]) * ELO_PER_THETA
 
     games_played = dict.fromkeys(names, 0)
@@ -163,7 +163,7 @@ def fit_bradley_terry(
 
     intervals: dict[str, Interval] = {}
     if bootstrap:
-        intervals = _bootstrap_ratings(rows, names, anchor_index, regularisation, bootstrap, rng)
+        intervals = _bootstrap_ratings(rows, names, anchor_index, regularization, bootstrap, rng)
 
     return RatingTable(
         ratings=[
@@ -184,12 +184,12 @@ def _solve(
     rows: list[tuple[int, int, float, int]],
     n_agents: int,
     anchor_index: int,
-    regularisation: float,
+    regularization: float,
 ) -> np.ndarray:
-    """Maximum likelihood by direct minimisation of the negative log-likelihood."""
+    """Maximum likelihood by direct minimization of the negative log-likelihood."""
 
     def negative_log_likelihood(theta: np.ndarray) -> float:
-        total = regularisation * float(np.dot(theta, theta))
+        total = regularization * float(np.dot(theta, theta))
         for i, j, score, games in rows:
             gap = theta[i] - theta[j]
             # log(1 + exp(-gap)) computed stably: for a large positive gap the
@@ -200,7 +200,7 @@ def _solve(
         return total
 
     def gradient(theta: np.ndarray) -> np.ndarray:
-        grad = 2.0 * regularisation * theta
+        grad = 2.0 * regularization * theta
         for i, j, score, games in rows:
             gap = theta[i] - theta[j]
             expected = games / (1.0 + np.exp(-gap))
@@ -224,7 +224,7 @@ def _bootstrap_ratings(
     rows: list[tuple[int, int, float, int]],
     names: list[str],
     anchor_index: int,
-    regularisation: float,
+    regularization: float,
     resamples: int,
     rng: np.random.Generator | None,
 ) -> dict[str, Interval]:
@@ -242,10 +242,10 @@ def _bootstrap_ratings(
             (i, j, float(generator.binomial(games, min(max(score / games, 0.0), 1.0))), games)
             for i, j, score, games in rows
         ]
-        theta = _solve(resampled, len(names), anchor_index, regularisation)
+        theta = _solve(resampled, len(names), anchor_index, regularization)
         samples[draw] = (theta - theta[anchor_index]) * ELO_PER_THETA
 
-    point = _solve(rows, len(names), anchor_index, regularisation)
+    point = _solve(rows, len(names), anchor_index, regularization)
     point = (point - point[anchor_index]) * ELO_PER_THETA
 
     return {
@@ -266,7 +266,7 @@ def sequential_elo(
 ) -> dict[str, float]:
     """The familiar order-dependent Elo update, for comparison only.
 
-    Reported alongside Bradley-Terry because people recognise it, and explicitly
+    Reported alongside Bradley-Terry because people recognize it, and explicitly
     not authoritative: the answer depends on the order the matches were played
     and on ``k``, neither of which is a property of the agents.
     """

@@ -1,6 +1,6 @@
 """Writing down the games themselves, not just who won.
 
-A match report says "11 wins from 30" and splits that by colour. That is enough
+A match report says "11 wins from 30" and splits that by color. That is enough
 to rate an agent and not enough to find out *why* it lost: which move went
 wrong, whether the search saw the problem coming, whether the losses share a
 shape. Answering those needs the moves, and for the network agent, what its

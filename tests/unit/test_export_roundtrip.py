@@ -49,7 +49,7 @@ def _checkpoint(root: Path, *, ownership: bool) -> Path:
 def test_an_export_can_be_read_back(tmp_path: Path, ownership: bool) -> None:
     """Both shapes of network survive the round trip.
 
-    Parametrised rather than written twice, because the bug was precisely that
+    Parametrized rather than written twice, because the bug was precisely that
     one of these two cases was never exercised.
     """
     source = _checkpoint(tmp_path, ownership=ownership)

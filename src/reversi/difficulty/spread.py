@@ -31,7 +31,7 @@ form comes and goes.
 Two design notes that matter for reading the numbers.
 
 *The unit is an opening pair, not a game.* A match plays each opening twice with
-the colours swapped, so the two games in a pair are strongly anti-correlated --
+the colors swapped, so the two games in a pair are strongly anti-correlated --
 whoever benefits from the opening tends to win the first and lose the second.
 Treating those as independent draws would understate the chance variance and
 manufacture overdispersion out of the protocol. Pairs are independent of each
@@ -364,7 +364,7 @@ def _run_drops(job: _DropJob) -> DropDistribution:
 
 @dataclass(frozen=True, slots=True)
 class _PairScoreJob:
-    """One opening pair: two games, colours swapped. Sent to a worker process."""
+    """One opening pair: two games, colors swapped. Sent to a worker process."""
 
     level: str
     opponent: str
@@ -571,7 +571,7 @@ def write_report(destination: Path, report: SpreadReport) -> dict[str, Any]:
         ],
         "protocol": {
             "reference_opponent": report.dispersions[0].opponent if report.dispersions else None,
-            "unit": "opening pair, two games with the colours swapped",
+            "unit": "opening pair, two games with the colors swapped",
             "null_hypothesis": (
                 "every opening pair is an independent draw from one fixed "
                 "distribution, so a block score's variance is the pair variance "

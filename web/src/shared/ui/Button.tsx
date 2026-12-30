@@ -38,7 +38,7 @@ export function Button({
 }
 
 /**
- * A labelled checkbox that reads as part of the game rather than as a form.
+ * A labeled checkbox that reads as part of the game rather than as a form.
  *
  * Still a real `<input type="checkbox">`: it is what a screen reader and a
  * keyboard already know how to operate, and hiding it behind a div would mean

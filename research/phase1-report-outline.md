@@ -22,7 +22,7 @@ Each section below lists: what it says, where the material is, which table or fi
 - The questions, in the order the project answered them: does it reproduce under a controlled protocol (Step 1); what is the mechanism (Step 2); can training remove it, and does the removal reach an opponent never trained against (Steps 3 to 8); can exact search remove it instead (Step 3c and its budget curve).
 - **Contributions**, five bullets, in the order of `contribution.md` §3:
   1. A causal chain measured at every link: game record → value head → training rows → each repair tested by elimination.
-  2. A countable reason why value regression cannot learn a tactical exception: about 80 to 170 lesson rows against more than four thousand look-alikes labelled the other way.
+  2. A countable reason why value regression cannot learn a tactical exception: about 80 to 170 lesson rows against more than four thousand look-alikes labeled the other way.
   3. A split in the literature's remedy: opponent diversity reaches the state and cannot teach the reply.
   4. Which head, at which position, carries a one-move fact, and how much of its loss it has to be: the policy head, given a search target where the search reads, in proportion to the signal's weight, bounded by the positions it is shown.
   5. The method: a frozen protocol audited first, a held-out roster with a written admission rule, eight pre-registered experiments with the failures reported as failures.
@@ -32,7 +32,7 @@ Each section below lists: what it says, where the material is, which table or fi
 
 - Othello in one paragraph: the 8×8 board, flips, the game ending when neither side can move, and why disc count mid-game is a poor guide to the result (mobility, corners, parity). This is what makes Greedy weak and what makes losing to it surprising. The game is weakly solved (Takizawa 2023); Edax is the reference engine.
 - **Wipeout**: a game lost with zero discs. Under the rules a side with no discs cannot move, so the game ends from the middle of the board in one move. This puts a terminal position one ply from ordinary-looking positions, which is the whole reason the weakness exists.
-- The AlphaZero loop (Silver et al. 2017, 2018): self-play → positions labelled with the search's move distribution and the game's result → a network with a policy head and a value head → the search uses both. Define the value target *z* and the policy target π. Define the **prior**: the policy head's probability on each move, which decides how many simulations the search spends on it. The search judges a move by the value of the position *after* it, with the opponent to move; this single fact carries Steps 3b, 5 and 7, so it gets a diagram (F1).
+- The AlphaZero loop (Silver et al. 2017, 2018): self-play → positions labeled with the search's move distribution and the game's result → a network with a policy head and a value head → the search uses both. Define the value target *z* and the policy target π. Define the **prior**: the policy head's probability on each move, which decides how many simulations the search spends on it. The search judges a move by the value of the position *after* it, with the opponent to move; this single fact carries Steps 3b, 5 and 7, so it gets a diagram (F1).
 - Monte-Carlo tree search in two paragraphs (Coulom 2006; Browne et al. 2012): selection by prior and value, expansion, backup; first-play urgency as the engines use it (no paper; see `references.md`). Exact resolution inside the tree has a lineage (Winands et al. 2008); the one-ply check of Step 3c is its smallest form.
 - The opponents: Greedy (most discs flipped), the Greedy family (greedy-corner, greedy-d2, noisy-greedy), Minimax-d4, Edax levels 3/5/7 (search depth, not different networks), the random-playout search (no knowledge of any kind). Define **seen**, **seen family**, **held out** and **retention** as the roster uses them (`held-out-opponents.md` §2, §4).
 - Vocabulary for the results: **fatal position** (the network to move, one legal reply for the opponent wipes it out), **the wiping reply**, **lesson row** and **look-alike** (Step 3b §5), **searched opponent row** (Step 5 §5), **weighted count** = fatal rows × weight (Step 8 §1).
@@ -40,7 +40,7 @@ Each section below lists: what it says, where the material is, which table or fi
 ## 3. Related work (1.5 pages)
 
 One paragraph each, tied to the section of this report it bears on. Full citations in `references.md`.
-- **Exploitable self-play agents.** Lanctot et al. 2017 (self-play overfits to itself), Wang et al. 2023 and Tseng et al. 2025 (the cyclic attack and the failed defences), Lan et al. 2022 (a tactical blind spot found by search, no trained adversary), Timbers et al. 2022 (exploitability as a learned best response; what the held-out roster stands in for). Bears on sections 1, 4.3, 10.
+- **Exploitable self-play agents.** Lanctot et al. 2017 (self-play overfits to itself), Wang et al. 2023 and Tseng et al. 2025 (the cyclic attack and the failed defenses), Lan et al. 2022 (a tactical blind spot found by search, no trained adversary), Timbers et al. 2022 (exploitability as a learned best response; what the held-out roster stands in for). Bears on sections 1, 4.3, 10.
 - **Non-transitivity.** Czarnecki et al. 2020: why Greedy rates below Minimax and is the harder opponent. Bears on section 5.
 - **Learning from search.** Anthony et al. 2017 (Expert Iteration: the search is the expert), Schrittwieser et al. 2020 (the value target as a learned average). Bears on sections 7 and 9: the one working route gives the policy head a search target at a position the loop never searches.
 - **Exact resolution in MCTS.** Winands et al. 2008. Bears on section 8.
@@ -54,7 +54,7 @@ One paragraph each, tied to the section of this report it bears on. Full citatio
 - Reversi Zero: 6-block, 64-channel network, three input planes, the training recipe, replay window, 200 simulations in self-play; the `control120` checkpoint every training group starts from; the ownership-head recipe (after Wu 2019) used as a comparison in Step 2. Cite `docs/architecture.md` and the config files rather than restating them.
 
 ### 4.2 The frozen evaluation protocol
-- 200 games per pairing, 100 seeded 4-ply openings each played in both colours, 50 simulations, no exploration noise, seed 20261025; Wilson 95% intervals; scores from the network's side. From `step0-audit.md` §6 and `eval-protocol-frozen.json`. Same entrant name ⇒ same openings, which is what lets the budget curve (section 8.3) pair with the scorecard.
+- 200 games per pairing, 100 seeded 4-ply openings each played in both colors, 50 simulations, no exploration noise, seed 20261025; Wilson 95% intervals; scores from the network's side. From `step0-audit.md` §6 and `eval-protocol-frozen.json`. Same entrant name ⇒ same openings, which is what lets the budget curve (section 8.3) pair with the scorecard.
 - Why frozen before any run: the Step 0 audit found the historical 63% rested on 30 games (`step0-audit.md` §1, table: historical vs reproduced).
 - The evaluation recheck (`results/eval-recheck/README.md`): five pairings re-run at the final code reproduce game for game.
 
@@ -73,7 +73,7 @@ One paragraph each, tied to the section of this report it bears on. Full citatio
 ## 5. Results I — the weakness reproduces (Step 1, 1.5 pages)
 
 - **Table 2**: the headline table (rating, vs Greedy, vs Minimax-d4, wipeouts) for gen60, control120, ownership gen120, plus Minimax-d4 and Greedy themselves.
-- Every loss to Greedy is a wipeout (§3); colour (§4); the two one-variable comparisons, generation 60 vs 120 and standard vs ownership head (§5).
+- Every loss to Greedy is a wipeout (§3); color (§4); the two one-variable comparisons, generation 60 vs 120 and standard vs ownership head (§5).
 - **Figure F2**: wipeout move-number histogram. The wipeouts end on moves 20 to 35: a midgame trap, not an endgame loss.
 - What this does not show (§7), one short paragraph.
 
@@ -106,7 +106,7 @@ Three experiments, each a route into the value head, each a null, each with the 
 - 8.2 **The scorecard (§2, §3, §4).** Greedy wipeouts 65 → 12 on the control; 82–88% removed against every disc-hungry opponent on every checkpoint from four recipes; nothing else moves (Edax, retention unchanged). The value head's belief is still there; the search stops reading it at the one place it is wrong. **Table 9**: plain vs checked, by checkpoint and row.
 - 8.3 **The search-budget curve (§7).** Four budgets (50, 100, 256, 800), plain and checked, two rows, on the control and three policy-route checkpoints, 64 cells. **Figure F6** (exists): `figures/dose-curve.png`. **Table 10**: the wipeout cells. Readings: sixteen times the budget buys no more than one ply of exact reading (control at 800: 16 and 12; check at 50: 10 and 13); the checked curve is nearly flat (10, 8, 7, 2), so what the check leaves is not a budget problem until 800; the trained prior lowers the budget at which the plain search finds the reply from past 800 to about 256; the held-out row reads as the Greedy row at every budget. This section is also where section 9's plateau gets its interpretation: the 17 to 27 on the held-out row is a reading of the 50-simulation budget on these priors, not a ceiling of the networks.
 - 8.4 **What remains (§5).** Twelve games: seven are first-play urgency pressing an untried safe move below −1, one is a trap set two moves earlier. The 95% is a property of this rule at this budget, not a ceiling. The two residual repairs are named and not run.
-- 8.5 What it does and does not establish (§6): a search-depth artefact, present in every checkpoint, independent of training, local; not a statement that the check belongs in self-play, which Step 4 tested.
+- 8.5 What it does and does not establish (§6): a search-depth artifact, present in every checkpoint, independent of training, local; not a statement that the check belongs in self-play, which Step 4 tested.
 
 ## 9. Results V — the policy head can be taught part of it (Steps 5, 6, 7, 8; 5 pages)
 
@@ -124,7 +124,7 @@ The series reads as one curve, so open with **Figure F4** (exists): `figures/cha
 - **Tactical and strategic weaknesses, and the horizon between them** (`contribution.md` §4): the table of what is wrong / what fixes it / what diversity does / what each target can carry / cost, by horizon. The test that places a weakness on the axis: leave the evaluator alone, add exact calculation of a chosen depth, ask whether the loss goes. Place the KataGo cyclic attack (Wang et al. 2023) on the axis as the same kind at a long horizon; Lan et al. 2022 as the nearest published short-horizon case.
 - **What is not new** (`contribution.md` §2): the check is standard practice; simple policies beating self-play agents is known; self-play overfits to itself is known. Say it before a reader does.
 - **Reading the nulls.** Why they count: pre-registered, the mechanism of each null identified by an independent measurement, and group D plus the policy route show the hole can be closed, so no null is a ceiling effect.
-- **Relation to the Go literature.** Fixed opponents are not adaptive adversaries (Tseng et al. 2025); the held-out roster measures something weaker than exploitability (Timbers et al. 2022); population training (Czempin & Gleave 2022) treats weaknesses of judgement, and the one here is a weakness of calculation.
+- **Relation to the Go literature.** Fixed opponents are not adaptive adversaries (Tseng et al. 2025); the held-out roster measures something weaker than exploitability (Timbers et al. 2022); population training (Czempin & Gleave 2022) treats weaknesses of judgment, and the one here is a weakness of calculation.
 - **Limitations**, stated as facts: one game, one tactic, one starting checkpoint, two seeds per group and three in one, 200 games per row, one knowledge-free opponent, no adaptive adversary, no Edax in training, secondary held-out opponents not obtained, the retention reading shared by the weight-4 and combined groups (2 to 10 points under their parents on five seeds, inside the noise on each) unsettled, and a repair that is standard practice whose contribution is where it was shown to be the only working one.
 
 ## 11. Next experiments (1 page)

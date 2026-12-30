@@ -29,7 +29,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from chain import GRID, INK, INK_2, INK_3, ROUTE_COLOUR, SURFACE, load, style
+from chain import GRID, INK, INK_2, INK_3, ROUTE_COLOR, SURFACE, load, style
 from matplotlib.lines import Line2D
 
 # Every checkpoint: the calibration file it is read from, its name, its recipe.
@@ -45,11 +45,11 @@ NETWORKS: list[tuple[str, str, str]] = [
     ("step4", "Btc-s2", "check"),
     ("step3", "D-s1", "material"),  # a material term in the value target
 ]
-RECIPE_COLOUR = {
+RECIPE_COLOR = {
     "control": INK_3,
-    "mix": ROUTE_COLOUR["games"],
-    "both-sides": ROUTE_COLOUR["both"],
-    "check": ROUTE_COLOUR["weight"],
+    "mix": ROUTE_COLOR["games"],
+    "both-sides": ROUTE_COLOR["both"],
+    "check": ROUTE_COLOR["weight"],
     "material": INK,
 }
 RECIPE_LABEL = {
@@ -113,7 +113,7 @@ def main() -> None:
             ax.plot(
                 g["x"],
                 g["y"],
-                color=RECIPE_COLOUR[c["recipe"]],
+                color=RECIPE_COLOR[c["recipe"]],
                 linewidth=2.0 if c["recipe"] == "material" else 1.6,
                 linestyle=(0, (4, 2)) if c["recipe"] == "material" else "solid",
                 marker="o",
@@ -161,7 +161,7 @@ def main() -> None:
         Line2D(
             [],
             [],
-            color=RECIPE_COLOUR[r],
+            color=RECIPE_COLOR[r],
             linewidth=2.0,
             linestyle=(0, (4, 2)) if r == "material" else "solid",
             label=RECIPE_LABEL[r],

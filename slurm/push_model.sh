@@ -7,8 +7,8 @@
 # was trained on a laptop before the cluster existed, so its generation 60 --
 # the network the site currently serves -- exists nowhere else. Rating the 1.0
 # network against it means one of them has to travel, and a 1.9 MB checkpoint
-# travelling to the cluster is cheaper than every checkpoint of a 120-generation
-# run travelling the other way.
+# traveling to the cluster is cheaper than every checkpoint of a 120-generation
+# run traveling the other way.
 #
 # The sidecar goes with it. A checkpoint without its sidecar has no architecture
 # record and no checksum, and `checkpoint_label` falls back to naming the entrant

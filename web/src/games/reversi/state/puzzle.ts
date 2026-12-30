@@ -155,8 +155,8 @@ export function boardOf(session: Session, puzzle: Puzzle): State {
   return (session.history[session.history.length - 1] ?? { state: puzzle.state }).state;
 }
 
-/** Whose colour the player is: whoever was to move when the puzzle was set. */
-export function playerColour(puzzle: Puzzle): Player {
+/** Whose color the player is: whoever was to move when the puzzle was set. */
+export function playerColor(puzzle: Puzzle): Player {
   return puzzle.state.toMove;
 }
 
@@ -164,7 +164,7 @@ export function playerColour(puzzle: Puzzle): Player {
 export function accepting(session: Session, puzzle: Puzzle): boolean {
   if (session.thinking || session.outcome !== null || session.line !== null) return false;
   const state = boardOf(session, puzzle);
-  return !isTerminal(state) && state.toMove === playerColour(puzzle);
+  return !isTerminal(state) && state.toMove === playerColor(puzzle);
 }
 
 /**
@@ -226,10 +226,10 @@ export function reduce(
       // before a restart can come back after it, and a reply that is legal from
       // the puzzle position would otherwise be applied there -- as the
       // opponent's move, on the player's turn. That flips the side to move, and
-      // the player finds themselves playing the colour the puzzle told them
+      // the player finds themselves playing the color the puzzle told them
       // they were not. Legality alone does not catch it, because the same move
       // is often legal for both sides.
-      if (state.toMove === playerColour(puzzle)) return { ...session, thinking: false };
+      if (state.toMove === playerColor(puzzle)) return { ...session, thinking: false };
       if (!legalActions(state).includes(action.action)) {
         return { ...session, thinking: false };
       }
@@ -328,11 +328,11 @@ export function describeOutcome(
   puzzle: Puzzle,
   values: readonly number[],
 ): Outcome {
-  const colour = playerColour(puzzle);
+  const color = playerColor(puzzle);
   const final = session.history[session.history.length - 1]!.state;
   const counts = discCounts(final);
-  const myDiscs = colour === BLACK ? counts.black : counts.white;
-  const theirDiscs = colour === BLACK ? counts.white : counts.black;
+  const myDiscs = color === BLACK ? counts.black : counts.white;
+  const theirDiscs = color === BLACK ? counts.white : counts.black;
 
   const fromPlayer = (index: number): number => {
     const value = values[index];
@@ -341,7 +341,7 @@ export function describeOutcome(
     // The solver answers from the point of view of whoever is to move. Reading
     // it from the player's side means negating it on the opponent's turns, and
     // getting that backwards would blame the wrong move.
-    return turn.state.toMove === colour ? value : -value;
+    return turn.state.toMove === color ? value : -value;
   };
 
   let lostItAt: Outcome["lostItAt"] = null;

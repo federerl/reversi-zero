@@ -1,4 +1,4 @@
-# Normalise line endings.
+# Normalize line endings.
 #
 # Development happens on Windows; training runs on a Linux GPU cluster and CI
 # runs on ubuntu-latest. Shell scripts and SLURM job files checked out with CRLF

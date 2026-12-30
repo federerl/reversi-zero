@@ -94,7 +94,7 @@ Established, each by a different piece of evidence:
 - The losses are early wipeouts and nothing else (Step 1, 3,000 games).
 - The network's value estimate is near +1 in the positions it loses from, before and after search, and the won games get the same estimate (Section 1).
 - An escape existed and was within the search's view in nearly every case (Section 2).
-- Self-play produced such positions about once in a hundred games and labelled them as winning (Section 3).
+- Self-play produced such positions about once in a hundred games and labeled them as winning (Section 3).
 - Raising the search budget reduces but does not remove the losses, and leaves their character unchanged (Section 4).
 - The ownership head reduces the wipeouts by a third to a half on two training seeds, and what remains has the same character (Section 5).
 - The value head has the sign wrong one ply before the wipeout, and the policy head gives the wiping reply a few percent; at fifty simulations the prior is what lets the loss through, and the value head is what makes seeing the wipeout necessary (section 7).
@@ -132,7 +132,7 @@ Share of the probed positions where the search chooses a surviving move. The as-
 
 So the chain is: the value head is confidently wrong about few-disc positions (sections 1 and 3), which is why the search needs to *see* the wipeout to avoid it, and the policy head is what stops it seeing one in time. Either head alone would be enough to lose by; the prior is the one that fifty simulations cannot work around.
 
-**What this means for an intervention.** A training change that only sharpened the policy head's idea of what Greedy plays would fix the symptom at the opponent's node and leave the value at +0.99, and the policy head is trained only on positions where the network itself is to move, so a game against Greedy does not even produce a policy target at Greedy's node. The value target is the lever a mixed-opponent game actually pulls: a position where the network holds one disc, labelled with the loss that followed, trains the value head toward the right sign, and a value head that rates the fatal position below the safe one does not need the search to reach the end. That is the reason Step 3 uses external games for both targets rather than for the policy target alone, and the reason the ownership head, which changes the value signal and nothing about the prior, moved the number at all.
+**What this means for an intervention.** A training change that only sharpened the policy head's idea of what Greedy plays would fix the symptom at the opponent's node and leave the value at +0.99, and the policy head is trained only on positions where the network itself is to move, so a game against Greedy does not even produce a policy target at Greedy's node. The value target is the lever a mixed-opponent game actually pulls: a position where the network holds one disc, labeled with the loss that followed, trains the value head toward the right sign, and a value head that rates the fatal position below the safe one does not need the search to reach the end. That is the reason Step 3 uses external games for both targets rather than for the policy target alone, and the reason the ownership head, which changes the value signal and nothing about the prior, moved the number at all.
 
 ## 8. It is not Greedy. It is any opponent that goes after discs
 

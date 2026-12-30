@@ -258,7 +258,7 @@ def test_export_writes_a_play_only_model(tmp_path: Path) -> None:
     assert "generation 7" in result.output
 
     # What the export must NOT contain. Size is the usual way to check this and
-    # a bad one: a checkpoint saved without optimiser state has nothing to strip,
+    # a bad one: a checkpoint saved without optimizer state has nothing to strip,
     # so the comparison would pass for the wrong reason.
     import torch
 

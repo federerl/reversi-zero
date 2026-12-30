@@ -14,7 +14,7 @@ on purpose, and it follows from which mistake is worse:
   training games. It shows up in the metrics as a falling game-diversity number,
   and it is recoverable.
 * Forgetting to turn noise *off* during evaluation means every strength number
-  you measure is of an agent playing deliberately randomised moves. Nothing
+  you measure is of an agent playing deliberately randomized moves. Nothing
   fails, nothing looks wrong, and every result in the project is quietly
   understated by an unknown amount.
 

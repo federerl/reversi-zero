@@ -1,7 +1,7 @@
 """Run identity and provenance.
 
 Contract: **a run that cannot write its metadata does not start.** ``init_run``
-is called before any self-play game is played or any weight is initialised, and
+is called before any self-play game is played or any weight is initialized, and
 it raises rather than proceeding if the run directory cannot be created.
 
 Every run directory contains, at minimum::
@@ -97,7 +97,7 @@ class RunPaths:
 
 
 def run_root(config: Config) -> Path:
-    """Resolve the run root, honouring ``RZ_RUN_ROOT`` (set by the SLURM wrapper).
+    """Resolve the run root, honoring ``RZ_RUN_ROOT`` (set by the SLURM wrapper).
 
     This is the only place outside the sbatch scripts that knows about cluster
     storage conventions; ``src/`` otherwise contains no scheduler-specific logic.
@@ -297,7 +297,7 @@ def _git(args: list[str], cwd: Path) -> str | None:
             # `git diff` echoes the contents of changed files, and a working tree
             # can easily hold something that is not text -- an untracked binary,
             # a stray archive. On Windows the default is cp1252, which raises on
-            # the first byte it does not recognise, in a reader thread, leaving
+            # the first byte it does not recognize, in a reader thread, leaving
             # this function to return None and its caller to fail on `.strip()`.
             # Recording provenance must not depend on every file in the tree
             # being decodable.

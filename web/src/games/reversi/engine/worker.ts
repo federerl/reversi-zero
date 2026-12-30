@@ -160,7 +160,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         request.opponentId,
         controller.signal,
       );
-      if (controller.signal.aborted) post({ type: "cancelled", id: request.id });
+      if (controller.signal.aborted) post({ type: "canceled", id: request.id });
       else post({ type: "thought", id: request.id, thought });
     } finally {
       running.delete(request.id);

@@ -72,7 +72,7 @@ scope is unchanged; nothing in 1.0 depended on it.
 
 ### Stretch, only if ahead
 
-E2b playout cap randomisation · E3 Gumbel root selection · `reversi bench` · a hint button ·
+E2b playout cap randomization · E3 Gumbel root selection · `reversi bench` · a hint button ·
 save and resume of an in-progress game · a mobile bottom-sheet layout · a self-hosted font · a full
 sound set · the WebGPU inference path (moved here on 2026-09-06: run 6 showed the 1.0 network is the
 small one with the ownership head, which the browser already runs at full speed).
@@ -123,7 +123,7 @@ value term starved the policy.
 Prediction: value loss below 0.62 by generation 30, and strength at generation 40 with an interval
 above run 1's.
 
-### E2b (stretch) — Playout cap randomisation
+### E2b (stretch) — Playout cap randomization
 
 Same paper. Most self-play moves use a cheap search (80 simulations); a random 25% use a full one
 (400). Only full-search moves produce policy targets; every move produces value and ownership targets.
@@ -191,7 +191,7 @@ Configs: `configs/full8x8_e1_10x128.yaml`, `configs/full8x8_e1_8x96.yaml`,
 ### B. Evaluation tooling
 
 **`reversi arena`.** The parallel round-robin driver that already exists inside
-`difficulty/calibrate.py` is generalised into `arena/entrants.py` (a picklable description of one
+`difficulty/calibrate.py` is generalized into `arena/entrants.py` (a picklable description of one
 contestant, and a function that builds the agent from it) and `arena/tournament.py` (a process pool,
 one thread per worker, on the CPU). Suites, each writing under `runs/<id>/arena/`:
 
@@ -228,10 +228,10 @@ optional `ownership` target for E2.
 
 `ReversiGame` delegates to the existing `rules`, `scoring`, `symmetry`, and `features.encode`. The
 Reversi `State` class is unchanged and opaque outside `game/`. The network gains an explicit
-`policy_size`, and its architecture record gains `game` and `ownership` fields, with a normaliser that
+`policy_size`, and its architecture record gains `game` and `ownership` fields, with a normalizer that
 fills defaults so run 1 and run 2 checkpoints still load and resume.
 
-Order, each step a pull request green on all four gates, Reversi behaviour byte-identical:
+Order, each step a pull request green on all four gates, Reversi behavior byte-identical:
 
 - **G1** protocol, `ReversiGame`, registry, no callers. Test: agrees with `rules.*` on 2,000 random positions.
 - **G2** the search takes a game. `test_mcts.py` passes unchanged.
@@ -293,7 +293,7 @@ ladder would collapse into Club.
 and every end-to-end selector come free. A frame drawn with CSS gradients, star points, and a–h / 1–8
 labels. The disc flip becomes a real 3D turn with two faces, rippling outward from the placed disc at
 60 ms per ring of distance. A placement scale-in. A manual light/dark toggle on top of the existing
-theme tokens. Sound synthesised with Web Audio, no files, with a persisted mute. A game-over dialog
+theme tokens. Sound synthesized with Web Audio, no files, with a persisted mute. A game-over dialog
 with the result, the counts, the win-rate sparkline, the record against this opponent, and Play again /
 Swap sides / Review game / Back to games.
 
@@ -329,7 +329,7 @@ taken explicitly.
 
 **Week 1 — cluster up, jobs running, evaluation tooling.** Days 1–2: cluster facts, `slurm/`, smoke,
 forced-resume check, bench, E1 and control configs and predictions, submit E1 and the control.
-Days 3–5: `arena/entrants.py`, the generalised round robin, the arena suites, the CLI test update; the
+Days 3–5: `arena/entrants.py`, the generalized round robin, the arena suites, the CLI test update; the
 `c_puct` sweep overnight. Days 6–7: quick evaluation, sidecar update, `best.pt`, the `arena` metrics stream.
 
 **Week 2 — E2 code, G1–G2, web foundations.** Days 8–10: the ownership target end to end, the local
@@ -453,7 +453,7 @@ best of three seeds.
 Whole items only, never half-finished ones.
 
 1. E3 Gumbel (already stretch)
-2. E2b playout cap randomisation (stretch)
+2. E2b playout cap randomization (stretch)
 3. `reversi bench` (stretch)
 4. The `combos` suite. Fallback: hide unrated generations in the interface, documented.
 5. Records and streaks. Fallback: a session-only tally in the game-over dialog.

@@ -11,10 +11,10 @@ The proposal's motivating numbers come from Run 1's cross-generation tournament.
 | Item | Found |
 |---|---|
 | Report file | `docs/crossgen.json`, committed in `089e333` (2026-08-28). A byte-for-byte different but numerically identical copy sits in `runs/20260827-030939-full8x8-60cfdda-s1337/arena/crossgen.json` (the run directory is not in git). |
-| Protocol | 28 pairings, 30 games each, 4-ply seeded random openings, each opening played once per colour, seed 20260828. |
+| Protocol | 28 pairings, 30 games each, 4-ply seeded random openings, each opening played once per color, seed 20260828. |
 | Search budget | **50 simulations per move** for every network entrant, recorded in the report's `agent_specs`. Training ran at 200. The 1000-game matches in Run 3 also used 50. |
 | Checkpoint | `gen_00060.pt` of Run 1. Its SHA-256 (`7fb9014e…`) matches `source_sha256` in `models/reversi-8x8-gen60.json`, so the published `models/reversi-8x8-gen60.pt` is a faithful export of the checkpoint that was rated. |
-| Per-game records | **None.** The arena recorded only win/loss/draw counts, the colour split, and mean game length. Which moves were played, and what the search thought, were never written down. |
+| Per-game records | **None.** The arena recorded only win/loss/draw counts, the color split, and mean game length. Which moves were played, and what the search thought, were never written down. |
 
 [`scripts/audit_run1_claims.py`](../scripts/audit_run1_claims.py) reads the report and prints each number quoted in `docs/experiments.md` next to the number the report holds. Its output on October 25:
 
@@ -26,9 +26,9 @@ The proposal's motivating numbers come from Run 1's cross-generation tournament.
 | gen60 vs Greedy 95% interval [46%, 78%] | [45.5%, 78.1%] | supported |
 | **gen60 vs Greedy: 90% as black, 50% as white** | **60.0% as black (9 of 15), 66.7% as white (10 of 15)** | **not supported** |
 
-The colour-split claim is not in the report that the surrounding paragraph cites, and no other report of a gen60–Greedy pairing exists in the repository or in the run directory. The claim was written in the same commit that added the report, so it was unsupported from the day it was written. The only place the figures "90% as black and 40% as white" appear in the repository is as an illustrative example in the docstring of `src/reversi/arena/match.py`, which predates the tournament; the most likely explanation is that the example was mistaken for a result.
+The color-split claim is not in the report that the surrounding paragraph cites, and no other report of a gen60–Greedy pairing exists in the repository or in the run directory. The claim was written in the same commit that added the report, so it was unsupported from the day it was written. The only place the figures "90% as black and 40% as white" appear in the repository is as an illustrative example in the docstring of `src/reversi/arena/match.py`, which predates the tournament; the most likely explanation is that the example was mistaken for a result.
 
-**Decision:** the claim is withdrawn in `docs/experiments.md`, with the correction kept next to the original text. The proposal's hypothesis H2 no longer cites a colour asymmetry as existing evidence; whether one exists is a question for Step 1.
+**Decision:** the claim is withdrawn in `docs/experiments.md`, with the correction kept next to the original text. The proposal's hypothesis H2 no longer cites a color asymmetry as existing evidence; whether one exists is a question for Step 1.
 
 ## 2. Checkpoint identities
 

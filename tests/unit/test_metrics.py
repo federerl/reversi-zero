@@ -86,7 +86,7 @@ def test_every_declared_stream_is_usable(tmp_path: Path, name: str) -> None:
     assert read_jsonl(tmp_path / f"{name}.jsonl")
 
 
-def test_numpy_scalars_serialise(tmp_path: Path) -> None:
+def test_numpy_scalars_serialize(tmp_path: Path) -> None:
     np = pytest.importorskip("numpy")
     with MetricsHub(tmp_path) as hub:
         hub.log("quality", generation=0, entropy=np.float32(1.75), visits=np.int64(400))

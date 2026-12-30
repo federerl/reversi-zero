@@ -2,7 +2,7 @@
 
 Deliberately tiny. An agent gets a position and a source of randomness, and
 returns one legal action. No game history, no state carried between moves, no
-notion of which colour it is -- a Reversi position already says whose turn it is,
+notion of which color it is -- a Reversi position already says whose turn it is,
 and anything an agent needs to know is in it.
 
 Keeping the interface this small is what lets the arena be a loop over a list.

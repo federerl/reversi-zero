@@ -66,7 +66,7 @@ __all__ = [
 ]
 
 # The columns of a shard, keyed by field name. Deliberately not narrowed to a
-# single dtype: the fields genuinely differ (uint64 bitboards, int8 colours,
+# single dtype: the fields genuinely differ (uint64 bitboards, int8 colors,
 # float32 targets), and a narrower alias only forces casts at every use.
 Arrays: TypeAlias = dict[str, NDArray[Any]]
 
@@ -156,7 +156,7 @@ class GameRecord:
     the opponent's positions are too when the schedule records them, as
     value-only rows (``pi_valid`` false)."""
     network: Player | None = None
-    """The colour the network played in a game against a fixed opponent."""
+    """The color the network played in a game against a fixed opponent."""
     black_discs: int = 0
     white_discs: int = 0
 

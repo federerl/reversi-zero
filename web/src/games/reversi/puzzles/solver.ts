@@ -10,7 +10,7 @@
  * no network, no ONNX, no model. It exists purely so a burst of integer work
  * cannot freeze a tab.
  *
- * Calls are serialised behind a single worker rather than pooled. The page only
+ * Calls are serialized behind a single worker rather than pooled. The page only
  * ever has one question outstanding: the opponent's answer to the move just
  * played, and nothing else can be asked until that arrives.
  */

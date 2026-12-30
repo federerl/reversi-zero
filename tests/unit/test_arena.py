@@ -1,7 +1,7 @@
 """Fair matches and honest reports (test matrix T27, T29; contract S13).
 
 Nothing here is about who wins. It is about whether a result deserves to be
-believed: were the colours even, did the games actually differ from each other,
+believed: were the colors even, did the games actually differ from each other,
 and is enough written down to reconstruct the claim later.
 
 Each of these would bias a number rather than break it, which is the reason they
@@ -56,7 +56,7 @@ def test_openings_have_the_length_asked_for() -> None:
 def test_both_sides_still_have_choices_after_the_opening() -> None:
     """A position where one side is already forced is not a fair place to start.
 
-    Colour swapping cancels a first-move advantage; it cannot rescue a position
+    Color swapping cancels a first-move advantage; it cannot rescue a position
     that is simply lopsided.
     """
     for line in random_openings(count=20, board_size=BOARD, seed=3, plies=4):
@@ -211,12 +211,12 @@ def test_a_miscounted_match_is_refused() -> None:
         check_fairness(broken)
 
 
-def test_a_colour_imbalance_is_refused() -> None:
+def test_a_color_imbalance_is_refused() -> None:
     from dataclasses import replace
 
     result = fair_result()
     broken = replace(result, wins_as_black=result.wins + 1, wins_as_white=0)
-    with pytest.raises(ArenaError, match="by colour do not add up"):
+    with pytest.raises(ArenaError, match="by color do not add up"):
         check_fairness(broken)
 
 
@@ -252,8 +252,8 @@ def test_a_report_records_everything_needed_to_judge_it(tmp_path: Path) -> None:
     assert on_disk["protocol"]["seed"] == 2
     assert on_disk["protocol"]["opening_plies"] == 4
     assert on_disk["protocol"]["openings_used"] == 5
-    assert on_disk["by_colour"]["a_as_black"]["games"] == 5
-    assert on_disk["by_colour"]["a_as_white"]["games"] == 5
+    assert on_disk["by_color"]["a_as_black"]["games"] == 5
+    assert on_disk["by_color"]["a_as_white"]["games"] == 5
     assert "git" in on_disk["provenance"]
     assert on_disk["agent_specs"]["a"]["kind"] == "random"
 
@@ -350,7 +350,7 @@ def test_a_recorded_game_replays_to_its_own_final_position() -> None:
         black, white = popcount(state.black), popcount(state.white)
         assert (black, white) == (game.black_discs, game.white_discs)
 
-    # Games 2k and 2k+1 share an opening and swap colours.
+    # Games 2k and 2k+1 share an opening and swap colors.
     assert [g.a_is_black for g in record] == [True, False] * 3
     assert record[0].opening == record[1].opening
     assert record[0].opening != record[2].opening

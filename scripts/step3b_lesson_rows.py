@@ -9,7 +9,7 @@ asks the replay data why, by counting what the trainer actually saw.
 
 A row "looks like" a fatal position when the game is past the opening and the
 network holds at most a few discs. Among the rows that look like that, the
-ones labelled as a loss for the network carry the lesson; the ones labelled
+ones labeled as a loss for the network carry the lesson; the ones labeled
 as a win say the opposite, that holding few discs with the opponent to move
 is fine. The ratio between the two is what the value head learns.
 

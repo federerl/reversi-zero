@@ -55,7 +55,7 @@ replay:
 train:
   steps_per_generation: 800
   batch_size: 1024
-  optimizer: sgd              # better generalisation than AdamW at this scale
+  optimizer: sgd              # better generalization than AdamW at this scale
   lr: 0.02
   momentum: 0.9
   weight_decay: 0.0001

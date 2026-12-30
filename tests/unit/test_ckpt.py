@@ -69,7 +69,7 @@ def test_a_checkpoint_round_trips(manager: CheckpointManager) -> None:
     assert meta.format_version == FORMAT_VERSION
 
 
-def test_the_optimiser_state_survives(manager: CheckpointManager) -> None:
+def test_the_optimizer_state_survives(manager: CheckpointManager) -> None:
     """The piece people forget.
 
     AdamW keeps a running estimate per parameter. Resume without it and the first
@@ -79,8 +79,8 @@ def test_the_optimiser_state_survives(manager: CheckpointManager) -> None:
     net = model()
     trainer = Trainer(net, TrainConfig(lr=1e-2, warmup_steps=0), total_steps=100)
 
-    # One real step, so the optimiser has accumulated something worth saving.
-    # Saving an untouched optimiser would pass a shallower version of this test
+    # One real step, so the optimizer has accumulated something worth saving.
+    # Saving an untouched optimizer would pass a shallower version of this test
     # while proving nothing.
     rng = np.random.default_rng(0)
     trainer.train_on(
@@ -104,7 +104,7 @@ def test_the_optimiser_state_survives(manager: CheckpointManager) -> None:
     assert saved is not None
     assert saved["state"], "the running per-parameter estimates should be there"
 
-    # And it loads back into a fresh optimiser without complaint.
+    # And it loads back into a fresh optimizer without complaint.
     fresh = Trainer(model(), TrainConfig(lr=1e-2, warmup_steps=0), total_steps=100)
     fresh.optimizer.load_state_dict(saved)
 

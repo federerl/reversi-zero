@@ -12,7 +12,7 @@
  * board and to nothing else. Brass is the only accent, and it marks exactly
  * three things: whose turn it is, the last move played, and the primary action.
  *
- * Every colour is read from these tokens rather than written as a literal, so a
+ * Every color is read from these tokens rather than written as a literal, so a
  * token redefined for the light theme changes the whole page consistently
  * instead of leaving one theme's text on the other's background.
  *
@@ -43,7 +43,7 @@
   --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 }
 
-/* The light theme: ivory ground, lacquer text. The board keeps its own colours,
+/* The light theme: ivory ground, lacquer text. The board keeps its own colors,
    because a board is the same board whatever the room is lit like. */
 :root[data-theme="light"] {
   --color-ground: #efe9dc;
@@ -305,7 +305,7 @@ body {
   appearance: none;
   width: 1.5rem;
   height: 1.5rem;
-  /* Centre the thumb on the track: half the thumb, less half the track. */
+  /* Center the thumb on the track: half the thumb, less half the track. */
   margin-top: -0.6rem;
   border-radius: 999px;
   background: var(--color-disc-white);

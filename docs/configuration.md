@@ -46,7 +46,7 @@ run_root: runs
 
 | Setting | Meaning |
 |---|---|
-| `name` | Which profile this is. Appears in the run folder name, so results are self-labelling. |
+| `name` | Which profile this is. Appears in the run folder name, so results are self-labeling. |
 | `seed` | The single random number everything else is derived from. Each worker and each game gets its own seed computed from this one, so a run can be repeated, and the six workers don't accidentally play identical games. |
 | `run_root` | Where run folders go. On the cluster the `RZ_RUN_ROOT` environment variable overrides this to point at scratch storage. |
 
@@ -88,7 +88,7 @@ architecture — a board is essentially an 8×8 image with a few channels).
 | Setting | Meaning | Effect |
 |---|---|---|
 | `n_blocks: 4` | Depth: 4 residual blocks stacked up | More blocks = the network can combine information from further across the board, but every block slows down every one of those 4.6M calls |
-| `channels: 48` | Width: 48 feature maps per layer | More channels = more patterns recognisable per layer |
+| `channels: 48` | Width: 48 feature maps per layer | More channels = more patterns recognizable per layer |
 | `value_hidden: 64` | Size of the hidden layer in the win-probability head | Minor; 64 is plenty for one number |
 | `ownership: false` | Add a third head that predicts who ends up owning each square | 65 extra parameters. Trained only when `train.ownership_loss_weight` is above 0; never consulted at play time, so a network with it is a drop-in for one without |
 
@@ -133,7 +133,7 @@ How many times it does that per move. **This is the main strength dial.**
 ### `c_puct: 1.5`
 
 The exploration constant. During a simulation, the tree picks the move that
-maximises:
+maximizes:
 
 ```
 Q(a)  +  c_puct × P(a) × √(total visits) / (1 + visits to a)
@@ -196,7 +196,7 @@ evaluation code *asserts* it is zero rather than trusting the config.
 
 > **Why self-play needs noise**
 > Without it, self-play collapses into repeating the same game and the AI stops
-> exploring. With it, roughly a quarter of the root's move preference is randomised
+> exploring. With it, roughly a quarter of the root's move preference is randomized
 > each move, so the training data keeps covering alternatives. And it's switched
 > off for evaluation, because the point of evaluation is to measure real strength.
 
@@ -298,7 +298,7 @@ typically buys a 10–20× speedup with no change to the algorithm.
 > **What makes self-play fast enough**
 > Three things: bitboards for the game rules, batching 32 concurrent games into
 > single GPU calls, and 6 parallel worker processes. And critically — we benchmark
-> first and let the measurements decide what to optimise next, rather than guessing.
+> first and let the measurements decide what to optimize next, rather than guessing.
 
 ### `max_generations: 15`
 
@@ -323,7 +323,7 @@ With `opponent_games` above zero, each generation also plays that many games
 with the network on one side and one of the named opponents on the other. The
 network searches, records its policy targets and learns from the result exactly
 as in self-play; the opponent's moves only move the game along and, by default,
-are not training data. The opponents take turns and the network's colour alternates, so
+are not training data. The opponents take turns and the network's color alternates, so
 each opponent is met equally often as black and as white. Which games of the
 generation are external is fixed by the game's index, so a re-run or a resume
 plays the same mix.
@@ -348,7 +348,7 @@ selfplay:
 ```
 
 Off, an external game records only the positions the network moved from. On,
-it also records the positions the *opponent* moved from, labelled with the
+it also records the positions the *opponent* moved from, labeled with the
 game's result from the opponent's side and with no policy target, so they
 train the value head and nothing else.
 
@@ -451,7 +451,7 @@ train:
 from a 100,000-position window. So each position is used about **twice per
 generation**, and roughly **four to five times total** before it ages out.
 
-That reuse rate is the thing to tune. Too many steps and the network memorises
+That reuse rate is the thing to tune. Too many steps and the network memorizes
 the current window instead of learning general patterns; too few and we throw
 away data we paid GPU-hours to generate.
 
@@ -459,20 +459,20 @@ away data we paid GPU-hours to generate.
 
 AdamW for development because it converges quickly with little tuning.
 `full8x8` switches to **SGD at learning rate 0.02** — slower to tune, but it
-generalises better, and it's what the AlphaZero line of work uses.
+generalizes better, and it's what the AlphaZero line of work uses.
 
 `momentum` applies only to SGD; AdamW ignores it. It's listed here so the
 setting exists in one place rather than appearing only in one profile.
 
 ### `weight_decay: 0.0001`
 
-Standard regularisation — mildly penalises large weights so the network prefers
+Standard regularization — mildly penalizes large weights so the network prefers
 simpler patterns and overfits less.
 
 ### `warmup_steps: 200`
 
 Start at a near-zero learning rate and ramp up over the first 200 steps. A
-freshly initialised network is random; a full-size first update can knock it
+freshly initialized network is random; a full-size first update can knock it
 into a bad state it never recovers from. Warmup is cheap insurance.
 
 After warmup, the learning rate follows a cosine curve downward.
@@ -501,7 +501,7 @@ loss = policy_loss  +  1.0 × value_loss
 
 1.0 weights them equally (AlphaZero's choice). Raise it if win predictions stay
 poor while move predictions are fine; lower it if the value head starts
-memorising specific game outcomes. Run 2 tried 4.0 and the agent got weaker: the
+memorizing specific game outcomes. Run 2 tried 4.0 and the agent got weaker: the
 policy signal was starved (see `experiments.md`).
 
 ### `opponent_policy_weight: 1.0`
@@ -568,7 +568,7 @@ plain `z` teaches the network that holding almost no discs is fine. Against an
 opponent that flips every disc it can, it is one move from the end. The share is
 near zero when the discs are balanced, so most targets barely move; it is close
 to −1 where the mover holds one disc against forty, so at `w = 0.5` such a
-position is labelled about 0 instead of +1. The blend is applied when a batch is
+position is labeled about 0 instead of +1. The blend is applied when a batch is
 drawn, so it covers the whole replay window from the first step, and `value_mae`
 in the training metrics is measured against the blended target.
 
@@ -635,7 +635,7 @@ the GPU waits.
 The shape of that in-loop match. **It is a curve and a selector, not a published
 rating.** Twenty games per pairing has a margin of about ±20 percentage points,
 which is plenty to tell generation 5 from generation 50 and to pick `best.pt`,
-and far too little to tell two neighbouring generations apart. The real table
+and far too little to tell two neighboring generations apart. The real table
 comes from `reversi arena --suite crossgen` afterwards, with hundreds of games per
 pairing; the two scales agree on the anchor and on nothing else, so never compare
 an `elo_estimate` to a number from a cross-generation table.
@@ -651,7 +651,7 @@ faster than a CPU core at that.
 ### `games: 200`
 
 Games per matchup. **Must be even**, because each opening is played twice with
-the colours swapped, so both agents play Black exactly half the time.
+the colors swapped, so both agents play Black exactly half the time.
 
 Why 200? Statistical precision. Win rates measured over few games are mostly
 noise:
@@ -671,16 +671,16 @@ The first 4 moves of every evaluation game are chosen randomly, from a fixed
 seed.
 
 Why: at evaluation, our AI plays deterministically (no noise, always the
-best move) and so does minimax. Without randomised openings, **all 200 games
+best move) and so does minimax. Without randomized openings, **all 200 games
 would be the identical game replayed 200 times** — one data point pretending to
 be two hundred, and the confidence interval would be a lie.
 
 Random openings make the games genuinely independent. Fixing the seed keeps the
-whole thing reproducible. Playing each opening twice with swapped colours cancels
+whole thing reproducible. Playing each opening twice with swapped colors cancels
 out any first-player advantage.
 
 > **What makes the evaluation fair**
-> Equal colours, a seeded random opening book so games are independent, each
+> Equal colors, a seeded random opening book so games are independent, each
 > opening played from both sides, exploration noise disabled and asserted to be
 > off, and results reported with confidence intervals rather than as a bare
 > percentage.
@@ -749,7 +749,7 @@ stale copy fails loudly rather than being ignored.
 2. **`games_in_flight`** — 32 games run at once so the GPU gets full batches instead of one position at a time. The single biggest performance decision.
 3. **`dirichlet_eps`** — exploration noise during training so self-play doesn't collapse into one repeated game. Switched off, and asserted off, whenever we measure strength.
 4. **`replay.window`** — only train on recent games, because old games came from a weaker network.
-5. **`arena.games` + `opening_plies`** — how we prove improvement: enough games for a real confidence interval, with randomised balanced openings so those games are actually independent.
+5. **`arena.games` + `opening_plies`** — how we prove improvement: enough games for a real confidence interval, with randomized balanced openings so those games are actually independent.
 
 ## The question to be ready for
 
@@ -759,7 +759,7 @@ The answer that separates this project from a tutorial:
 
 *Not from the training loss.* The loss is computed against targets the AI
 generated itself, so it can fall while playing strength goes nowhere. Instead we
-play hundreds of matches against fixed baselines with balanced colours and
-randomised openings, compute a confidence interval on the win rate, and fit Elo
+play hundreds of matches against fixed baselines with balanced colors and
+randomized openings, compute a confidence interval on the win rate, and fit Elo
 ratings across every checkpoint. We only claim a later version is stronger when
 its rating interval sits entirely above the earlier one's.

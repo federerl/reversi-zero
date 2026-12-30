@@ -18,7 +18,7 @@
  * Nothing is locked. A gate would be the obvious reading of a staged
  * progression and the wrong call for a page strangers land on: hiding stage 4
  * behind twelve solved puzzles mostly stops a visitor seeing the interesting
- * ones. The order is carried by arrangement and labelling instead.
+ * ones. The order is carried by arrangement and labeling instead.
  */
 
 import { useCallback, useEffect, useReducer, useRef } from "react";
@@ -46,7 +46,7 @@ import {
   currentPuzzle,
   describeOutcome,
   newSession,
-  playerColour,
+  playerColor,
   playableSquares,
   reduce,
   solvedInStage,
@@ -72,7 +72,7 @@ export function PuzzlesScreen() {
   const board = puzzle === null ? null : boardOf(session, puzzle);
   const reviewing = session.line !== null;
   const over = board !== null && isTerminal(board);
-  const myTurn = board !== null && puzzle !== null && board.toMove === playerColour(puzzle);
+  const myTurn = board !== null && puzzle !== null && board.toMove === playerColor(puzzle);
 
   // Which position a search is out for. A ref rather than a flag in the
   // session, and this is load-bearing: the effect below dispatches `thinking`,
@@ -269,8 +269,8 @@ function StagePicker({
             <span aria-hidden="true">
               Stage {stage.number}
               <span className="hidden lg:inline"> · {stage.title}</span>
-              {/* Dimmed by opacity rather than by the muted colour: the selected
-                  stage sits on brass, where a grey meant for the page background
+              {/* Dimmed by opacity rather than by the muted color: the selected
+                  stage sits on brass, where a gray meant for the page background
                   is close to unreadable. */}
               <span className="opacity-65">
                 {" "}
@@ -349,7 +349,7 @@ function describe(
   where: { reviewing: boolean; line: number; myTurn: boolean; over: boolean },
 ): { headline: string; detail: string; tone: "you" | "quiet" } {
   const size = puzzle.state.size;
-  const mover = playerColour(puzzle) === BLACK ? "Black" : "White";
+  const mover = playerColor(puzzle) === BLACK ? "Black" : "White";
 
   if (where.reviewing) {
     const total = puzzle.principalVariation.length;

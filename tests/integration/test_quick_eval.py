@@ -96,7 +96,7 @@ def test_the_quick_evaluation_can_be_switched_off(smoke_config: Config, paths: R
     assert meta.elo_estimate is None
 
 
-def test_the_schedule_is_honoured(smoke_config: Config, paths: RunPaths) -> None:
+def test_the_schedule_is_honored(smoke_config: Config, paths: RunPaths) -> None:
     payload = smoke_config.model_dump()
     payload["arena"]["every_n_generations"] = 2
     every_other = Config.model_validate(payload)

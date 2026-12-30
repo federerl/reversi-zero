@@ -206,12 +206,12 @@ were indistinguishable, and 2.5 and 4.0 were clearly worse at 50 simulations
 ## What this project changed, and why
 
 Everything above is what was taken. These are the departures, made for Reversi or
-for a laptop rather than for a data centre.
+for a laptop rather than for a data center.
 
-* **Three input planes, no history and no colour plane.** Reversi is Markov - no
+* **Three input planes, no history and no color plane.** Reversi is Markov - no
   repetition, no ko - so past positions carry nothing. And it is exactly
-  colour-symmetric once the board is seen from the mover's point of view, so a
-  colour plane would add a feature that means nothing and halve how much each
+  color-symmetric once the board is seen from the mover's point of view, so a
+  color plane would add a feature that means nothing and halve how much each
   symmetry teaches. See ADR-0003.
 * **A 6-block, 64-channel network** - about 458k parameters, against AlphaGo
   Zero's 40 blocks. Sized to a 4 GB laptop GPU, and to the fact that self-play

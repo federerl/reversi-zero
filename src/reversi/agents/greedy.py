@@ -3,7 +3,7 @@
 A step up from random, and a useful one, because it is the obvious wrong strategy
 in Reversi -- and beating it is genuinely informative.
 
-**Why maximising flips is a bad idea.** Discs flip back. A move that turns over
+**Why maximizing flips is a bad idea.** Discs flip back. A move that turns over
 eight of your opponent's pieces in the opening leaves you with a large, exposed
 group and hands them the moves that flip it all back. Strong Reversi play does
 close to the opposite: keep your disc count *low* in the early game, keep your
@@ -56,7 +56,7 @@ def _pick(choices: list[Action], rng: np.random.Generator) -> Action:
 
 
 class GreedyAgent:
-    """Maximises discs flipped this move; ties broken uniformly at random.
+    """Maximizes discs flipped this move; ties broken uniformly at random.
 
     With ``corner_first``, a corner is taken whenever one is available, and
     flips decide only among the rest. That is the one piece of Othello knowledge

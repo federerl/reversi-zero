@@ -36,7 +36,7 @@ cu124 = ["torch>=2.4"]
 obs = [
     "tensorboard>=2.16",
     "matplotlib>=3.8",       # scripts/make_plots.py only
-    "nvidia-ml-py>=12.535",  # GPU utilisation sampling; import name: pynvml
+    "nvidia-ml-py>=12.535",  # GPU utilization sampling; import name: pynvml
 ]
 
 # --- web backend ------------------------------------------------------------
@@ -167,7 +167,7 @@ docstring-code-format = true
 # ===========================================================================
 [tool.pyright]
 # `standard` everywhere, including tests: per-directory `typeCheckingMode` in
-# executionEnvironments is not honoured in the pyproject form, and a split mode
+# executionEnvironments is not honored in the pyproject form, and a split mode
 # that silently does nothing is worse than one honest setting.
 # `bench/` is added to `include` when it first has files (backlog T24).
 include = ["src", "tests", "scripts"]

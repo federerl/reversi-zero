@@ -4,7 +4,7 @@ One generation, in order:
 
 1. Freeze the current network and play a batch of games against itself.
 2. Write those positions to a shard, and add them to the sliding window.
-3. Take a few hundred optimisation steps, sampling from that window.
+3. Take a few hundred optimization steps, sampling from that window.
 4. Save the result, and go again with the improved network.
 
 **Why the network is frozen during self-play.** Every game in a generation is
@@ -49,7 +49,7 @@ from reversi.data.schema import Sample, samples_to_arrays
 from reversi.data.shards import Manifest, ShardInfo, read_shard, shard_filename, write_shard
 from reversi.errors import CheckpointError, WorkerError
 from reversi.nn.evaluator import TorchEvaluator
-from reversi.nn.model import PolicyValueNet, build, normalise_arch
+from reversi.nn.model import PolicyValueNet, build, normalize_arch
 from reversi.obs.metrics import MetricsHub
 from reversi.obs.runmeta import RunPaths
 from reversi.search.config import SearchConfig
@@ -476,7 +476,7 @@ def _restore_into(
     payload = restored.payload
     meta = restored.meta
 
-    if normalise_arch(meta.arch) != normalise_arch(model.arch()):
+    if normalize_arch(meta.arch) != normalize_arch(model.arch()):
         msg = (
             f"cannot resume: the checkpoint was built as {meta.arch} but this "
             f"config builds {model.arch()}. Those are different networks."
@@ -499,7 +499,7 @@ def _restore_into(
         trainer.optimizer.load_state_dict(optimizer_state)
     else:
         log.warning(
-            "this checkpoint carries no optimiser state, so the optimiser restarts "
+            "this checkpoint carries no optimizer state, so the optimizer restarts "
             "cold. The first few hundred steps will take badly-sized steps."
         )
 

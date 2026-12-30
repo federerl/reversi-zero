@@ -47,7 +47,7 @@ LOOKBACK = 10
 """How many of the network's own moves before the end to look at."""
 
 OPPONENT = "greedy"
-"""The fixed opponent being analysed; ``set_opponent`` changes it."""
+"""The fixed opponent being analyzed; ``set_opponent`` changes it."""
 _replies = None
 
 

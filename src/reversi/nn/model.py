@@ -62,7 +62,7 @@ class ResidualBlock(nn.Module):
     you go. With it, each block only has to learn a *correction* to what it was
     given, so adding blocks stays cheap in training difficulty.
 
-    Normalisation and activation come *before* each convolution here rather than
+    Normalization and activation come *before* each convolution here rather than
     after ("pre-activation"). That keeps the shortcut path a clean sum with
     nothing applied to it, which trains slightly more stably at depth.
     """
@@ -223,7 +223,7 @@ class PolicyValueNet(nn.Module):
         return sum(p.numel() for p in self.parameters())
 
 
-def normalise_arch(arch: dict[str, Any]) -> dict[str, Any]:
+def normalize_arch(arch: dict[str, Any]) -> dict[str, Any]:
     """An architecture record with every later-added field filled in.
 
     Checkpoints written before the ownership head existed have no ``ownership``
@@ -231,7 +231,7 @@ def normalise_arch(arch: dict[str, Any]) -> dict[str, Any]:
     freshly built network's ``arch()`` must say "same network", not "different",
     or every old run would refuse to resume and every old export would refuse to
     load. New fields are added here with the value that reproduces the old
-    behaviour, and nowhere else.
+    behavior, and nowhere else.
     """
     filled = dict(arch)
     filled.setdefault("ownership", False)
@@ -239,7 +239,7 @@ def normalise_arch(arch: dict[str, Any]) -> dict[str, Any]:
 
 
 def _init_weights(module: nn.Module) -> None:
-    """Kaiming initialisation for convolutions, zeros for the final biases."""
+    """Kaiming initialization for convolutions, zeros for the final biases."""
     if isinstance(module, nn.Conv2d):
         nn.init.kaiming_normal_(module.weight, mode="fan_out", nonlinearity="relu")
     elif isinstance(module, nn.Linear):
@@ -248,7 +248,7 @@ def _init_weights(module: nn.Module) -> None:
 
 
 def build(net_config: NetConfig, board_size: int, *, seed: int | None = None) -> PolicyValueNet:
-    """Create a freshly initialised network.
+    """Create a freshly initialized network.
 
     Pass ``seed`` to make the starting weights reproducible -- generation 0 of a
     training run is otherwise the one thing in it that cannot be replayed.

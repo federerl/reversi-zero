@@ -96,9 +96,9 @@ a { color: var(--accent); }
 <p>Technically yes, with three things that have to be designed rather than assumed. The adapter used for evaluation (<code>src/reversi/agents/edax.py</code>, Edax 4.6 built from source on the cluster) already plays complete games move by move; what has not been verified is the training data path.</p>
 <ul>
   <li><strong>Edax's moves cannot supply policy targets.</strong> In self-play, each position is stored with the share of search visits every move received, and the network learns to imitate that. Edax runs a different search and gives no such numbers. So Edax plies can only advance the game; only the agent's own moves yield training examples, roughly half as many per game as self-play. Groups must be matched on training examples and gradient updates, not on game counts.</li>
-  <li><strong>Value targets from a weak opponent bias the value head.</strong> Positions from games the agent almost always wins get labelled "winning" more often than in self-play. The Step 2 result below shows the value head is already overconfident in exactly this way, so this is a real risk and not a hypothetical one. The choice is between using external games for policy targets only, or for both and checking calibration afterwards. It has to be recorded before training.</li>
+  <li><strong>Value targets from a weak opponent bias the value head.</strong> Positions from games the agent almost always wins get labeled "winning" more often than in self-play. The Step 2 result below shows the value head is already overconfident in exactly this way, so this is a real risk and not a hypothetical one. The choice is between using external games for policy targets only, or for both and checking calibration afterwards. It has to be recorded before training.</li>
   <li><strong>Cost accounting.</strong> Edax search time per move depends on level; equal game counts do not mean equal compute. The plan logs games, moves, updates, Edax depth and elapsed time per group.</li>
-  <li><strong>Status:</strong> the smoke test in the proposal (a few L3/L5 games in both colours, legality, pass handling, result signs, wall time) has not been run yet. It is a day of work and it is worth doing only if Group C is in scope.</li>
+  <li><strong>Status:</strong> the smoke test in the proposal (a few L3/L5 games in both colors, legality, pass handling, result signs, wall time) has not been run yet. It is a day of work and it is worth doing only if Group C is in scope.</li>
 </ul>
 
 <h3>Q3. What does an Edax level actually mean?</h3>
@@ -112,7 +112,7 @@ a { color: var(--accent); }
 <h2>2. Results</h2>
 
 <h3>Step 0: protocol audit (merged, PR #52)</h3>
-<p>The historical "63% against Greedy" for Run 1 generation 60 rested on 30 games, interval 46% to 78%. The audit froze one evaluation protocol for everything that follows: 200 games per pairing, 50 simulations per move, four random opening plies with colours swapped on the same opening, Wilson intervals, Bradley-Terry ratings. It also added a third checkpoint so that each comparison changes one thing: <strong>gen60</strong> (Run 1), <strong>control120</strong> (same recipe trained to generation 120), <strong>gen120</strong> (the ownership-head recipe at generation 120).</p>
+<p>The historical "63% against Greedy" for Run 1 generation 60 rested on 30 games, interval 46% to 78%. The audit froze one evaluation protocol for everything that follows: 200 games per pairing, 50 simulations per move, four random opening plies with colors swapped on the same opening, Wilson intervals, Bradley-Terry ratings. It also added a third checkpoint so that each comparison changes one thing: <strong>gen60</strong> (Run 1), <strong>control120</strong> (same recipe trained to generation 120), <strong>gen120</strong> (the ownership-head recipe at generation 120).</p>
 
 <h3>Step 1: the pattern reproduces, and every loss to Greedy is a wipeout (merged, PR #53)</h3>
 <p>3,000 games, six entrants. Gate A passed.</p>
@@ -125,7 +125,7 @@ a { color: var(--accent); }
 </table></div>
 <ul>
   <li>177 of the 179 network losses to Greedy are <strong>wipeouts</strong>: the network ends the game with zero discs, half of them within 13 to 15 moves of the opening and the earliest at move 5. No loss lasted 50 moves; the losses to Minimax-d4 almost all went the full distance. Greedy wiped Random 9 times and Minimax-d4 twice.</li>
-  <li>No colour effect. The 90%/50% black-white split quoted earlier is withdrawn (Step 0).</li>
+  <li>No color effect. The 90%/50% black-white split quoted earlier is withdrawn (Step 0).</li>
   <li>Twice the training (gen60 to control120) gains 57 rating points and changes nothing against Greedy. The ownership head halves the wipeouts at the same generation.</li>
 </ul>
 
@@ -173,7 +173,7 @@ a { color: var(--accent); }
 <tr><th>option</th><th>what it tests</th><th>cost</th></tr>
 <tr><td><strong>A/B fine-tune from control120</strong>: continue self-play (A) versus self-play with a small share of games against Greedy and Minimax-d4 (B), matched on training examples, two seeds each</td><td>Does opponent exposure remove the wipeouts, and does it transfer to the held-out roster?</td><td>About 20 generations per run, a few GPU-hours each; four runs</td></tr>
 <tr><td><strong>Add Group C</strong> (Edax L3/L5 in the mix)</td><td>Is a mature engine a better training opponent than hand-written ones?</td><td>Smoke test first (one day), then the same as above plus Edax time</td></tr>
-<tr><td><strong>Mechanism-targeted intervention</strong>: value target only, no new opponents, for example an auxiliary disc-count target or relabelling few-disc positions</td><td>Is the value head the whole story?</td><td>Cheapest; the least aligned with the opponent-diversity question</td></tr>
+<tr><td><strong>Mechanism-targeted intervention</strong>: value target only, no new opponents, for example an auxiliary disc-count target or relabeling few-disc positions</td><td>Is the value head the whole story?</td><td>Cheapest; the least aligned with the opponent-diversity question</td></tr>
 </table></div>
 <p>Recommendation: the A/B fine-tune with two seeds, Group C only if the smoke test is cheap. The full 120-generation runs from scratch are not needed to answer the question, and seeds matter more than generations here (two seeds of one recipe differed by 48 rating points earlier in the project).</p>
 

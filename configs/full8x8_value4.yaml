@@ -27,7 +27,7 @@
 # the shape that plays reasonable openings and misjudges endgames.
 #
 # The policy loss is roughly twice the value loss in magnitude for most of
-# training, and both are weighted 1.0, so the shared trunk has been optimising
+# training, and both are weighted 1.0, so the shared trunk has been optimizing
 # mostly for the policy. Weighting the value term by 4.0 makes it the larger of
 # the two and forces the trunk to carry information about who is ahead.
 #

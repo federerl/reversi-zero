@@ -75,7 +75,7 @@ def cooperative_stop(
     the same code then runs on a laptop and a cluster.
 
     Handlers are always restored on the way out, including if the body raises,
-    so a caller's own Ctrl-C behaviour is never left broken.
+    so a caller's own Ctrl-C behavior is never left broken.
     """
     flag = StopFlag()
     previous: dict[int, object] = {}
@@ -85,7 +85,7 @@ def cooperative_stop(
         name = signal.Signals(number).name
         if flag.requested:
             # Already asked once. The user means it -- restore the default
-            # behaviour and re-raise so the process actually dies.
+            # behavior and re-raise so the process actually dies.
             log.warning("%s received again; stopping immediately", name)
             signal.signal(number, signal.SIG_DFL)
             signal.raise_signal(number)

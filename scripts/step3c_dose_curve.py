@@ -158,7 +158,7 @@ def main() -> int:
             "control and three trained checkpoints at 50, 100, 256 and 800 simulations a move "
             "against Greedy and the random-playout search (research/step3c-terminal-check.md, "
             "section 7)",
-            "protocol": "200 games per pairing, 4-ply openings played with both colours, seed "
+            "protocol": "200 games per pairing, 4-ply openings played with both colors, seed "
             "20261025, one core per pairing; the entrant name is the frozen one so every "
             "budget draws the frozen scorecard's openings; 'plain' is the search as trained, "
             "'check' the same search with terminal_check on",

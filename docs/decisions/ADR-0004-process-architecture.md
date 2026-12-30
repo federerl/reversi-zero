@@ -13,7 +13,7 @@ One generation of `full8x8` is 600 games × ~58 plies × 200 simulations ≈
 PUCT argmax and a backup — all in Python. Training on that data is 800 steps over
 a 458k-parameter network: seconds of GPU time.
 
-The ratio is roughly 100:1. **Every hour spent optimising the trainer is wasted.**
+The ratio is roughly 100:1. **Every hour spent optimizing the trainer is wasted.**
 The only thing that matters is how fast games can be produced.
 
 And a measurement made that concrete: at batch size 1 the GPU does 499 positions
@@ -50,16 +50,16 @@ writing **its own** `.npz` shard, and exiting.
 It is the textbook answer, and it was rejected deliberately.
 
 A batching server that collects leaves from all workers would extract more GPU
-utilisation. But the gain it targets is *already captured* by stage 2 — each
+utilization. But the gain it targets is *already captured* by stage 2 — each
 worker is submitting batches of 24 — and it introduces this project's largest
 deadlock and backpressure surface in exchange.
 
 Independent processes are embarrassingly parallel, deadlock-free by construction,
 crash-tolerant (a dead worker loses only its own shard, and its games are re-run
 once), and work identically on Windows. For a project whose deliverable is
-*rigour*, a component that can hang under load is a bad trade for utilisation.
+*rigor*, a component that can hang under load is a bad trade for utilization.
 
-The trigger for revisiting was written down in advance: **GPU utilisation below
+The trigger for revisiting was written down in advance: **GPU utilization below
 40% while all six worker CPUs are above 90%.** That has not happened.
 
 ## The trainer stays synchronous
@@ -70,7 +70,7 @@ boundary.
 Asynchronous training uses hardware better. It also makes "which data trained
 which checkpoint" ambiguous, and makes resume and reproducibility harder to reason
 about. When the deliverable is a defensible measurement, that ambiguity costs more
-than the utilisation is worth.
+than the utilization is worth.
 
 ## What it cost, and the mistakes made
 
@@ -97,7 +97,7 @@ three of twenty-one pairings in two hours.
 ## The same shape, applied to the arena
 
 Day 15 extended this to `difficulty/calibrate.py`. A round robin's pairings are
-independent, so they parallelise the same way — one process per pairing, each
+independent, so they parallelize the same way — one process per pairing, each
 loading its own network, no shared state.
 
 With one twist that follows from the same measurement as before: **the arena runs
@@ -111,7 +111,7 @@ theoretical for the life of the project.
 
 ## Revisit if
 
-* GPU utilisation is under 40% while worker CPUs are above 90% — then the P2
+* GPU utilization is under 40% while worker CPUs are above 90% — then the P2
   central batcher earns its complexity.
 * A machine with real GPU memory becomes available, at which point the six-worker
   contention that capped this at 2.25× may simply disappear.

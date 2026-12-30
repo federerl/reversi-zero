@@ -6,7 +6,7 @@ puts every checkpoint's score on every row in one picture, so that the two thing
 the series claims can be seen at once: the rows that moved (the Greedy family under
 the policy route) and the rows that did not (Edax, the earlier generation, the
 held-out random-playout search, at 50 simulations). The untrained control's 95%
-interval is the grey band on each row; a dot outside it is a checkpoint that reads
+interval is the gray band on each row; a dot outside it is a checkpoint that reads
 differently from the control by more than 200 games' noise.
 
 The checkpoints are sorted into four lanes by how they were trained: without any
@@ -33,7 +33,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from chain import BAND, GRID, INK, INK_2, INK_3, ROUTE_COLOUR, SURFACE, load, style
+from chain import BAND, GRID, INK, INK_2, INK_3, ROUTE_COLOR, SURFACE, load, style
 from matplotlib.lines import Line2D
 
 # The rows in the order they are drawn, top to bottom, grouped as the roster groups them.
@@ -91,15 +91,15 @@ CHECKPOINTS: list[tuple[str, str, str]] = [
 ]
 CONTROL = ("step3", "control120")
 
-# Vertical offset of each lane inside a row, and its colour. The material-target
+# Vertical offset of each lane inside a row, and its color. The material-target
 # checkpoint shares the "none" lane, drawn as an open diamond.
 LANE_OFFSET = {"none": -0.27, "material": -0.27, "games": -0.09, "weight": 0.09, "both": 0.27}
-LANE_COLOUR = {
+LANE_COLOR = {
     "none": INK_3,
     "material": INK,
-    "games": ROUTE_COLOUR["games"],
-    "weight": ROUTE_COLOUR["weight"],
-    "both": ROUTE_COLOUR["both"],
+    "games": ROUTE_COLOR["games"],
+    "weight": ROUTE_COLOR["weight"],
+    "both": ROUTE_COLOR["both"],
 }
 LANE_LABEL = {
     "none": "trained without searched opponent rows (Steps 3, 3b, 4)",
@@ -193,7 +193,7 @@ def main() -> None:
                     y,
                     marker="o",
                     markersize=6,
-                    markerfacecolor=LANE_COLOUR[lane],
+                    markerfacecolor=LANE_COLOR[lane],
                     markeredgecolor=SURFACE,
                     markeredgewidth=0.9,
                     linestyle="none",
@@ -252,7 +252,7 @@ def main() -> None:
                 [],
                 marker="D" if lane == "material" else "o",
                 markersize=6,
-                markerfacecolor=SURFACE if lane == "material" else LANE_COLOUR[lane],
+                markerfacecolor=SURFACE if lane == "material" else LANE_COLOR[lane],
                 markeredgecolor=INK if lane == "material" else SURFACE,
                 markeredgewidth=1.3 if lane == "material" else 0.9,
                 linestyle="none",

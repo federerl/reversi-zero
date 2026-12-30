@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Never let a stray CUDA probe or a downloaded wheel index change behaviour.
+  # Never let a stray CUDA probe or a downloaded wheel index change behavior.
   UV_FROZEN: "0"
   PYTHONHASHSEED: "0"
 

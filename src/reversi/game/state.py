@@ -7,7 +7,7 @@ and it removes the worst bug class in a tree search, where a node quietly holds
 a board that something else has since modified. Those are miserable to find, so
 we design them out at the start.
 
-Colours are stored as they are. ``black`` is always black's discs, never "the
+Colors are stored as they are. ``black`` is always black's discs, never "the
 current player's discs". The current-player view is produced later, only where
 it is needed, by the neural network's input encoding — keeping that conversion
 in exactly one place is what stops perspective bugs (contract C1).
@@ -26,7 +26,7 @@ class State:
     """One Reversi position.
 
     ``black`` and ``white`` are bitboards: bit ``i`` is set when square
-    ``i = row * size + col`` holds a disc of that colour. No square may be set
+    ``i = row * size + col`` holds a disc of that color. No square may be set
     in both.
     """
 
@@ -57,9 +57,9 @@ class State:
         """Build the next position from the mover's and waiter's disc sets.
 
         Working in "mine / theirs" terms rather than "black / white" keeps the
-        rules code colour-blind: the same lines run whoever is to move. This
+        rules code color-blind: the same lines run whoever is to move. This
         function is the single place where that view is turned back into
-        colours, so there is one place to get it wrong instead of many.
+        colors, so there is one place to get it wrong instead of many.
         """
         black, white = (mine, theirs) if self.to_move is Player.BLACK else (theirs, mine)
         return State(
@@ -90,7 +90,7 @@ class State:
 
 
 def initial_state(size: int = 8) -> State:
-    """The standard opening: four discs crossed in the centre, black to move.
+    """The standard opening: four discs crossed in the center, black to move.
 
     On a full-size board that is White on d4 and e5, Black on d5 and e4.
     """

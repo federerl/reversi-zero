@@ -7,7 +7,7 @@ Two terms, added, and an optional third:
          + ownership_weight * mean_squared_error(who owns each square, ownership head)
 
 **The policy term** asks the network to imitate the search. Not to imitate a human,
-and not to maximise anything -- just to predict, before searching, what searching
+and not to maximize anything -- just to predict, before searching, what searching
 would have concluded. Every time it gets better at that, the next search starts
 from a better place and concludes something better still.
 

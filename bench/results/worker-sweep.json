@@ -1,6 +1,6 @@
 {
   "what": "Worker count x games-in-flight, and simulations vs generation size.",
-  "why": "The plan's full8x8 profile (2500 games, 300 simulations) assumed a data-centre GPU. These are the numbers that replaced that assumption on the hardware the project actually has.",
+  "why": "The plan's full8x8 profile (2500 games, 300 simulations) assumed a data-center GPU. These are the numbers that replaced that assumption on the hardware the project actually has.",
   "machine": {
     "gpu": "NVIDIA RTX A1000 Laptop GPU",
     "gpu_memory_gib": 4.0,
@@ -116,6 +116,6 @@
       "replay_bytes_per_generation": 966656
     },
     "what_it_changes": "A generation is 12.2 minutes, not the 25 the config comment claims -- comfortably inside the 20-minute target. 300 simulations would be roughly 17.5 minutes and is therefore also affordable, which reverses the trade made in configs/full8x8.yaml. Left at 200 for the current run; worth revisiting for the next one.",
-    "lesson": "Benchmark at the batch size you intend to run, not a smaller one. The harness silently shrinks games_in_flight to the number of games available, which is correct behaviour and made the measurement mean something other than what it said."
+    "lesson": "Benchmark at the batch size you intend to run, not a smaller one. The harness silently shrinks games_in_flight to the number of games available, which is correct behavior and made the measurement mean something other than what it said."
   }
 }

@@ -10,8 +10,8 @@
 # and half is the position's disc share, (mine - theirs) / (mine + theirs) from
 # the mover's view. In a balanced position the share is near zero and the target
 # barely moves. Where the mover holds one disc against forty the share is about
-# -0.95, so a position that self-play labelled +1 (because the side with one
-# disc usually went on to win) is relabelled about 0. That is the region where
+# -0.95, so a position that self-play labeled +1 (because the side with one
+# disc usually went on to win) is relabeled about 0. That is the region where
 # Step 2 found the value head confidently wrong.
 #
 # The blend happens when a batch is drawn, so it applies to the copied replay

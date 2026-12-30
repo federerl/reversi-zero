@@ -17,7 +17,7 @@ something nobody ships. See `docs/web-app.md`.
 ## The board
 
 - [ ] Eight equal columns and eight equal rows, at every window size. The board
-      stays square; no row or column is thinner than its neighbours.
+      stays square; no row or column is thinner than its neighbors.
 - [ ] Legal moves for the side to move are marked with dots.
 - [ ] Playing a move flips the bracketed discs, and the flip is visible rather
       than instantaneous — you should be able to see what your move did.
@@ -46,23 +46,23 @@ something nobody ships. See `docs/web-app.md`.
 
 ## The claims the interface makes
 
-- [ ] Every opponent in the dropdown is labelled with a **measured** rating and
+- [ ] Every opponent in the dropdown is labeled with a **measured** rating and
       its 95% interval, never an adjective. "Generation 60 — 877 Elo", not
       "Hard".
-- [ ] Every thinking-time setting is labelled the same way.
+- [ ] Every thinking-time setting is labeled the same way.
 - [ ] No entry appears that has not been rated. The manifest build fails rather
       than showing an unmeasured option, so if the list renders at all, every row
       in it was measured.
 - [ ] The caption under the board explains where the numbers came from and admits
-      that neighbouring generations overlap.
+      that neighboring generations overlap.
 
 ## Controls
 
 - [ ] New game resets the board and the score.
-- [ ] Swap sides keeps the opponent and difficulty, changes only colour.
+- [ ] Swap sides keeps the opponent and difficulty, changes only color.
 - [ ] Take back is disabled at the start of a game and enabled once a move
       exists.
-- [ ] "Show where the agent searched" toggles the visualisation and survives a
+- [ ] "Show where the agent searched" toggles the visualization and survives a
       move.
 
 ## Keyboard and screen readers
@@ -71,7 +71,7 @@ something nobody ships. See `docs/web-app.md`.
 - [ ] Focus is visible — you can always tell which square you are on.
 - [ ] Each square's accessible name gives its coordinate, its contents, and
       whether it can be played: "d3, empty — you can play here".
-- [ ] Legality is not communicated by colour alone.
+- [ ] Legality is not communicated by color alone.
 
 ## Sizes
 

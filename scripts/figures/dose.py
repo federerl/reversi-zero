@@ -39,9 +39,9 @@ INK_3 = "#8a8985"
 GRID = "#e6e5e1"
 
 # The control is the reference and wears ink; the two trained recipes wear the route
-# colours of the chain figure (orange: a weight on the searched rows; aqua: more
-# games and a weight at once). The two seeds of the combined recipe share a colour.
-COLOUR = {
+# colors of the chain figure (orange: a weight on the searched rows; aqua: more
+# games and a weight at once). The two seeds of the combined recipe share a color.
+COLOR = {
     "control120": INK_2,
     "Bw2-s1": "#eb6834",
     "B240w2-s1": "#1baf7a",
@@ -104,7 +104,7 @@ def draw_panel(
 ) -> None:
     style(ax, title, budgets)
     for name in checkpoints:
-        c = COLOUR[name]
+        c = COLOR[name]
         for variant, dash, face in (("plain", "solid", c), ("check", (0, (4, 3)), SURFACE)):
             pts = series(table, name, opponent, variant)
             if not pts:
@@ -210,7 +210,7 @@ def main() -> None:
         0.07,
         0.895,
         "Each line is one checkpoint playing the same 200 games (the frozen openings, both "
-        "colours) at four search budgets.\n"
+        "colors) at four search budgets.\n"
         "Solid, filled: the search as trained. Dashed, open: the same search with the "
         "terminal check, which looks one move ahead for a game-ending reply.",
         fontsize=8,
@@ -223,8 +223,8 @@ def main() -> None:
         Line2D([], [], color=INK_2, linewidth=1.6, label="plain search"),
         Line2D([], [], color=INK_2, linewidth=1.6, linestyle=(0, (4, 3)), label="with the check"),
     ]
-    colour_handles = [
-        Line2D([], [], color=COLOUR[n], marker="o", markersize=6, linewidth=1.6, label=text)
+    color_handles = [
+        Line2D([], [], color=COLOR[n], marker="o", markersize=6, linewidth=1.6, label=text)
         for n, text in LEGEND.items()
     ]
     common = {
@@ -236,7 +236,7 @@ def main() -> None:
         "columnspacing": 1.6,
     }
     fig.legend(handles=style_handles, bbox_to_anchor=(0.07, 0.055), ncol=2, **common)
-    fig.legend(handles=colour_handles, bbox_to_anchor=(0.07, 0.0), ncol=3, **common)
+    fig.legend(handles=color_handles, bbox_to_anchor=(0.07, 0.0), ncol=3, **common)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=args.dpi, facecolor=SURFACE)

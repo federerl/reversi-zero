@@ -6,7 +6,7 @@
  * this build so far actually was: the effect that drives the agent's turn
  * listed the "thinking" flag as a dependency, and its first act is to set it --
  * so React tore the effect down and its cleanup aborted the search that had
- * just started. The agent cancelled itself on every move and sat at
+ * just started. The agent canceled itself on every move and sat at
  * "Thinking…" forever.
  *
  * Every assertion in this file would have failed on that build, and none of the

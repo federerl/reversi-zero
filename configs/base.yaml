@@ -55,7 +55,7 @@ train:
 
 arena:
   every_n_generations: 5
-  games: 200                  # must be even: colours split exactly 50/50
+  games: 200                  # must be even: colors split exactly 50/50
   opening_plies: 4            # seeded random opening book; played twice, swapped
   min_legal_after_opening: 2
   baselines: [random, greedy, minimax4]
