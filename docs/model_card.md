@@ -32,8 +32,8 @@ value estimate — the diagnostic in `docs/experiments.md` records that ownershi
 turns out to be nearly unpredictable in Othello until the endgame, which is the
 opposite of why it was tried.
 
-The network never sees colour. Both planes and the value are from the point of
-view of whoever is about to move, so black-to-move and the colour-swapped
+The network never sees color. Both planes and the value are from the point of
+view of whoever is about to move, so black-to-move and the color-swapped
 white-to-move position are *the same input* — the network learns Othello once
 rather than twice. See ADR-0002.
 
@@ -47,7 +47,7 @@ run is what the difficulty levels vary.
 
 **Self-play only.** No human games, no opening book, no hand-written evaluation
 function, no positions from any external source. The agent began from randomly
-initialised weights and played itself.
+initialized weights and played itself.
 
 | | |
 |---|---|
@@ -56,7 +56,7 @@ initialised weights and played itself.
 | Generations | 120 |
 | Search per move during self-play | 200 simulations |
 | Exploration | Dirichlet noise at the root, ε = 0.25, α = 1.0 |
-| Opening randomisation | sample moves for the first 15 plies |
+| Opening randomization | sample moves for the first 15 plies |
 
 Positions where only one move is legal are not stored: there is nothing to learn
 from a forced move, and keeping them would bias the training set toward
@@ -76,7 +76,7 @@ any field is missing.
 | Hardware | one NVIDIA L40S (48 GB) on the CSSE Slurm cluster, 24 CPU cores |
 | Wall clock | 8 hours 20 minutes, across chained 24-hour jobs |
 | Software | Python 3.11.2, PyTorch 2.6.0+cu124, CUDA 12.4 |
-| Optimiser | SGD, momentum 0.9, weight decay 1e-4 |
+| Optimizer | SGD, momentum 0.9, weight decay 1e-4 |
 | Learning rate | 0.02, 200 warmup steps, cosine decay to lr/20 |
 | Batch size | 1024 |
 | Gradient steps | 96,000 (800 per generation) |
@@ -88,7 +88,7 @@ This is a small amount of compute by the standards of the method. It is one
 GPU for an evening, and the results below should be read in that light.
 
 The run stops and resumes cleanly between generations: a job near its wall clock
-is signalled, finishes the generation it is on, checkpoints, and the next job in
+is signaled, finishes the generation it is on, checkpoints, and the next job in
 the chain picks it up. That is what makes 120 generations reachable under a
 24-hour limit, and it was verified end to end before the run rather than assumed.
 
@@ -96,7 +96,7 @@ the chain picks it up. That is what makes 120 generations reachable under a
 
 ## Measured strength
 
-Every number here comes from colour-balanced games with a seeded opening book and
+Every number here comes from color-balanced games with a seeded opening book and
 no exploration noise. Ratings are Bradley–Terry, fit over the whole result matrix
 at once, with 95% bootstrap intervals, anchored so random play = 0.
 
@@ -130,7 +130,7 @@ curve, which is never cited as strength evidence anywhere in this repository.
 
 **The replacement claim:** +130 Elo over the network 0.0 shipped, which is in the
 table above because it played in this tournament. A 480-game match on that
-pairing gives 70.3% [66.1%, 74.2%], and the advantage holds with either colour.
+pairing gives 70.3% [66.1%, 74.2%], and the advantage holds with either color.
 
 **A rating in this table is not a property of a network.** Adding two generations
 to this very round robin moved every strong entrant by about 40 points without a
@@ -186,7 +186,7 @@ was even at level 5 and lost to everything above it.
 **It is not transitive.** Generation 120 takes 95% off the depth-4 search but
 only 80% off greedy, which the same tournament rates 86 Elo *weaker* than depth-4.
 A narrow self-play training distribution is the likely cause: the agent has seen
-very few of the positions a disc-maximising player steers into. Smaller than it
+very few of the positions a disc-maximizing player steers into. Smaller than it
 was at 0.0, where the two figures were 100% and 63%, but **not fixed** — and it
 is recorded in `docs/experiments.md` rather than smoothed over.
 
@@ -214,7 +214,7 @@ from losing — about one move in a hundred costing nearly a third of a win, whi
 the median decline costs nothing.
 
 So the tail is real and it is now a number rather than an impression. **Not
-changed**: how heavy a tail is too heavy is a judgement about the product, and
+changed**: how heavy a tail is too heavy is a judgment about the product, and
 the lever if it is judged too heavy is the guardrail, not the search budget. See
 `docs/ratings/difficulty-spread-gen120.json`.
 
@@ -289,7 +289,7 @@ conclusions to hold rather than the weights to match.
 | Published as | `models-v2`, file `reversi-8x8-gen120-e2-ownership.onnx` |
 | Checksum | sha256 `fb39b11358f6a65e…` for the PyTorch export; the ONNX file carries its own, in the sidecar beside it |
 | Engine | frozen at commit `1108566`; every number above was measured against it |
-| Licence | MIT, as the repository |
+| License | MIT, as the repository |
 
 The published filename carries the run because release assets share one flat
 namespace and more than one training run has a generation 60. See ADR-0007.

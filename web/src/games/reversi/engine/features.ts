@@ -8,15 +8,15 @@
  *     plane 1   my opponent's discs
  *     plane 2   the squares I may legally play
  *
- * The network never sees colour. Black to move with a given arrangement and
+ * The network never sees color. Black to move with a given arrangement and
  * white to move with the mirrored arrangement are the *same problem*, so they
- * get the same input and share every bit of training signal. A "which colour am
+ * get the same input and share every bit of training signal. A "which color am
  * I" plane would split that in half for nothing.
  *
  * The third plane is redundant -- the legal moves follow from the disc
  * positions -- but working them out means tracing runs of discs outward in
  * eight directions, which is a long chain of reasoning for a small
- * convolutional network to synthesise and it would pay for it in every
+ * convolutional network to synthesize and it would pay for it in every
  * position. The engine has just computed the answer anyway, so it gets handed
  * over. Cheap here, expensive there.
  *

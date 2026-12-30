@@ -9,7 +9,7 @@
 
 Step 3's group B played a fifth of its training data against Greedy and Minimax-d4 and recorded, from those games, only the positions the network moved from. The head probe (Step 3 results, section 5) found that the value head learned at those positions (+0.99 to +0.84 at the position before the fatal move) and not one ply later, at the position with Greedy to move (−0.98 before and after, where the exact answer is +1). That later position is the one the search reads when it judges the fatal move, and it was never a training example.
 
-Group B-both plays the same mix and also records the positions the opponent moves from. Each such position is labelled with the game's result from the opponent's side, as every position is labelled from its mover's side, and carries no policy target: no search ran there, so there is no visit distribution to learn, and the loss skips the policy term on that row. A fatal position with Greedy to move in a game the network lost by wipeout is therefore labelled +1, which is what the search needs to read there.
+Group B-both plays the same mix and also records the positions the opponent moves from. Each such position is labeled with the game's result from the opponent's side, as every position is labeled from its mover's side, and carries no policy target: no search ran there, so there is no visit distribution to learn, and the loss skips the policy term on that row. A fatal position with Greedy to move in a game the network lost by wipeout is therefore labeled +1, which is what the search needs to read there.
 
 The policy head is deliberately not trained at these positions. The alternative, a one-hot target on the move the opponent played, would raise the prior on Greedy's wiping reply, but the policy head is one function of the board with no notion of who is to move: trained to output Greedy's move where Greedy moved, it would prefer Greedy's move where the network moves too. If the value head is right one ply down, the search does not need the prior to find the danger: the child position itself reads as lost.
 
@@ -21,13 +21,13 @@ The policy head is deliberately not trained at these positions. The alternative,
 | B (Step 3) | 480 self-play + 240 external | network's positions | `configs/full8x8_step3_mix.yaml` |
 | **B-both** | 480 self-play + 120 external | both sides' positions, the opponent's value-only | `configs/full8x8_step3_both.yaml` |
 
-Step 3 matched groups on training examples, not games. An external game that records both sides yields about as many examples as a self-play game, so B-both plays 120 external games rather than 240 to keep the total near 600 self-play games' worth and the external share at a fifth. Of the 120, 60 are against Greedy and 60 against Minimax-d4, 30 as each colour. Everything else is the Step 3 recipe: twenty generations continued from `control120` with its replay window, two seeds (1337 and 1338), the same search budget, noise and trainer.
+Step 3 matched groups on training examples, not games. An external game that records both sides yields about as many examples as a self-play game, so B-both plays 120 external games rather than 240 to keep the total near 600 self-play games' worth and the external share at a fifth. Of the 120, 60 are against Greedy and 60 against Minimax-d4, 30 as each color. Everything else is the Step 3 recipe: twenty generations continued from `control120` with its replay window, two seeds (1337 and 1338), the same search budget, noise and trainer.
 
 The groups A and B are not re-run; B-both is compared against the Step 3 checkpoints on the same scorecard.
 
 ## 3. Evaluation
 
-The frozen Step 1 protocol on the frozen roster, exactly as for Step 3: 200 games per pairing, 100 seeded openings in both colours, 50 simulations, no exploration noise, seed 20261025. The scorecard rows are unchanged (held out: Edax L7/L5/L3, random-playout search; retention: generation 60; seen: Greedy, Minimax-d4; seen family; sanity). The head probe and the value calibration check are re-run on both final checkpoints.
+The frozen Step 1 protocol on the frozen roster, exactly as for Step 3: 200 games per pairing, 100 seeded openings in both colors, 50 simulations, no exploration noise, seed 20261025. The scorecard rows are unchanged (held out: Edax L7/L5/L3, random-playout search; retention: generation 60; seen: Greedy, Minimax-d4; seen family; sanity). The head probe and the value calibration check are re-run on both final checkpoints.
 
 ## 4. Predictions, written before the runs
 

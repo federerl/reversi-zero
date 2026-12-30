@@ -54,7 +54,7 @@ def test_external_games_are_spread_evenly_not_bunched() -> None:
     assert gaps <= {2, 3}
 
 
-def test_opponents_take_turns_and_colours_alternate() -> None:
+def test_opponents_take_turns_and_colors_alternate() -> None:
     schedule = OpponentSchedule(100, 40, ("greedy", "minimax-d2"))
     assignments = [schedule.assignment(i) for i in schedule.external_indices()]
     assert all(a is not None for a in assignments)

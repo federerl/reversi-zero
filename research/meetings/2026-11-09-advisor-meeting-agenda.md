@@ -19,7 +19,7 @@ Every number below is in the Step [4](../step4-results.md), [5](../step5-results
 
 ## 1. The chain since November 2
 
-All five steps start from the same checkpoint, the control recipe at generation 120, train twenty more generations, and are evaluated under the frozen protocol of [Step 1](../step1-pilot-results.md): 200 games per pairing, 50 simulations a move, fixed seed, every game recorded. Training self-play searches at 200 simulations; the evaluation deliberately searches at 50, where a reply the prior puts under 5% is often never visited, so the prior itself shows on the scorecard. Two seeds per group. The reading that matters most is the **held-out random-playout row** ([Step 3 results, section 4](../step3-results.md#4-the-random-playout-search-finds-the-same-hole-knowing-nothing)): an opponent with no learned or hand-written knowledge that finds the same one-move hole on different boards, so a change on that row is the network learning the tactic rather than memorising the positions of the opponents it trained against.
+All five steps start from the same checkpoint, the control recipe at generation 120, train twenty more generations, and are evaluated under the frozen protocol of [Step 1](../step1-pilot-results.md): 200 games per pairing, 50 simulations a move, fixed seed, every game recorded. Training self-play searches at 200 simulations; the evaluation deliberately searches at 50, where a reply the prior puts under 5% is often never visited, so the prior itself shows on the scorecard. Two seeds per group. The reading that matters most is the **held-out random-playout row** ([Step 3 results, section 4](../step3-results.md#4-the-random-playout-search-finds-the-same-hole-knowing-nothing)): an opponent with no learned or hand-written knowledge that finds the same one-move hole on different boards, so a change on that row is the network learning the tactic rather than memorizing the positions of the opponents it trained against.
 
 | step | what was changed | pre-registered expectation | what happened | wipeouts vs Greedy (control: 65) | held-out row (control: 34) |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ F4 is the figure the report's argument rests on, and it is drawn:
 
 ![The Greedy-family and held-out wipeouts of every checkpoint from Steps 5 to 8, against the fatal searched rows it was trained on times the weight on them](../figures/chain-weighted-count.png)
 
-The grey band is the nine checkpoints trained without searched rows; the dashed line is the exact check on the untrained control. Read left to right: the family falls at every step along the axis, through weight 8; the held-out row reaches the band's floor by a weighted count of 200 and stays there, from either route, except one of the combined group's three seeds, at 12, on the check's line.
+The gray band is the nine checkpoints trained without searched rows; the dashed line is the exact check on the untrained control. Read left to right: the family falls at every step along the axis, through weight 8; the held-out row reaches the band's floor by a weighted count of 200 and stays there, from either route, except one of the combined group's three seeds, at 12, on the check's line.
 
 F6 is drawn too, and it is the figure that says what F4's floor is:
 
@@ -92,7 +92,7 @@ Nothing else is queued for the writing weeks; what remains needs a decision (sec
 Phase 2, December to January, toward a workshop paper, in order of what most changes the claim:
 
 1. **A second knowledge-free opponent**, so the transfer result rests on more than one row.
-2. **A second tactic or a second game** with the same signature (a usually favourable state, one refuting reply, a lesson outnumbered in the data), 6×6 Othello first if the board size is cheap to parameterise.
+2. **A second tactic or a second game** with the same signature (a usually favorable state, one refuting reply, a lesson outnumbered in the data), 6×6 Othello first if the board size is cheap to parameterize.
 3. **The lesson-to-look-alike ratio varied on purpose**, by weighting those rows in the value loss, to predict when the value head moves: the Step 3b count turned into a measurable quantity.
 4. The population baseline: decide in December whether to run it or state in the limitations that it addresses strategic weaknesses and this one is tactical.
 

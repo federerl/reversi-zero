@@ -1,7 +1,7 @@
 """The policy-value network and its adapter (test matrix T13).
 
 These run on CPU with tiny networks. The point is not that the network is any
-good -- it is randomly initialised and knows nothing -- but that its shapes,
+good -- it is randomly initialized and knows nothing -- but that its shapes,
 ranges and determinism are what every layer above assumes.
 """
 
@@ -86,10 +86,10 @@ def test_forward_rejects_wrongly_shaped_input() -> None:
 
 
 def test_one_position_gets_the_same_answer_whatever_it_is_batched_with() -> None:
-    """In eval mode the answer for a position must not depend on its neighbours.
+    """In eval mode the answer for a position must not depend on its neighbors.
 
     This is the test that catches a model left in training mode. Batch norm in
-    training mode normalises using the current batch's statistics, so the same
+    training mode normalizes using the current batch's statistics, so the same
     position batched with 63 others gets a different answer than it does alone --
     and self-play would then be searching on numbers that wobble with whatever
     else happened to be in flight.

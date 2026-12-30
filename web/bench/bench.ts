@@ -13,7 +13,7 @@
  *   **network**  one forward pass, nothing else. If this is slow, the runtime is
  *                the cost and batching or threads are the answers.
  *   **search**   a whole move. The difference between this and `network` times
- *                the simulation count is what the tree and the marshalling
+ *                the simulation count is what the tree and the marshaling
  *                between JavaScript and WebAssembly cost.
  *
  * Open `/bench/` on the device in question. It prints a table.

@@ -74,7 +74,7 @@ def test_the_first_reason_is_the_one_remembered() -> None:
 
 
 def test_installing_handlers_restores_them_afterwards() -> None:
-    """A caller's own Ctrl-C behaviour must not be left broken."""
+    """A caller's own Ctrl-C behavior must not be left broken."""
     import signal
 
     before = signal.getsignal(signal.SIGINT)

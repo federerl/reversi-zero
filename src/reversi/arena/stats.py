@@ -83,13 +83,13 @@ def wilson_interval(
 
     rate = wins / games
     denominator = 1.0 + z * z / games
-    centre = (rate + z * z / (2 * games)) / denominator
+    center = (rate + z * z / (2 * games)) / denominator
     spread = (z / denominator) * np.sqrt(rate * (1 - rate) / games + z * z / (4 * games * games))
 
     return Interval(
         point=rate,
-        low=float(max(0.0, centre - spread)),
-        high=float(min(1.0, centre + spread)),
+        low=float(max(0.0, center - spread)),
+        high=float(min(1.0, center + spread)),
         confidence=0.95,
     )
 

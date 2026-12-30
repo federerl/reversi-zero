@@ -70,7 +70,7 @@ export function opponent(player: Player): Player {
   return player === BLACK ? WHITE : BLACK;
 }
 
-/** The mover's own discs. The engine never canonicalises colour into the state. */
+/** The mover's own discs. The engine never canonicalizes color into the state. */
 export function mine(state: State): Bits {
   return state.toMove === BLACK ? state.black : state.white;
 }

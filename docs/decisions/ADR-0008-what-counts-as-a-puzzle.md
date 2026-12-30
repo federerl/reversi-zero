@@ -24,7 +24,7 @@ The difficulty is that "worth asking" is a claim about a *person* — about what
 somebody would be inclined to play — and this repository has no person to
 consult. Everything else it publishes is measured from play. A selection rule
 that encoded one author's taste about which endgames are instructive would be the
-one hand-typed judgement in a project whose whole argument is that it does not
+one hand-typed judgment in a project whose whole argument is that it does not
 have any.
 
 ## The decision
@@ -55,7 +55,7 @@ here" is only a fact about the position when no tie-break saves it. Taking one o
 the tied moves instead would also make a committed artifact depend on a random
 draw, which it must not.
 
-**Difficulty is derived from the same two sources**, never labelled: how narrow the
+**Difficulty is derived from the same two sources**, never labeled: how narrow the
 win is (how many legal moves keep it), how much of the network's probability rests
 on losing moves, and whether grabbing discs loses. An integer on 0–100, so a
 shipped ordering cannot hinge on a float comparison.
@@ -71,7 +71,7 @@ learned from self-play is.
 strongest in the hands of a strong player. It fails the standard the rest of this
 repository is held to: every generated artifact here — the engine fixtures, the
 ratings, the difficulty configuration — is produced from measurement, precisely so
-that nobody has to trust the author's judgement about Othello. Nobody here is a
+that nobody has to trust the author's judgment about Othello. Nobody here is a
 strong enough player for their taste to be worth trusting, and the honest response
 to that is to not rely on it rather than to hide it.
 

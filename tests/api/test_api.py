@@ -210,7 +210,7 @@ def test_asking_for_a_move_in_a_finished_game_is_refused(client: TestClient) -> 
 
 def test_unknown_fields_are_refused(client: TestClient) -> None:
     """extra='forbid' everywhere: a typo'd field is an error, not a silent no-op."""
-    response = client.post("/api/new-game", json={"board_size": 8, "colour": "black"})
+    response = client.post("/api/new-game", json={"board_size": 8, "color": "black"})
     assert response.status_code == 422
 
 

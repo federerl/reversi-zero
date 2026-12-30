@@ -4,7 +4,7 @@ This is what everything else in the project exists to produce, and what every
 strength number is measured on.
 
 **Exploration is off, and that is checked at construction rather than trusted.**
-During self-play the search deliberately randomises its opening preferences so
+During self-play the search deliberately randomizes its opening preferences so
 the training games vary. Leaving that on while measuring strength would mean
 every result understates the agent by an unknown amount -- and nothing would fail,
 no test would go red, the numbers would simply be quietly wrong. So building this

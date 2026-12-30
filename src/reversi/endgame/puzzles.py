@@ -545,7 +545,7 @@ def write_obf(destination: Path, puzzles: Sequence[Puzzle]) -> int:
     text = "\n".join(lines) + "\n"
     destination.parent.mkdir(parents=True, exist_ok=True)
     # Newlines held to LF rather than left to the platform. ``.gitattributes``
-    # normalises the committed copy either way, but this file is also read
+    # normalizes the committed copy either way, but this file is also read
     # directly by Edax on the machine that wrote it, and a stray carriage return
     # at the end of a problem line is not something an outside parser has to
     # tolerate.

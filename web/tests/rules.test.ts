@@ -179,9 +179,9 @@ describe("the input encoding puts each disc on the right square", () => {
     }
   });
 
-  it("gives the network the same board whichever colour is to move", () => {
-    // The reason there is no colour plane: black to move and white to move with
-    // the colours swapped are the same problem, so they get the same input and
+  it("gives the network the same board whichever color is to move", () => {
+    // The reason there is no color plane: black to move and white to move with
+    // the colors swapped are the same problem, so they get the same input and
     // share every bit of training signal.
     const [black, white, toMove] = cases[0]!;
     const state = stateOf(black, white, toMove);

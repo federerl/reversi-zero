@@ -3,7 +3,7 @@
 The experiment log quotes a handful of results from Run 1's cross-generation
 tournament: the score against Greedy at each generation, the score against
 Minimax-d4, Minimax-d4's own score against Greedy, and a split of the Greedy
-result by colour. All of them should be readable off ``docs/crossgen.json``,
+result by color. All of them should be readable off ``docs/crossgen.json``,
 which is the report that tournament wrote. This script reads them off and
 prints each quoted number next to the number the report actually holds, so
 any claim that the report does not support stands out.
@@ -28,7 +28,7 @@ QUOTED_BY_GENERATION = {
 }
 QUOTED_GREEDY_CI = (0.46, 0.78)
 QUOTED_MINIMAX_D4_VS_GREEDY = 0.97
-QUOTED_GEN60_VS_GREEDY_BY_COLOUR = {"as black": 0.90, "as white": 0.50}
+QUOTED_GEN60_VS_GREEDY_BY_COLOR = {"as black": 0.90, "as white": 0.50}
 
 
 def matchup(report: dict, a: str, b: str) -> tuple[dict, bool]:
@@ -47,7 +47,7 @@ def score_for(row: dict, first: bool) -> tuple[float, float, float]:
 
     The report stores every number from its first agent's point of view. When the
     agent asked about was second, its score is one minus the first agent's, and
-    its colours are the first agent's colours swapped.
+    its colors are the first agent's colors swapped.
     """
     if first:
         return row["score_a"], row["score_as_black"], row["score_as_white"]
@@ -95,10 +95,10 @@ def main(path: Path) -> int:
     check("gen60 vs greedy, interval low", QUOTED_GREEDY_CI[0], low)
     check("gen60 vs greedy, interval high", QUOTED_GREEDY_CI[1], high)
 
-    print("\ngen60 against Greedy, split by colour:")
+    print("\ngen60 against Greedy, split by color:")
     _, as_black, as_white = score_for(row, first)
-    check("gen60 vs greedy as black", QUOTED_GEN60_VS_GREEDY_BY_COLOUR["as black"], as_black)
-    check("gen60 vs greedy as white", QUOTED_GEN60_VS_GREEDY_BY_COLOUR["as white"], as_white)
+    check("gen60 vs greedy as black", QUOTED_GEN60_VS_GREEDY_BY_COLOR["as black"], as_black)
+    check("gen60 vs greedy as white", QUOTED_GEN60_VS_GREEDY_BY_COLOR["as white"], as_white)
 
     print()
     if mismatches:

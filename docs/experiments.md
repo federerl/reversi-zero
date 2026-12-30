@@ -11,7 +11,7 @@ search; whether it plays better is a separate question, answered by playing.
 
 ## Run 1 — `20260827-030939-full8x8-60cfdda-s1337`
 
-**Question.** Can the pipeline take randomly initialised weights and produce an
+**Question.** Can the pipeline take randomly initialized weights and produce an
 8×8 agent that beats a depth-4 alpha-beta searcher?
 
 **Setup.** 8×8, 6 residual blocks × 64 channels (458,696 parameters), 200
@@ -23,7 +23,7 @@ flight each. RTX A1000 laptop GPU, 4 GB.
 
 ### Result: yes, decisively
 
-Bradley–Terry ratings from a round robin of 28 pairings, 30 colour-balanced
+Bradley–Terry ratings from a round robin of 28 pairings, 30 color-balanced
 games each, 4-ply seeded opening book, anchored at Random = 0:
 
 | agent | Elo | 95% bootstrap interval |
@@ -71,10 +71,10 @@ available every move — producing lopsided positions the agent increasingly nev
 meets. Training made it better in-distribution and further from Greedy's
 distribution at the same time.
 
-There is a supporting signal: against Greedy the colour split is 90% as black
+There is a supporting signal: against Greedy the color split is 90% as black
 against 50% as white, an asymmetry that appears against no other opponent.
 
-> **Correction (2026-10-25).** The colour split above is withdrawn. The report
+> **Correction (2026-10-25).** The color split above is withdrawn. The report
 > this section cites, `docs/crossgen.json`, has generation 60 scoring 60% as
 > black (9 of 15) and 67% as white (10 of 15) against Greedy, and no other
 > record of that pairing exists. The remaining numbers in this section were
@@ -120,7 +120,7 @@ that plays reasonable openings and misjudges endgames.
 
 1. **The value loss is under-weighted.** `value_loss_weight` is 1.0 while the
    policy term is roughly twice as large in magnitude for most of training, so
-   the shared trunk may be optimising mostly for the policy. Cheapest to test: one
+   the shared trunk may be optimizing mostly for the policy. Cheapest to test: one
    config change and one run.
 2. **The value head is too small.** One 1×1 convolution to a single plane, then
    64 hidden units. That is a very narrow channel through which to express
@@ -201,7 +201,7 @@ It never came close to the 0.60 the prediction asked for. The best it reached wa
 ### What it cost, measured by playing
 
 Both runs have a checkpoint at generation 53, so the comparison is exact: same
-generation, same games played, same self-play compute. 200 colour-balanced games,
+generation, same games played, same self-play compute. 200 color-balanced games,
 4-ply opening book, no exploration noise.
 
 | | score for run 2 | 95% Wilson interval | record |
@@ -278,7 +278,7 @@ showed between generations 40 and 60 is seen a second time, or not.
 | generation 60 rates within run 1's 95% interval (774–1028) against the same baselines | run 1 was representative; a single seed is enough to compare recipes against |
 | generation 60 rates clearly above or below run 1 | seed and hardware noise is large, and every recipe comparison in this document needs a second seed before it is believed |
 | the value loss again stops improving near generation 5 and drifts upward | the plateau is the recipe's, not the laptop's |
-| generations 60 to 120 rate above generation 60 with non-overlapping intervals | run 1 stopped early; the plateau was an artefact of stopping |
+| generations 60 to 120 rate above generation 60 with non-overlapping intervals | run 1 stopped early; the plateau was an artifact of stopping |
 
 The wall-clock per generation is recorded as the cluster baseline that E1's cost
 is compared against.
@@ -308,7 +308,7 @@ end. Run 1's value plateau was not the laptop's doing.
 
 Both generation-60 checkpoints were entered in one tournament with the baselines
 and run 4's checkpoints (`docs/ratings/runs-1-3-4-matched-generations.json`: 11
-entrants, 100 colour-balanced games per pairing, 4-ply openings, 50 simulations,
+entrants, 100 color-balanced games per pairing, 4-ply openings, 50 simulations,
 Bradley–Terry anchored at Random = 0, bootstrap intervals). Ratings are
 comparable **within** that table only; a different field gives a different scale,
 which is why these numbers are smaller than the +877 of run 1's original table.
@@ -350,7 +350,7 @@ it at this self-play budget.
 
 A 100-game pairing cannot see a 55% effect. So the two questions above were
 replayed as single pairings of 1000 games each, split across 62 CPU processes
-(same protocol otherwise: colour-balanced, 4-ply seeded openings, 50 simulations,
+(same protocol otherwise: color-balanced, 4-ply seeded openings, 50 simulations,
 no exploration noise; `docs/ratings/head-to-head-1000.json`):
 
 | pairing | score | 95% Wilson | record |
@@ -405,7 +405,7 @@ generation; that is reported alongside, not hidden.
 
 **Fallback.** If the cluster bench shows a generation would exceed twenty minutes
 (the wall-clock signal arrives fifteen minutes before the limit, and the current
-generation must finish inside that window), the run is cancelled before it has
+generation must finish inside that window), the run is canceled before it has
 produced anything and resubmitted as `full8x8_e1_8x96.yaml`: 8 blocks of 96
 channels, about 1.34 M parameters. The prediction below applies unchanged.
 
@@ -600,7 +600,7 @@ head scored on the 34,720 positions of its own last generation, grouped by how
 far into the game each position is, against two reference predictors. "All
 empty" says every square ends up unowned; on a finished board every square is
 occupied, so its error is 1.0 by construction. "Board as is" says every disc
-stays the colour it is now and every empty square stays empty.
+stays the color it is now and every empty square stays empty.
 
 | moves into the game | head | all empty | board as is |
 |---|---|---|---|
@@ -613,15 +613,15 @@ stays the colour it is now and every empty square stays empty.
 
 For the first thirty moves the head is no better than "all empty". And "board as
 is" is the *worst* predictor at every stage, worse than saying nothing: discs flip
-so much in Reversi that a square's current colour is anti-informative about its
-final colour. That is the difference from Go, where the idea comes from and where
+so much in Reversi that a square's current color is anti-informative about its
+final color. That is the difference from Go, where the idea comes from and where
 territory settles early. In Reversi, who owns a square is close to unknowable
 until the last ten moves, and the head learned exactly the part that is knowable.
 
 ### Strength: decisively better anyway
 
 1000-game head-to-head matches against the control at matched generations
-(`docs/ratings/head-to-head-e2-1000.json`; colour-balanced, 4-ply seeded
+(`docs/ratings/head-to-head-e2-1000.json`; color-balanced, 4-ply seeded
 openings, 50 simulations, no exploration noise):
 
 | pairing | score for E2 | 95% Wilson | record | about |
@@ -662,7 +662,7 @@ simulations; the difficulty ladder plays at 16 to 800.
 
 The 0.0 agent (run 1, generation 60, 256 simulations) was statistically even with
 Edax at level 5 and lost to level 6 and above. The same protocol on E2's
-generation 120 (`docs/ratings/edax-e2-g120.json`; 80 colour-balanced games per
+generation 120 (`docs/ratings/edax-e2-g120.json`; 80 color-balanced games per
 level, 4-ply seeded openings, 256 simulations, Edax 4.6 built from source on the
 cluster, book off, one thread):
 
@@ -708,7 +708,7 @@ give no number for a board this size or a budget this small.
 
 **Setup.** No training. Run 4's generation-120 network entered one tournament four
 times, at `c_puct` 1.0, 1.5, 2.5 and 4.0, alongside Random, Greedy, Minimax-d2 and
-Minimax-d4: 8 entrants, 28 pairings, 200 colour-balanced games each, 4-ply
+Minimax-d4: 8 entrants, 28 pairings, 200 color-balanced games each, 4-ply
 openings, 50 simulations, one Bradley–Terry fit anchored at Random = 0
 (`docs/ratings/cpuct-sweep-e1-g120.json`; 93 minutes on 64 CPU cores).
 
@@ -809,7 +809,7 @@ recorded because it is consistent with each change doing what it did alone.
 ### Strength: ahead early, level by the end
 
 1000-game head-to-head matches against run 5 (E2 alone) at matched generations
-(`docs/ratings/head-to-head-e12-1000.json`; colour-balanced, 4-ply seeded openings,
+(`docs/ratings/head-to-head-e12-1000.json`; color-balanced, 4-ply seeded openings,
 50 simulations, no exploration noise):
 
 | pairing | score for E1+E2 | 95% Wilson | record | about |
@@ -1041,7 +1041,7 @@ moved the agent by tens of Elo. How much does the search budget move it?
 
 **Setup.** No training. Run 5's generation 120, the 1.0 candidate, at 50, 256,
 800, 1600 and 3200 simulations per move against Edax levels 6 to 9: 80
-colour-balanced games per cell, 4-ply seeded openings, no exploration noise, one
+color-balanced games per cell, 4-ply seeded openings, no exploration noise, one
 thread each side (`docs/ratings/sims-curve-e2-g120.json`; 1,600 games, 71 minutes
 on 64 CPU cores).
 
@@ -1080,7 +1080,7 @@ level 8. The browser search is not letting it show that.
   worth more than any recipe change measured so far and goes into the 1.0 web
   work in place of the WebGPU hours run 6 freed.
 * An exact endgame solver for the last empties is the second lever, and the one
-  that addresses the level-9 plateau. It is hand-written and will be labelled as
+  that addresses the level-9 plateau. It is hand-written and will be labeled as
   such wherever the agent is described.
   *Built and validated since* — see "The endgame solver" at the end of this file.
   It is **not** wired into play, so the plateau above is still the measurement
@@ -1103,7 +1103,7 @@ is the one user-facing claim in this project still doing that.
 **Setup.** One checkpoint, four levels, differing only in how much they search
 and how they choose. Rated against each other and against the three frozen
 baselines, all in a single Bradley–Terry fit anchored at random play = 0.
-Colour-balanced with a seeded 4-ply opening book, no exploration noise.
+Color-balanced with a seeded 4-ply opening book, no exploration noise.
 
 Using **one** network is the point. If the rungs separate, the separation comes
 from the method rather than from four different models.
@@ -1157,7 +1157,7 @@ guardrail first and narrow by visit count second.
   building its result object — `TournamentResult` was imported for type checking
   only and did not exist at runtime. The ratings here are refitted from the
   pairing scores the run logged, which is the whole input the fit needs, so
-  nothing was replayed. Per-colour splits and game lengths were lost with the
+  nothing was replayed. Per-color splits and game lengths were lost with the
   process.
 * **One checkpoint.** These ratings describe generation 60. A weaker network
   would likely show narrower gaps, since a bad move costs less when every move is
@@ -1215,7 +1215,7 @@ not any number this repository has produced.
    cannot tell them apart.
 2. Rate the combinations that the interface actually offers, or stop offering the
    ones that were never rated. Four levels times six opponents is 24 combinations
-   presented as if each were characterised; four were.
+   presented as if each were characterized; four were.
 3. Reconsider whether sampling is the right way to make a level weak. Fewer
    simulations lowers strength without adding variance; temperature lowers it by
    adding variance. The current levels change both at once, so their separate
@@ -1257,10 +1257,10 @@ Two protocol choices are worth stating, because either one done the other way
 would produce a wrong answer that looks fine:
 
 *The unit is an opening pair, not a game.* Every opening is played twice with the
-colours swapped, so the two games of a pair are strongly anti-correlated —
-whoever the opening favours tends to win one and lose the other. Treating those
+colors swapped, so the two games of a pair are strongly anti-correlated —
+whoever the opening favors tends to win one and lose the other. Treating those
 as independent draws understates the chance variance, and the measurement would
-then report overdispersion that is an artefact of the protocol rather than a
+then report overdispersion that is an artifact of the protocol rather than a
 property of the level. Pairs are independent of each other; games within a pair
 are not.
 
@@ -1324,7 +1324,7 @@ By the time the run went out, the release tournament had settled that the networ
 *shipping* is run 5's generation 120, and a consistency measurement of the
 outgoing network answers a question nobody will have. So it ran on gen120 and the
 file is named for it, which is the same rule ADR-0007 applies to published models:
-identify the artefact by what produced it, not by its position in a run.
+identify the artifact by what produced it, not by its position in a run.
 
 This has one consequence for the numbers below, and it is not a small one -- see
 the power caveat.
@@ -1400,7 +1400,7 @@ the code disagreeing with its own documentation.
 `_acceptable` applies the guardrail filter only `if level.guard > 0.0`. So zero
 does not mean "the strictest possible guard", it means **no guard at all**, and
 Max simply plays its most-visited move -- which is the standard AlphaZero choice
-and is stronger than picking on value. The behaviour is right. The docstring on
+and is stronger than picking on value. The behavior is right. The docstring on
 `DifficultyLevel.guard` says `0 means "only the best move"`, and that is false.
 
 Worth knowing because the calibration's guardrail check (S15e) only ever inspects
@@ -1418,7 +1418,7 @@ rather than the filter.
   is judged too heavy. Casual at 0.35 permits a 0.295 move at the 99th percentile;
   0.25 would cut that tail without touching the median, at some cost in weakness.
 * **No change shipped yet.** The tail is now measured rather than suspected, and
-  what counts as too heavy is a judgement about the product. Recorded, not acted
+  what counts as too heavy is a judgment about the product. Recorded, not acted
   on.
 * **The between-games protocol needs a stronger reference** before its half of
   the question is worth quoting.
@@ -1441,7 +1441,7 @@ levels *as shipped*.
 **Setup.** Identical to the original: one checkpoint, four levels differing only
 in how much they search and how they choose, rated against each other and the
 three frozen baselines in a single Bradley-Terry fit anchored at random play = 0.
-21 pairings, 300 games each, colour-balanced from a seeded 4-ply book, no
+21 pairings, 300 games each, color-balanced from a seeded 4-ply book, no
 exploration noise. 500 of Casual's own moves inspected for the guardrail.
 
 ### Result
@@ -1732,7 +1732,7 @@ claim. That failed in fifteen seconds:
 only found 244 usable openings of 500 asked for on a 8x8 board after 50000 attempts.
 ```
 
-A match draws one opening per pair of games and plays it twice with the colours
+A match draws one opening per pair of games and plays it twice with the colors
 swapped, so 1000 games needs 500 distinct openings. **There are only 244 usable
 distinct 4-ply openings on an 8x8 board.** 488 games is the ceiling at this
 opening depth, and the match ran at 480.
@@ -1759,10 +1759,10 @@ about the agent.
 | gen120 vs random | 99.8% [98.8%, 100.0%] | 479W 1L 0D |
 | run1-gen60 vs random | 99.0% [97.6%, 99.6%] | 475W 5L 0D |
 
-The advantage holds with either colour -- 66.5% as black, 74.2% as white -- which
+The advantage holds with either color -- 66.5% as black, 74.2% as white -- which
 is the cheap check that a result this size is a real strength difference and not
-a perspective bug. Contract C1 says the network never sees colour; a gap that
-appeared with one colour and not the other would say otherwise.
+a perspective bug. Contract C1 says the network never sees color; a gap that
+appeared with one color and not the other would say otherwise.
 
 70.3% is **+150 Elo** as a pairwise estimate, with the score interval mapping to
 +116 to +184. The round robin's pooled answer of +130 sits inside that, and the
@@ -1812,7 +1812,7 @@ saying so.
 * **Generation 15 is the sixth rung; generation 20 is not.** Both were rated to
   find out. Generation 20 lands at +764.7 [710.0, 828.1] and overlaps generation
   35 below it, which is the one thing a rung may not do. Generation 15 clears both
-  neighbours. Rating two and publishing one is the same discipline as rating six
+  neighbors. Rating two and publishing one is the same discipline as rating six
   generations and publishing four: the fit chooses, not the author.
 
   Generations 15 and 20 cannot both appear either -- they are 43 Elo apart with
@@ -1842,7 +1842,7 @@ saying so.
 
 **Run:** 2026-09-01, generation 60 at the `strong` setting (256 simulations),
 against [Edax 4.6](https://github.com/abulmo/edax-reversi) at a range of levels.
-Colour-balanced with the arena's 4-ply opening book, Edax's own book disabled.
+Color-balanced with the arena's 4-ply opening book, Edax's own book disabled.
 
 **Question.** Every number in this repository is the agent measured against
 baselines written in this repository. The scale is anchored at a random player we
@@ -1877,7 +1877,7 @@ honest form of a crossover: the level at which neither side is measurably ahead.
 
 The agent learned Othello from nothing but self-play, with no human games, no
 opening book and no hand-written evaluation, in nine hours on a laptop GPU. It
-plays a recognised engine's five-ply search to a draw. That is the first
+plays a recognized engine's five-ply search to a draw. That is the first
 statement about this agent that does not depend on anything else in this
 repository.
 

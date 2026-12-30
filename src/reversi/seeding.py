@@ -4,7 +4,7 @@ One ``seed`` per run; everything else is *derived* from it, so a run is fully
 described by that single integer plus its config.
 
 Derivation uses BLAKE2b rather than the builtin ``hash()``: ``hash()`` of a str
-or tuple containing a str is randomised per interpreter process unless
+or tuple containing a str is randomized per interpreter process unless
 ``PYTHONHASHSEED`` is pinned, which would make worker seeds differ between the
 parent and a spawned child on the same run. BLAKE2b is stable across processes,
 platforms, and Python versions.

@@ -52,7 +52,7 @@ export function ResultDialog({
   return (
     <dialog
       ref={ref}
-      // The same frame as the game's own result dialog: a centred card, not a
+      // The same frame as the game's own result dialog: a centered card, not a
       // full-bleed box. `.game-over` carries only the entrance animation.
       className="game-over panel m-auto w-[min(92vw,30rem)] p-0 text-ink backdrop:bg-black/65"
       aria-labelledby="puzzle-result"

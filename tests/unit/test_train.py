@@ -1,7 +1,7 @@
-"""The loss, the learning-rate schedule, and one optimisation step.
+"""The loss, the learning-rate schedule, and one optimization step.
 
 The most useful test in here is the last one: take a single batch and train on it
-repeatedly until the network has memorised it. If a network cannot overfit one
+repeatedly until the network has memorized it. If a network cannot overfit one
 batch, no amount of data will help it -- something is disconnected. It is the
 cheapest possible check that the whole gradient path actually works.
 """
@@ -72,7 +72,7 @@ def test_illegal_actions_contribute_nothing_to_the_loss() -> None:
 
     That is why the model can safely emit unmasked logits (contract C5): a wild
     number on an illegal action cannot change the loss, only the softmax
-    normaliser -- and the search would never reach that action anyway.
+    normalizer -- and the search would never reach that action anyway.
     """
     target = torch.zeros(1, WIDTH)
     target[0, 2] = 1.0
@@ -85,7 +85,7 @@ def test_illegal_actions_contribute_nothing_to_the_loss() -> None:
     noisy = float(policy_value_loss(wild, torch.zeros(1, 1), target, torch.zeros(1)).policy)
 
     # Not equal -- the softmax denominator changed -- but the *target* put no
-    # weight there, so the change is only through normalisation.
+    # weight there, so the change is only through normalization.
     assert noisy > quiet
     assert noisy - quiet < 1.0
 
@@ -187,7 +187,7 @@ def test_the_schedule_rejects_nonsense() -> None:
 
 
 def fixed_batch(size: int = 16, *, seed: int = 0) -> Batch:
-    """A batch whose targets are consistent, so it can actually be memorised."""
+    """A batch whose targets are consistent, so it can actually be memorized."""
     rng = np.random.default_rng(seed)
     planes = rng.integers(0, 2, size=(size, features.IN_PLANES, BOARD, BOARD)).astype(np.float32)
 
@@ -221,7 +221,7 @@ def test_one_step_reports_what_happened() -> None:
     assert 0.0 <= metrics["policy_entropy"] <= math.log(WIDTH) + 1e-5
 
 
-def test_the_network_can_memorise_a_single_batch() -> None:
+def test_the_network_can_memorize_a_single_batch() -> None:
     """The cheapest check that the gradient path is connected end to end.
 
     If this fails, no amount of data would help: something between the batch and
@@ -240,7 +240,7 @@ def test_the_network_can_memorise_a_single_batch() -> None:
     assert last["value_mae"] < first["value_mae"]
 
 
-def test_the_configured_learning_rate_reaches_the_optimiser() -> None:
+def test_the_configured_learning_rate_reaches_the_optimizer() -> None:
     """A schedule nobody applies is a comment."""
     trainer, _ = small_trainer(lr=5e-3, warmup_steps=10)
     metrics = trainer.train_on(fixed_batch())
@@ -251,7 +251,7 @@ def test_the_configured_learning_rate_reaches_the_optimiser() -> None:
 
 
 @pytest.mark.parametrize("optimizer", ["adamw", "sgd"])
-def test_both_optimisers_train(optimizer: str) -> None:
+def test_both_optimizers_train(optimizer: str) -> None:
     trainer, _ = small_trainer(optimizer=optimizer, lr=1e-2)
     batch = fixed_batch(seed=1)
 
@@ -273,11 +273,11 @@ def test_gradients_are_clipped() -> None:
     assert metrics["grad_norm"] > 0.01
 
 
-def test_the_trainer_state_includes_the_optimiser() -> None:
+def test_the_trainer_state_includes_the_optimizer() -> None:
     """Resuming without it means the first steps after a restart are wrong-sized.
 
     AdamW keeps a running estimate per parameter; dropping it on resume makes the
-    optimiser behave as if the run had just started.
+    optimizer behave as if the run had just started.
     """
     trainer, _ = small_trainer()
     trainer.train_on(fixed_batch())
@@ -287,7 +287,7 @@ def test_the_trainer_state_includes_the_optimiser() -> None:
     assert state["global_step"] == 1
     assert "model" in state
     assert "optimizer" in state
-    assert state["optimizer"]["state"], "optimiser state should not be empty after a step"
+    assert state["optimizer"]["state"], "optimizer state should not be empty after a step"
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +316,7 @@ def test_weight_zero_leaves_the_target_alone() -> None:
     assert torch.equal(out, z)
 
 
-def test_a_one_disc_win_is_relabelled_to_about_zero_at_half_weight() -> None:
+def test_a_one_disc_win_is_relabeled_to_about_zero_at_half_weight() -> None:
     """The case the setting exists for: self-play said +1, the board says one disc."""
     z = torch.tensor([1.0])
     out = blend_value_target(z, weight=0.5, source="current", planes=_planes_for(1, 39))

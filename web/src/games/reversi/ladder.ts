@@ -72,7 +72,7 @@ interface ManifestBaseline {
  * "Expert", while the disc-counting baseline sat four points from flipping word.
  *
  * Position is the durable fact. The ladder's *order* is measured, and the gaps
- * between neighbours are stable even when the absolute numbers are not, so the
+ * between neighbors are stable even when the absolute numbers are not, so the
  * nth rung of n is a claim that survives a refit. The rating itself is still
  * shown, one click away in the note, where it belongs with the interval that
  * qualifies it.
@@ -137,7 +137,7 @@ export function rungFor(modelId: string): Rung {
   return LADDER.find((rung) => rung.modelId === modelId) ?? LADDER[0]!;
 }
 
-/** "Level 4", the name a player recognises. */
+/** "Level 4", the name a player recognizes. */
 export function rungName(rung: Rung): string {
   return `Level ${rung.level}`;
 }

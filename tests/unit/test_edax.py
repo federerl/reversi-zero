@@ -57,7 +57,7 @@ def test_square_names_round_trip_for_every_square() -> None:
 
 def test_a_square_name_is_a_column_letter_and_a_row_number() -> None:
     # Index = row * 8 + col with row 0 at the top, which is the same order Edax
-    # reads the board in -- so this is a relabelling, not a transformation.
+    # reads the board in -- so this is a relabeling, not a transformation.
     assert square_name(0) == "A1"
     assert square_name(7) == "H1"
     assert square_name(56) == "A8"

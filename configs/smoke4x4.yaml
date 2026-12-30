@@ -1,12 +1,12 @@
 # 4x4 pipeline-validation profile.
 #
 # This is NOT a result. 4x4 exists solely to prove the full loop -- self-play,
-# replay, training, checkpointing, arena -- can take randomly initialised weights
+# replay, training, checkpointing, arena -- can take randomly initialized weights
 # and produce measurable strength. It must finish in <=10 minutes on the dev
 # laptop (14 cores, CPU-only torch) and <=20 minutes on a 2-core CI runner.
 #
 # Gate (tests/integration/test_smoke4x4.py):
-#   >= 90% vs Random and >= 65% vs Greedy over 200 colour-balanced games.
+#   >= 90% vs Random and >= 65% vs Greedy over 200 color-balanced games.
 #
 # If this profile stops learning, nothing downstream is trustworthy.
 

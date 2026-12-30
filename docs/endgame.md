@@ -60,7 +60,7 @@ different lessons, and a solver that returns +1/0/−1 cannot tell them apart.
 
 Negamax with alpha-beta pruning. *Negamax* is the usual way to write a two-player
 search when the two players want opposite things: instead of one routine that
-maximises and another that minimises, there is one routine, and each level negates
+maximizes and another that minimizes, there is one routine, and each level negates
 what the level below it returned. *Alpha-beta* is the pruning rule — the search
 carries a window of scores still worth knowing about, and stops examining a branch
 the moment it can prove the branch cannot change the answer. Neither changes the
@@ -180,7 +180,7 @@ published number in this repository already uses.
 The dangerous part is the shape of the failure. On the roughly 90% of positions
 whose perfect play fills the board, the two conventions agree exactly — so a check
 that ignored the difference would have **passed**, while hiding every case where
-it mattered. They also optimise different objectives, so they can prefer different
+it mattered. They also optimize different objectives, so they can prefer different
 moves, which means this is not a display detail that could be patched at the edge.
 
 The solver therefore implements both. Validation runs in Edax's convention;
@@ -364,7 +364,7 @@ over: shown during it, the ranking would be the answer key.
 **Nothing is locked.** A gate would be the obvious reading of a staged
 progression and the wrong call for a page strangers land on: hiding stage 4 behind
 twelve solved puzzles mostly stops a visitor from seeing the interesting ones. The
-order is carried by arrangement and labelling instead of by refusing input.
+order is carried by arrangement and labeling instead of by refusing input.
 
 Progress is remembered per browser, keyed by the position itself, so a regenerated
 curriculum keeps what survives it and drops what does not. It is a bookmark, not a

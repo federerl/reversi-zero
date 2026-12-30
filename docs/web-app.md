@@ -49,7 +49,7 @@ The trained networks are not in git — model weights never are in this repo, an
 `.onnx` is not an exception to that. Export them from a training run:
 
 ```bash
-# a play-only copy of the checkpoint (no optimiser state), then the browser's copy
+# a play-only copy of the checkpoint (no optimizer state), then the browser's copy
 uv run reversi export runs/<run-id>/checkpoints/gen_00060.pt models/gen60.pt
 uv run reversi export-onnx models/gen60.pt web/public/models/reversi-8x8-gen60.onnx
 ```
@@ -216,7 +216,7 @@ by a clock: `Strong` searches for up to 1.2 seconds and `Max` for up to 2.0,
 spending however many simulations fit. On the machine above, `Max` reaches about
 560 of its 800.
 
-The interface reports the number it actually reached, and the level is labelled
+The interface reports the number it actually reached, and the level is labeled
 "up to 2.0 s per move" rather than "800 simulations", because on most devices it
 will not get there and saying otherwise would be the interface overstating how
 hard the agent thought.
@@ -292,7 +292,7 @@ way `rules.ts` is checked against the Python rules.
 A search is hundreds of network calls. On the page's main thread that would
 freeze the tab for the whole of it — no hover, no scroll, and a "stop thinking"
 button that could not be clicked. In a worker the board stays live, which is
-also what makes cancelling a search a real action rather than a decoration.
+also what makes canceling a search a real action rather than a decoration.
 
 ### Two engines, one interface
 

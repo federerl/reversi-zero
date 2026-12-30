@@ -14,7 +14,7 @@ The figures, in the order they answer questions:
    the baselines drawn in so the numbers mean something.
 2. **strength over generations** -- win rate against each baseline as training
    progressed, with Wilson bands.
-3. **losses** -- policy and value against training step. Labelled a *diagnostic*,
+3. **losses** -- policy and value against training step. Labeled a *diagnostic*,
    because it is not evidence of strength and the caption says so.
 4. **throughput** -- self-play rate and generation time, for the record.
 """
@@ -59,14 +59,14 @@ def plot_ratings(report: dict[str, Any], out: Path) -> None:
     elos = [r["elo"] for r in ratings]
     lows = [r["elo"] - (r["ci_low"] if r["ci_low"] is not None else r["elo"]) for r in ratings]
     highs = [(r["ci_high"] if r["ci_high"] is not None else r["elo"]) - r["elo"] for r in ratings]
-    colours = [AGENT if n.startswith("gen") else BASELINE for n in names]
+    colors = [AGENT if n.startswith("gen") else BASELINE for n in names]
 
     fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=160)
     ax.barh(
         names,
         elos,
         xerr=[lows, highs],
-        color=colours,
+        color=colors,
         height=0.6,
         error_kw={"ecolor": MUTED, "capsize": 3, "elinewidth": 1},
     )
@@ -80,7 +80,7 @@ def plot_ratings(report: dict[str, Any], out: Path) -> None:
         0.99,
         -0.16,
         f"{report['protocol']['games_per_pair']} games per pairing, "
-        f"{report['protocol']['opening_plies']}-ply opening book, colours balanced",
+        f"{report['protocol']['opening_plies']}-ply opening book, colors balanced",
         transform=ax.transAxes,
         ha="right",
         fontsize=7.5,

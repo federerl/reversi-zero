@@ -42,7 +42,7 @@ def result(state: State) -> Outcome:
 
 
 def result_for(state: State, player: Player) -> Outcome:
-    """The same result, expressed for a specific colour rather than the mover.
+    """The same result, expressed for a specific color rather than the mover.
 
     Used when recording a finished game: each stored position needs the outcome
     from the point of view of whoever was to move *in that position*, and the

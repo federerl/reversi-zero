@@ -56,7 +56,7 @@ Concretely:
 | the replay buffer's `z` | from the point of view of whoever moved in that position |
 | the API's `value` field | from the mover's view, and the payload says so explicitly |
 
-Colours are **never** canonicalised in `State` — `black` always means black's
+Colors are **never** canonicalized in `State` — `black` always means black's
 discs. The mover's-view conversion happens in exactly one place, the feature
 encoder, so there is a single line to get right rather than five.
 
@@ -91,13 +91,13 @@ always-Black convention you could read it directly.
 
 We accepted that because the cost lands on a human reading a log occasionally,
 while the benefit lands on every line of the search. Under always-Black, the
-backup would have to flip conditionally on the node's colour, and every
-comparison in the selection rule would need a colour-dependent sign. Conditional
+backup would have to flip conditionally on the node's color, and every
+comparison in the selection rule would need a color-dependent sign. Conditional
 sign logic that is *usually* right is precisely the failure mode described above.
 
 The second reason is contract C1: with a mover's-view encoding, a position and
-its colour-swapped twin are the *same input* to the network, so it learns Reversi
-once instead of once per colour. That halving of the effective training data is a
+its color-swapped twin are the *same input* to the network, so it learns Reversi
+once instead of once per color. That halving of the effective training data is a
 real cost, and it only pays off if the value convention matches the encoding
 convention.
 
@@ -117,7 +117,7 @@ The third is the one that would catch a pass-shaped special case; the fourth
 would catch an accumulation bug that a sign test alone would miss.
 
 `tests/unit/test_features.py` covers the encoding half: a position and its
-colour-swapped twin, with the mover swapped too, must encode to byte-identical
+color-swapped twin, with the mover swapped too, must encode to byte-identical
 arrays.
 
 ## Alternatives considered

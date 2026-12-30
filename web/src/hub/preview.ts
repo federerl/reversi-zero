@@ -12,7 +12,7 @@
 import games from "../games/reversi/engine/__fixtures__/games.json";
 import { apply, initialState, type State } from "../games/reversi/engine/rules";
 
-/** Far enough in that both colours hold ground, before the board crowds. */
+/** Far enough in that both colors hold ground, before the board crowds. */
 export const PREVIEW_PLIES = 24;
 
 export function previewPosition(plies: number = PREVIEW_PLIES): State {

@@ -15,7 +15,7 @@ export interface GameOverDialogProps {
   result: "win" | "loss" | "draw";
   black: number;
   white: number;
-  /** Which colour the player was. */
+  /** Which color the player was. */
   humanIsBlack: boolean;
   /** What to call the other side, so the result names a real opponent. */
   opponentName: string;
@@ -69,8 +69,8 @@ export function GameOverDialog({
         <p className="mt-2 text-[0.95rem] text-muted">{detail}</p>
 
         <div className="mt-6 flex items-end justify-center gap-10">
-          <Count colour="black" count={black} name={humanIsBlack ? "You" : opponentName} />
-          <Count colour="white" count={white} name={humanIsBlack ? opponentName : "You"} />
+          <Count color="black" count={black} name={humanIsBlack ? "You" : opponentName} />
+          <Count color="white" count={white} name={humanIsBlack ? opponentName : "You"} />
         </div>
 
         {children && <div className="mt-6">{children}</div>}
@@ -95,11 +95,11 @@ export function GameOverDialog({
 }
 
 function Count({
-  colour,
+  color,
   count,
   name,
 }: {
-  colour: "black" | "white";
+  color: "black" | "white";
   count: number;
   name: string;
 }) {
@@ -107,12 +107,12 @@ function Count({
     <div className="flex min-w-0 flex-col items-center gap-2">
       <span
         aria-hidden="true"
-        className={`chip ${colour === "black" ? "chip-black" : "chip-white"} size-10`}
+        className={`chip ${color === "black" ? "chip-black" : "chip-white"} size-10`}
       />
       {/* Named for the tests: the dialog's heading contains the opponent's
           level number, so reading the score out of the dialog's text picks up a
           digit that is not part of it. */}
-      <span data-count={colour} className="display text-5xl">
+      <span data-count={color} className="display text-5xl">
         {count}
       </span>
       <span className="max-w-[9rem] truncate text-sm text-muted">{name}</span>

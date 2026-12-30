@@ -73,7 +73,7 @@ runs/<run_id>/
   env.json  git.json     what machine and what commit produced this
   meta.json  cmdline.txt the run id, seed, and the exact command
   checkpoints/
-    gen_00007.pt         weights, optimiser state, RNG state
+    gen_00007.pt         weights, optimizer state, RNG state
     gen_00007.json       the same metadata as plain JSON, plus the .pt's checksum
                          and, on rated generations, elo_estimate
     latest.pt/.json      a copy of the newest (a copy, not a symlink -- Windows)
@@ -149,7 +149,7 @@ uv run reversi arena -c configs/full8x8.yaml --suite crossgen --run-id <id> --wo
 
 `crossgen` takes up to six of the run's saved generations, spread from first to
 last, adds Random, Greedy and two Minimax depths, plays every pairing the same
-number of colour-balanced games from seeded openings, and fits one rating table
+number of color-balanced games from seeded openings, and fits one rating table
 to the whole matrix (Bradley–Terry, anchored at Random = 0, with bootstrap
 intervals). The report lands at `runs/<id>/arena/crossgen.json`, in the shape the
 README figures and the web app's opponent list read.
@@ -305,8 +305,8 @@ interface should not be making. Five checks:
 | check | what it means |
 |---|---|
 | `monotonic` | ratings rise from Casual to Max |
-| `adjacent_gap` | neighbouring rungs at least 80 Elo apart |
-| `intervals_disjoint` | neighbouring 95% intervals do not overlap |
+| `adjacent_gap` | neighboring rungs at least 80 Elo apart |
+| `intervals_disjoint` | neighboring 95% intervals do not overlap |
 | `easiest_beats_random` | Casual beats Random, Wilson lower bound above 0.60 |
 | `guardrail` | Casual never played a move far below the best available |
 
@@ -320,7 +320,7 @@ more games rather than different levels.
 to widen the simulation ratio (8 / 64 / 400 / 1500), and failing that to ship
 three levels and say so in the README. Never four tiers that are not different.
 
-### The obvious next optimisation, not yet done
+### The obvious next optimization, not yet done
 
 The arena plays one game at a time. Self-play got 13.6x by advancing many games
 in lockstep so their network calls batch together, and the same trick applies

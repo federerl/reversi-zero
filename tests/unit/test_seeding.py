@@ -2,7 +2,7 @@
 
 One ``seed`` per run; everything else is derived. The critical property is
 cross-process stability: a worker spawned by the parent must derive the same
-seed the parent expects, which rules out the builtin ``hash()`` (randomised per
+seed the parent expects, which rules out the builtin ``hash()`` (randomized per
 process unless PYTHONHASHSEED is pinned).
 """
 
@@ -48,7 +48,7 @@ def test_matchup_seeds_are_distinct() -> None:
 
 
 def test_derivation_is_stable_across_processes() -> None:
-    """Rules out hash() randomisation: a spawned worker must agree with its parent."""
+    """Rules out hash() randomization: a spawned worker must agree with its parent."""
     code = "from reversi.seeding import derive_seed;print(derive_seed(1337, 'worker', 3, 0))"
     env = {**os.environ, "PYTHONHASHSEED": "random"}
     result = subprocess.run(

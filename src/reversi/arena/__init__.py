@@ -11,7 +11,7 @@ impossible rather than merely unlikely.
 
 A win rate on its own is not evidence. "19 wins from 20" and "950 from 1000"
 are both 95%, and only one of them means anything. So this package does three
-things: it runs matches *fairly* (equal colours, varied openings), it attaches
+things: it runs matches *fairly* (equal colors, varied openings), it attaches
 *uncertainty* to every number (Wilson intervals per matchup, bootstrap intervals
 per rating), and it *writes down why* a result should be believed.
 

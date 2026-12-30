@@ -224,7 +224,7 @@ def test_engines_agree_on_every_flip_direction(d_row: int, d_col: int) -> None:
     ever breaks, the failure names which one instead of pointing at ply 37 of
     game 4,912.
 
-    The board is 6x6: black plays the centre square, a white disc sits one step
+    The board is 6x6: black plays the center square, a white disc sits one step
     away in the direction being tested, and a black disc one step beyond closes
     the trap. Exactly one disc may flip.
     """

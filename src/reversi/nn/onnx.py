@@ -64,7 +64,7 @@ __all__ = [
 ONNX_OPSET = 18
 
 # Float32 arithmetic reordered by a different runtime drifts in the last few
-# digits. Anything beyond this is a real behaviour change, not rounding.
+# digits. Anything beyond this is a real behavior change, not rounding.
 AGREEMENT_TOLERANCE = 1e-4
 
 
@@ -127,7 +127,7 @@ def _embed_weights(path: Path) -> None:
         error: Module.MountedFiles is not available.
 
     Worse, it is version-dependent -- the same code embeds on one torch and
-    externalises on another -- so it worked everywhere it was developed and
+    externalizes on another -- so it worked everywhere it was developed and
     broke in CI.
 
     Reading the model back (which follows the reference) and writing it once

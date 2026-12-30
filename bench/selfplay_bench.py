@@ -1,7 +1,7 @@
-"""Measure where self-play actually spends its time, before optimising anything.
+"""Measure where self-play actually spends its time, before optimizing anything.
 
 Run this before changing anything for speed, and again afterwards. The plan's
-rule is that no optimisation stays in the repo without a before/after number in
+rule is that no optimization stays in the repo without a before/after number in
 ``bench/results/``, and this is what produces them.
 
     uv run python bench/selfplay_bench.py --device cuda --out bench/results/gpu.json

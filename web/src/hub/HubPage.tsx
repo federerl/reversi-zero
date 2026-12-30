@@ -79,7 +79,7 @@ function Hero({ game }: { game: GameEntry }) {
             </a>
           )}
           {game.ladderSummary !== undefined && (
-            <p className="text-[0.95rem] text-muted">{capitalise(game.ladderSummary)}</p>
+            <p className="text-[0.95rem] text-muted">{capitalize(game.ladderSummary)}</p>
           )}
         </div>
 
@@ -108,7 +108,7 @@ function Hero({ game }: { game: GameEntry }) {
             <p className="mt-3">
               <span className="text-ink-2">Othello or Reversi?</span> The same game. Reversi is the
               older name; Othello is the 1971 version that fixed the board at 8&times;8 and the
-              opening at four discs crossed in the centre, which is what this plays. The code and
+              opening at four discs crossed in the center, which is what this plays. The code and
               the project name say Reversi because that is what they were called first.
             </p>
           </div>
@@ -119,7 +119,7 @@ function Hero({ game }: { game: GameEntry }) {
 }
 
 /** "six levels, beginner to expert" as a sentence. */
-function capitalise(text: string): string {
+function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 

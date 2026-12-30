@@ -6,7 +6,7 @@ everything above it stays free of torch, and can be tested without one.
 
 Two settings here matter more than they look:
 
-* ``model.eval()`` -- batch normalisation behaves differently while training
+* ``model.eval()`` -- batch normalization behaves differently while training
   (it uses the statistics of the current batch) than when playing (it uses the
   averages it accumulated). Leaving the model in training mode means the answer
   for a position depends on which *other* positions happened to be in the same

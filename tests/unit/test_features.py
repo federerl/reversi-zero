@@ -81,11 +81,11 @@ def test_index_convention_is_row_times_size_plus_col() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Contract C1: colours are never shown to the network
+# Contract C1: colors are never shown to the network
 # ---------------------------------------------------------------------------
 
 
-def test_colour_swapped_position_encodes_identically() -> None:
+def test_color_swapped_position_encodes_identically() -> None:
     """The heart of contract C1.
 
     Take any position, swap every black disc for a white one and vice versa, and
@@ -94,7 +94,7 @@ def test_colour_swapped_position_encodes_identically() -> None:
     must therefore see exactly the same input, so that everything it learns about
     one applies to the other.
 
-    Without this, the network has to learn Reversi twice, once per colour, from
+    Without this, the network has to learn Reversi twice, once per color, from
     half the data each time.
     """
     state = board(MIDGAME, Player.BLACK)
@@ -110,7 +110,7 @@ def test_colour_swapped_position_encodes_identically() -> None:
 
 
 def test_same_board_different_mover_encodes_differently() -> None:
-    """The flip side: the colour swap only cancels out when *both* things swap."""
+    """The flip side: the color swap only cancels out when *both* things swap."""
     state = board(MIDGAME, Player.BLACK)
     other_turn = State(black=state.black, white=state.white, to_move=Player.WHITE, size=state.size)
     assert not np.array_equal(features.encode(state), features.encode(other_turn))

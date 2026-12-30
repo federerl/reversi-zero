@@ -185,7 +185,7 @@ def share(xs: list[bool]) -> float:
     return float(np.mean(xs)) if xs else float("nan")
 
 
-def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {"positions": len(rows)}
     if not rows:
         return out
@@ -271,7 +271,7 @@ def main() -> int:
             "checkpoint": checkpoints[net]["file"],
             "positions_from": source,
             "wipeouts": len(wiped),
-            "summary": {k: summarise([r for r in rows if r["k"] == k]) for k in PROBED_MOVES},
+            "summary": {k: summarize([r for r in rows if r["k"] == k]) for k in PROBED_MOVES},
             "positions": rows,
         }
         print(f"{net}: probed {len(rows)} positions from {len(wiped)} wipeouts", flush=True)

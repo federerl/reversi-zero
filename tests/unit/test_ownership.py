@@ -34,7 +34,7 @@ from reversi.data.shards import read_shard, write_shard
 from reversi.errors import ReplayError
 from reversi.game import symmetry
 from reversi.game.state import State, initial_state
-from reversi.nn.model import PolicyValueNet, normalise_arch
+from reversi.nn.model import PolicyValueNet, normalize_arch
 from reversi.train.loss import policy_value_loss
 from reversi.types import Player, policy_size
 
@@ -252,9 +252,9 @@ def test_old_architecture_records_still_describe_the_same_network() -> None:
     """A checkpoint written before the head existed has no ``ownership`` key."""
     model = PolicyValueNet(BOARD, n_blocks=1, channels=8, value_hidden=16)
     old_record = {k: v for k, v in model.arch().items() if k != "ownership"}
-    assert normalise_arch(old_record) == normalise_arch(model.arch())
+    assert normalize_arch(old_record) == normalize_arch(model.arch())
     with_head = PolicyValueNet(BOARD, n_blocks=1, channels=8, value_hidden=16, ownership=True)
-    assert normalise_arch(old_record) != normalise_arch(with_head.arch())
+    assert normalize_arch(old_record) != normalize_arch(with_head.arch())
 
 
 def test_the_ownership_term_is_masked_and_absent_when_not_asked_for() -> None:

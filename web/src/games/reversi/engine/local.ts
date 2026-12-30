@@ -56,7 +56,7 @@ export class LocalEngine implements Engine {
           const abort = () => {
             this.send({ type: "cancel", id });
             this.pending.delete(id);
-            reject(new DOMException("the search was cancelled", "AbortError"));
+            reject(new DOMException("the search was canceled", "AbortError"));
           };
 
           if (signal?.aborted) return abort();
@@ -99,7 +99,7 @@ export class LocalEngine implements Engine {
       return;
     }
 
-    if (response.type === "cancelled") {
+    if (response.type === "canceled") {
       this.pending.delete(response.id);
       return;
     }

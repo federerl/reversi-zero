@@ -129,7 +129,7 @@ def select_move(
 
     Why sample at all: without it, a network playing itself produces nearly the
     same game every time, and a training set of one game repeated thousands of
-    times teaches nothing. Randomising the opening plies is what makes self-play
+    times teaches nothing. Randomizing the opening plies is what makes self-play
     cover different positions. It is turned off after ``temp_moves`` plies,
     because randomness in the middlegame just adds noise to the value targets.
     """
@@ -158,7 +158,7 @@ def select_move(
 class MCTS:
     """The search itself. One instance per agent; ``run`` builds a fresh tree per move.
 
-    Trees are not reused between moves yet. Reuse is a measured optimisation for
+    Trees are not reused between moves yet. Reuse is a measured optimization for
     later (it also needs care: the promoted root must get *fresh* exploration
     noise, not noise layered on last move's noise).
     """
@@ -345,7 +345,7 @@ class MCTS:
         # first simulation ignores the network entirely and takes whichever move
         # happens to be numbered lowest. Flooring the count at 1 makes that first
         # choice follow the network's preference, which is the point of having
-        # one. Behaviour is identical from the second simulation onward.
+        # one. Behavior is identical from the second simulation onward.
         sqrt_total = sqrt(total) if total > 0 else 1.0
 
         # A move nobody has tried has no measured value, so it borrows the

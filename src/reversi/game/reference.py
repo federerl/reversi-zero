@@ -24,7 +24,7 @@ The rules implemented (standard Othello):
 1. Black moves first.
 2. A move is legal only if it traps at least one unbroken line of opponent
    discs between the new disc and another of your own discs.
-3. Every trapped disc flips to your colour.
+3. Every trapped disc flips to your color.
 4. If you have no legal move but your opponent does, you pass.
 5. If neither player has a legal move, the game ends.
 6. Whoever has more discs wins. Equal counts is a draw.
@@ -159,7 +159,7 @@ def on_board(row: int, col: int, size: int) -> bool:
 
 
 def initial_state(size: int = 8) -> RefState:
-    """The standard opening: four discs in the centre, arranged crosswise.
+    """The standard opening: four discs in the center, arranged crosswise.
 
     On a full-size board that is White on d4 and e5, Black on d5 and e4, Black
     to move. The same crossed pattern is used for the smaller boards.

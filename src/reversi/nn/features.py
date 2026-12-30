@@ -1,6 +1,6 @@
 """Turning a board position into the numbers the network reads.
 
-The network never sees colours. It sees three square-shaped grids, always from
+The network never sees colors. It sees three square-shaped grids, always from
 the point of view of whoever is about to move:
 
     plane 0   my discs
@@ -10,14 +10,14 @@ the point of view of whoever is about to move:
 That choice is contract C1, and it is the reason the network only has to learn
 Reversi once instead of twice. Black to move with a given arrangement and White
 to move with the mirrored arrangement are the *same problem*, so they get the
-same input and share every bit of training signal. Adding a "which colour am I"
+same input and share every bit of training signal. Adding a "which color am I"
 plane would split that in half for no gain.
 
 **Why the third plane, when it is derivable from the first two.** It is
 redundant in the strict sense: a network could work out the legal moves from the
 disc positions. But working them out means tracing runs of discs outward in
 eight directions, which is a long chain of reasoning for a small convolutional
-network to synthesise, and it would have to spend capacity doing it in every
+network to synthesize, and it would have to spend capacity doing it in every
 position. We already know the answer for free -- the engine just computed it --
 so we hand it over. Cheap for us, expensive for the network.
 

@@ -64,7 +64,7 @@ def select_generations(available: list[int], *, max_checkpoints: int) -> list[in
     The first and last available are always included, because the two questions a
     reader asks are "where did it start" and "where did it end". The pruner keeps
     every fifth checkpoint plus the last ten, so the spread is over what is on
-    disk, not over an idealised range.
+    disk, not over an idealized range.
     """
     if max_checkpoints < 2:
         msg = f"a cross-generation table needs at least 2 checkpoints, got {max_checkpoints}"

@@ -6,15 +6,15 @@
  * testability for free instead of requiring three separate implementations of
  * them, and it costs nothing at 64 elements.
  *
- * Legality is never encoded in colour alone: a legal square gets a visible dot,
+ * Legality is never encoded in color alone: a legal square gets a visible dot,
  * and its accessible name says so outright. A player who cannot distinguish the
  * dot from the felt still gets told.
  *
  * **How a disc turns over.** Each disc is one element with two faces, black on
- * the front and white on the back, and changing colour rotates it half a turn.
+ * the front and white on the back, and changing color rotates it half a turn.
  * React keeps the same element on a square across renders, so a flip is a CSS
  * transition on that element rather than a swap, and the eye sees a disc turn
- * rather than a colour change. Discs further from the placed disc start turning
+ * rather than a color change. Discs further from the placed disc start turning
  * later, which is how the flips in a real game happen: the placed disc lands,
  * and the line it captures turns over away from it.
  */
@@ -128,7 +128,7 @@ export function Board({ state, interactive, lastMove, visits, onPlay }: BoardPro
             const share = visits ? (visits[square] ?? 0) / peakVisits : 0;
 
             // How far this square is from the disc just placed, in king moves.
-            // Only discs that actually changed colour animate; the delay simply
+            // Only discs that actually changed color animate; the delay simply
             // makes those further along the captured line turn later.
             const ring =
               placed === null

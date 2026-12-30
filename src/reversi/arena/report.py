@@ -2,7 +2,7 @@
 
 A win rate on its own is not evidence. "Agent A scored 68% against Minimax-d4" is
 only meaningful alongside: which checkpoint A was, how hard it was allowed to
-think, which opponent weights were used, how many games, whether the colours were
+think, which opponent weights were used, how many games, whether the colors were
 even, which openings, what seed, and what code produced it.
 
 All of that goes in the report, because the question that eventually gets asked
@@ -10,7 +10,7 @@ is not "what was the number" but **"is the number trustworthy"**, and answering
 that six weeks later means having written it down at the time.
 
 **The fairness checks run on every report.** They are cheap, and the things they
-catch -- an odd number of games, a colour imbalance, an opening book that was
+catch -- an odd number of games, a color imbalance, an opening book that was
 silently empty -- would each bias a result by an amount nobody could estimate
 afterwards.
 """
@@ -60,7 +60,7 @@ class MatchReport:
                 "losses": result.losses,
                 "draws": result.draws,
             },
-            "by_colour": {
+            "by_color": {
                 "a_as_black": {
                     "games": result.games // 2,
                     "wins": result.wins_as_black,
@@ -94,7 +94,7 @@ def check_fairness(result: MatchResult, *, require_openings: bool = True) -> Non
 
     * an odd game count gives one agent an extra game as black, and black moves
       first;
-    * the colour totals not adding up means games were miscounted somewhere;
+    * the color totals not adding up means games were miscounted somewhere;
     * an empty opening book against deterministic agents means the "200 games"
       were one game played 200 times.
     """
@@ -108,10 +108,10 @@ def check_fairness(result: MatchResult, *, require_openings: bool = True) -> Non
         raise ArenaError(msg)
 
     if result.wins_as_black + result.wins_as_white != result.wins:
-        msg = "wins by colour do not add up to the total"
+        msg = "wins by color do not add up to the total"
         raise ArenaError(msg)
     if result.draws_as_black + result.draws_as_white != result.draws:
-        msg = "draws by colour do not add up to the total"
+        msg = "draws by color do not add up to the total"
         raise ArenaError(msg)
 
     if require_openings:
@@ -126,7 +126,7 @@ def check_fairness(result: MatchResult, *, require_openings: bool = True) -> Non
         if result.openings_used * 2 != result.games:
             msg = (
                 f"{result.openings_used} openings for {result.games} games: each "
-                "opening must be played exactly twice, once with each colour"
+                "opening must be played exactly twice, once with each color"
             )
             raise ArenaError(msg)
 

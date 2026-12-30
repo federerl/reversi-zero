@@ -3,7 +3,7 @@
 The held-out roster (``research/held-out-opponents.md``) asks for a
 random-playout tree search "at a fixed number of rollouts per move, chosen so
 that it scores roughly even against Minimax-d4". This script measures the
-candidates: each playout budget plays a colour-balanced match against
+candidates: each playout budget plays a color-balanced match against
 Minimax-d4 and, for context, against Greedy, from the same seeded 4-ply
 openings the evaluation protocol uses.
 

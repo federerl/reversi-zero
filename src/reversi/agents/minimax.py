@@ -98,9 +98,9 @@ def square_values(board_size: int) -> tuple[float, ...]:
             if on_edge_row and on_edge_col:
                 value = CORNER
             elif near_row and near_col:
-                value = X_SQUARE  # diagonal neighbour of a corner
+                value = X_SQUARE  # diagonal neighbor of a corner
             elif (on_edge_row and near_col) or (on_edge_col and near_row):
-                value = C_SQUARE  # edge neighbour of a corner
+                value = C_SQUARE  # edge neighbor of a corner
             elif on_edge_row or on_edge_col:
                 value = EDGE
             elif near_row or near_col:
@@ -188,7 +188,7 @@ def evaluate(state: State) -> float:
 
 
 def _ratio(mine: int, theirs: int) -> float:
-    """A difference normalised to [-100, 100], so terms stay comparable.
+    """A difference normalized to [-100, 100], so terms stay comparable.
 
     A raw difference would let whichever term happens to have the largest range
     dominate the others regardless of the weights.

@@ -6,7 +6,7 @@ The first is that the *agent* plays the level it says it does -- that a rung wit
 a guardrail actually applies it, and that the easiest rung is genuinely different
 from the hardest rather than differing only in a config file.
 
-The second is that the *judgement* is right: that a ladder which does not
+The second is that the *judgment* is right: that a ladder which does not
 separate is reported as failing. That matters more than it sounds. A calibration
 that reports success regardless is worse than none at all, because it puts a
 number on something nobody measured.
@@ -38,7 +38,7 @@ BOARD = 8
 
 
 def opinionated_stub() -> StubEvaluator:
-    """A stand-in with a clear favourite, so a guardrail has something to bite on.
+    """A stand-in with a clear favorite, so a guardrail has something to bite on.
 
     A uniform evaluator would make every move equally good, and a guardrail that
     never has to reject anything proves nothing.
@@ -206,7 +206,7 @@ def test_a_loosened_guardrail_is_reported_as_violated() -> None:
 
 
 # ===========================================================================
-# The judgement (S15a-d)
+# The judgment (S15a-d)
 # ===========================================================================
 
 
@@ -223,7 +223,7 @@ def table(entries: dict[str, tuple[float, float, float]]) -> RatingTable:
 
 
 class FakeTournament:
-    """Just enough of a tournament for the judgement to read."""
+    """Just enough of a tournament for the judgment to read."""
 
     def __init__(self, ratings: RatingTable) -> None:
         self.ratings = ratings

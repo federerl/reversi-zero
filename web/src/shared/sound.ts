@@ -1,5 +1,5 @@
 /**
- * The sounds of a board game, synthesised rather than downloaded.
+ * The sounds of a board game, synthesized rather than downloaded.
  *
  * A disc going down is a short, dull knock; a disc turning over is a quieter,
  * higher tick; the end of a game is three notes. All of it is made with the Web

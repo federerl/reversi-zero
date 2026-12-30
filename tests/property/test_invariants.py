@@ -186,7 +186,7 @@ def test_first_player_advantage_is_not_extreme() -> None:
     """A sanity check on the whole engine rather than on one rule.
 
     Under random play the two sides should win about equally often. A lopsided
-    result would point at something structural - a colour handled asymmetrically,
+    result would point at something structural - a color handled asymmetrically,
     or the wrong player moving first.
     """
     black_wins = white_wins = draws = 0
@@ -205,5 +205,5 @@ def test_first_player_advantage_is_not_extreme() -> None:
     share = black_wins / decisive
     assert 0.35 < share < 0.65, (
         f"black won {share:.0%} of decisive games under random play; "
-        "a large imbalance suggests the colours are handled asymmetrically"
+        "a large imbalance suggests the colors are handled asymmetrically"
     )

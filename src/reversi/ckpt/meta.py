@@ -30,7 +30,7 @@ from reversi.errors import CheckpointError
 __all__ = ["FORMAT_VERSION", "CheckpointMeta", "checkpoint_name", "sidecar_for"]
 
 # 0 was day 5's weights-only stub. 1 is the first format that can be resumed
-# from: it carries optimiser state, RNG state, and lineage.
+# from: it carries optimizer state, RNG state, and lineage.
 FORMAT_VERSION = 1
 
 

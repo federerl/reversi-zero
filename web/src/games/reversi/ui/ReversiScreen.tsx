@@ -122,16 +122,16 @@ export function ReversiScreen() {
   // Load the chosen opponent. Switching generation is a download the first
   // time and free after, because the browser caches it.
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     setLoading(true);
 
     engineRef.current
       ?.useModel(game.modelId)
       .then(() => {
-        if (!cancelled) setLoading(false);
+        if (!canceled) setLoading(false);
       })
       .catch((error: unknown) => {
-        if (cancelled) return;
+        if (canceled) return;
         setLoading(false);
         dispatch({
           type: "error",
@@ -140,7 +140,7 @@ export function ReversiScreen() {
       });
 
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [game.modelId]);
 
@@ -159,7 +159,7 @@ export function ReversiScreen() {
   // If it also depended on it, React would tear the effect down and run its
   // cleanup -- aborting the search that had just started -- then re-run the body,
   // which would bail out because `thinking` was now true. The agent would sit at
-  // "Thinking…" forever, having cancelled itself.
+  // "Thinking…" forever, having canceled itself.
   //
   // What the effect keys on instead is the thing that genuinely identifies a
   // search: this position, this opponent, this budget.
@@ -264,15 +264,15 @@ export function ReversiScreen() {
 
   // Whose plate goes above the board: the opponent's, as across a real table.
   const humanIsBlack = game.humanColor === BLACK;
-  const plateFor = (colour: Player) => {
-    const isHuman = colour === game.humanColor;
+  const plateFor = (color: Player) => {
+    const isHuman = color === game.humanColor;
     return (
       <PlayerPlate
-        colour={colour === BLACK ? "black" : "white"}
+        color={color === BLACK ? "black" : "white"}
         name={isHuman ? "You" : levelName}
         detail={isHuman ? undefined : rung.word}
-        count={colour === BLACK ? black : white}
-        active={live && !terminal && state.toMove === colour}
+        count={color === BLACK ? black : white}
+        active={live && !terminal && state.toMove === color}
         thinking={!isHuman && (game.thinking || loading)}
       />
     );

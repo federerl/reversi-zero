@@ -4,14 +4,14 @@ An AlphaZero-style **Othello** system with self-play training, PUCT MCTS, calibr
 levels, and an interactive web app.
 
 > **Othello or Reversi?** The same game. Reversi is the older name; Othello is the 1971 version
-> that fixed the board at 8×8 and the opening at four discs crossed in the centre, which is what
+> that fixed the board at 8×8 and the opening at four discs crossed in the center, which is what
 > this implements. The game is called Othello anywhere a player or a reader meets it. `Reversi`
 > stays as the identifier — the package, the module paths, the model filenames, the `/reversi/`
 > route and the *Reversi Zero* name — because those are addresses rather than descriptions, and
 > renaming them would orphan a published model release whose filenames carry their own
 > provenance.
 
-The agent starts from randomly initialised weights and learns **only** from self-play — no human
+The agent starts from randomly initialized weights and learns **only** from self-play — no human
 games, no opening books, no hand-written evaluation. The point of the project is not just that it
 learns, but that the claim is *measured*: playing strength is established by tournaments with
 confidence intervals and Bradley–Terry ratings, never by pointing at a training-loss curve.
@@ -35,7 +35,7 @@ confidence intervals and Bradley–Terry ratings, never by pointing at a trainin
 > **Both dials are measured.** Six levels, every adjacent pair separated: random at 0, a
 > disc-counting rule at +396, then generations 5, 15, 35 and 120 at +516, +722, +862 and +1004.
 > Four generations published out of eight rated, because those four are the ones whose intervals do
-> not overlap their neighbours — a level you cannot tell from the one below is not a level.
+> not overlap their neighbors — a level you cannot tell from the one below is not a level.
 >
 > The four thinking times are measured separately, on the shipped network: Casual, Club, Strong and
 > Max rate **+544, +821, +1186 and +1381** over 21 pairings of 300 games — gaps of +277, +365 and
@@ -133,7 +133,7 @@ level 2 (+396), then four checkpoints from the self-play run — generation 5 (+
 level in the right place with no code change.
 
 Eight generations were rated and four are published. The other four — 20, 65, 100 and 114 — have
-intervals that overlap a neighbour, and a level you cannot tell apart from the one below makes the
+intervals that overlap a neighbor, and a level you cannot tell apart from the one below makes the
 whole ladder feel arbitrary. Rating more than you ship and letting the fit choose is the rule.
 
 Levels 1 and 2 are not the network, and that is not a shortcut. Generation 5 already rates above the
@@ -204,7 +204,7 @@ runs/<run_id>/
 
 `run_id` is `{timestamp}-{profile}-{git_short}-s{seed}`. A run that cannot write these does not start.
 
-Each generation also writes `checkpoints/gen_NNNNN.pt` (weights, optimiser state, RNG state) beside
+Each generation also writes `checkpoints/gen_NNNNN.pt` (weights, optimizer state, RNG state) beside
 `gen_NNNNN.json` — the same metadata as plain text, plus the checkpoint's SHA-256. Resume walks
 backwards from the newest generation until it finds one whose checksum still matches, so a process
 killed partway through a write falls back one generation rather than loading a torn file. See
@@ -266,12 +266,12 @@ to 1.00 while the line against Greedy falls from 0.90 to 0.63; the two cross aro
 
 *The crossing lines are that second limitation, drawn. As the agent got better against the searcher
 that plays well, it got **worse** against the one that plays badly — self-play stops producing the
-strange positions Greedy walks into, so the agent stops practising them. Shaded bands are 95% Wilson
+strange positions Greedy walks into, so the agent stops practicing them. Shaded bands are 95% Wilson
 intervals; they are wide because each point is 30 games.*
 
 <details><summary>4×4 pipeline validation (a fixture, not a result)</summary>
 
-| | score over 200 colour-balanced games |
+| | score over 200 color-balanced games |
 |---|---|
 | 4×4 agent vs Random | **97.2%** |
 | 4×4 agent vs Greedy | **93.2%** |
@@ -287,7 +287,7 @@ plays every possible game to the end and asks who wins.
 ## The training loop
 
 One generation: freeze the network, play a batch of games against itself, write those positions to a
-shard, then take a few hundred optimisation steps sampling from a sliding window of recent games.
+shard, then take a few hundred optimization steps sampling from a sliding window of recent games.
 
 Two things the network learns from each position: what the search concluded (its visit distribution
 over the legal moves), and how the game actually ended, seen from the point of view of whoever was to
@@ -304,7 +304,7 @@ around 8 minutes on CPU.
 squared error drops sharply to 0.63 by generation 10, then drifts slowly back up to
 0.66.](docs/figures/losses.png)
 
-*Included as a diagnostic, and labelled as one on the figure itself. A falling policy loss means the
+*Included as a diagnostic, and labeled as one on the figure itself. A falling policy loss means the
 network is getting better at predicting what its own search will conclude — which is not the same
 thing as playing better, and the arena above is what answers that. The value loss falling and then
 drifting back up is expected rather than a bug: as play improves, games get closer, so guessing the
@@ -326,7 +326,7 @@ positions/s at batch 1 versus 26,328 at batch 48, on the same card. It was never
 the GPU was being starved.
 
 `bench/selfplay_bench.py` produces these numbers, and `bench/results/` holds them. Nothing in this
-repo is optimised without a before/after measurement to point at.
+repo is optimized without a before/after measurement to point at.
 
 ![Self-play time per generation over 60 generations, holding between roughly 8.7 and 10
 minutes.](docs/figures/throughput.png)

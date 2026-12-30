@@ -149,7 +149,7 @@ test("every opening move's exact result is available once it is over", async ({ 
   await expect(rows.filter({ hasText: "best" }).first()).toBeVisible();
 });
 
-test("a restarted puzzle still gets answered, and on the same colour", async ({ page }) => {
+test("a restarted puzzle still gets answered, and on the same color", async ({ page }) => {
   // Two halves of one bug, both about a restart.
   //
   // The page keys an outstanding search on the position it asked about. Replaying
@@ -162,13 +162,13 @@ test("a restarted puzzle still gets answered, and on the same colour", async ({ 
   // The other half was worse and is pinned by a unit test rather than here: a
   // reply still in flight when the restart happened was applied to the restarted
   // board, as the opponent's move on the player's turn, which flipped the side to
-  // move and left the player on the colour the puzzle said they were not. The
+  // move and left the player on the color the puzzle said they were not. The
   // race needs the reply to land after the restart, and the browser will not
   // reliably lose it -- the search runs in a worker, which CPU throttling does not
   // slow -- so `puzzles.test.ts` drives the reducer straight at that sequence.
   const status = page.getByRole("status");
-  const colour = ((await status.innerText()).match(/You are (black|white)/) ?? [])[1];
-  expect(colour).toBeDefined();
+  const color = ((await status.innerText()).match(/You are (black|white)/) ?? [])[1];
+  expect(color).toBeDefined();
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const offered = await playableSquares(page);
@@ -181,7 +181,7 @@ test("a restarted puzzle still gets answered, and on the same colour", async ({ 
       .toBeGreaterThan(0);
 
     await page.getByRole("button", { name: "Start again" }).click();
-    await expect(status).toContainText(`You are ${colour}`);
+    await expect(status).toContainText(`You are ${color}`);
   }
 });
 

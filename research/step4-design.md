@@ -28,7 +28,7 @@ The Step 2 probe names two positions in a wipeout: **P**, where the network hold
 - **At C with the network to move**, in the self-play games, the wiping child is finished and backs up +1 from its first visit; the check makes the first visit certain, nothing more. These positions are rare either way.
 - **At every other node**, the same rule: where a move ends the game, its exact result enters the search one ply earlier than the plain search would reach it.
 
-The net effect on the data: the network is wiped out far less often in the external games (Step 3b's rate was 6.0% and 6.9% of them); the thousands of rows at P-like positions carry policy targets that avoid the fatal move; and the value-only rows at C, which carried the lesson in Step 3b (77 and 83 of them against about 150 that said the opposite and four thousand look-alikes one ply up), become fewer still. The value target is unchanged, the check adds no rows, and no position is labelled by the check itself.
+The net effect on the data: the network is wiped out far less often in the external games (Step 3b's rate was 6.0% and 6.9% of them); the thousands of rows at P-like positions carry policy targets that avoid the fatal move; and the value-only rows at C, which carried the lesson in Step 3b (77 and 83 of them against about 150 that said the opposite and four thousand look-alikes one ply up), become fewer still. The value target is unchanged, the check adds no rows, and no position is labeled by the check itself.
 
 That is why the prediction for the value head is a null: its lesson rows go down, not up. What the check adds is on the policy side, and in quantity: a few thousand rows per run where the target at a low-disc position avoids the move that allows a wipeout. Whether the policy head can turn those into a rule, "when holding few discs, do not play the move after which one reply takes everything", when the rule turns on one specific reply and not on anything visible in the board's features, is the open question. The value head failed the same kind of question in Step 3b; the policy head has more rows to work with here than the value head ever had.
 
@@ -43,7 +43,7 @@ The two configs differ in one key, `mcts.terminal_check`. Everything else is the
 
 ## 5. Evaluation
 
-The frozen Step 1 protocol on the frozen roster, exactly as for Step 3: 200 games per pairing, 100 seeded openings in both colours, 50 simulations, no exploration noise, seed 20261025, all thirteen scorecard rows.
+The frozen Step 1 protocol on the frozen roster, exactly as for Step 3: 200 games per pairing, 100 seeded openings in both colors, 50 simulations, no exploration noise, seed 20261025, all thirteen scorecard rows.
 
 The scorecard is measured **with the plain search**. `SearchConfig.for_evaluation` leaves the check off whatever the run's YAML says, so the arena plays the trained weights without it; that is the transfer question, whether the plain search now escapes on its own. One extra column, B-both-tc seed 1 with the check on at evaluation, on the Greedy and random-playout rows only, confirms the check still adds what it added on the control.
 

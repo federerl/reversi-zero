@@ -2,7 +2,7 @@
 
 The frozen protocol (``research/eval-protocol-frozen.json``) names four things
 to read from the pilot, all decided before it was played: the score and
-interval of every pairing, every pairing split by colour, the number of
+interval of every pairing, every pairing split by color, the number of
 wipeouts, and the two one-variable comparisons between the checkpoints. This
 script prints exactly those, as Markdown tables.
 
@@ -14,7 +14,7 @@ Usage::
 Terms. A *wipeout* is a game that ends with one side holding no discs at all.
 A game's *length* here is the number of moves after the seeded opening, passes
 not counted; a game that fills the board is 56 moves long after a 4-ply
-opening. The *colour difference* of a pairing is the first agent's score with
+opening. The *color difference* of a pairing is the first agent's score with
 black minus its score with white. The two games of an opening pair share a
 position, so they are resampled together when putting an interval on that
 difference: drawing pairs with replacement many times and reading off the
@@ -72,7 +72,7 @@ def load_games(path: Path) -> list[Game]:
     return games
 
 
-def colour_difference(games: list[Game], rng: np.random.Generator) -> tuple[float, float, float]:
+def color_difference(games: list[Game], rng: np.random.Generator) -> tuple[float, float, float]:
     """Mean of (score as black minus score as white) over opening pairs, with a bootstrap interval.
 
     The two games of a pair share an opening, so pairs are what gets resampled.
@@ -124,7 +124,7 @@ def main(report_path: Path, games_dir: Path) -> int:
     print("|---|---:|---|---:|---:|---|---|")
     for (a, b), row in matchups.items():
         played = games[(a, b)]
-        point, low, high = colour_difference(played, rng)
+        point, low, high = color_difference(played, rng)
         wiped_a = sum(g.a_wiped_out for g in played)
         wiped_b = sum(g.wipeout and not g.a_wiped_out for g in played)
         print(
@@ -152,7 +152,7 @@ def main(report_path: Path, games_dir: Path) -> int:
             print(f"| {net} | {opponent} | {len(losses)} | {len(wiped)} | {when} | {long} |")
     print()
 
-    print("## Wipeouts by the colour of the side wiped out")
+    print("## Wipeouts by the color of the side wiped out")
     print()
     print(
         "| pairing | first agent wiped out as black | as white "

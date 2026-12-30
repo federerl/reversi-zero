@@ -236,7 +236,7 @@ class ReplayBuffer:
         Capping is not as simple as clipping the shares and renormalising: after
         a clip, renormalising scales everything back up, which pushes the clipped
         generation straight over the line again. A generation with ten times the
-        positions of its neighbours still ended up supplying 85% of every batch
+        positions of its neighbors still ended up supplying 85% of every batch
         that way.
 
         So instead the over-cap generations are *fixed* at the cap, and the

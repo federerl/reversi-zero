@@ -93,7 +93,7 @@ class TestDispersion:
     def test_the_unit_is_the_pair_not_the_game(self) -> None:
         """The chance baseline comes from the pairs, and it must.
 
-        Each opening is played twice with the colours swapped, so the two games
+        Each opening is played twice with the colors swapped, so the two games
         of a pair are anti-correlated. Estimating the baseline from games instead
         would understate the chance variance and manufacture overdispersion out
         of the protocol -- so `expected_variance` has to be the pair variance

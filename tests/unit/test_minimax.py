@@ -65,21 +65,21 @@ def test_corners_are_worth_far_more_than_anything_else() -> None:
     assert max(values) == CORNER
 
 
-def test_the_squares_next_to_corners_are_penalised() -> None:
+def test_the_squares_next_to_corners_are_penalized() -> None:
     """Playing an X-square is usually how you hand over the corner beside it.
 
     This is the piece of Othello knowledge the trained agent has to discover for
     itself -- nothing in the training signal mentions corners.
     """
     values = square_values(8)
-    assert values[9] == X_SQUARE  # diagonal neighbour of the top-left corner
+    assert values[9] == X_SQUARE  # diagonal neighbor of the top-left corner
     assert values[9] < 0
     assert values[1] < 0  # C-square, along the edge
     assert values[9] < values[1], "the diagonal square is the worse trap"
 
 
 def test_the_middle_is_priced_as_a_liability_early() -> None:
-    """Counter-intuitive and deliberate: early discs in the centre cost mobility."""
+    """Counter-intuitive and deliberate: early discs in the center cost mobility."""
     values = square_values(8)
     assert values[27] < 0  # a central square
     assert values[0] > values[27]
@@ -274,7 +274,7 @@ def test_looking_further_ahead_plays_better() -> None:
 @pytest.mark.slow
 @pytest.mark.timeout(1800)
 def test_the_baseline_beats_greedy_convincingly() -> None:
-    """Criterion T26: >= 80% over 200 colour-balanced games.
+    """Criterion T26: >= 80% over 200 color-balanced games.
 
     Measured at 98.3% over 60 games while it was being written; 200 games is the
     number the plan asks for, and it takes several minutes.

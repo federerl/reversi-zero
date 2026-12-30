@@ -28,7 +28,7 @@ import {
   describeOutcome,
   newSession,
   playableSquares,
-  playerColour,
+  playerColor,
   reduce,
   solvedInStage,
   type Outcome,
@@ -188,7 +188,7 @@ describe("playing a puzzle out", () => {
     const puzzle = puzzlesInStage(firstStage)[0]!;
     const session = sessionIn(firstStage);
     expect(boardOf(session, puzzle)).toEqual(puzzle.state);
-    expect(playerColour(puzzle)).toBe(puzzle.state.toMove);
+    expect(playerColor(puzzle)).toBe(puzzle.state.toMove);
     expect(accepting(session, puzzle)).toBe(true);
     expect(currentPuzzle(session, puzzlesInStage(firstStage))).toBe(puzzle);
   });
@@ -223,7 +223,7 @@ describe("playing a puzzle out", () => {
     for (let guard = 0; guard < 80; guard += 1) {
       const state = boardOf(session, puzzle);
       if (isTerminal(state)) break;
-      if (state.toMove === playerColour(puzzle)) {
+      if (state.toMove === playerColor(puzzle)) {
         const options = playableSquares(state);
         const move = options.length > 0 ? options[0]! : passAction(state.size);
         session = step(session, { type: "play", action: move });
@@ -280,16 +280,16 @@ describe("playing a puzzle out", () => {
   });
 
   it("refuses a reply that arrives after the puzzle was restarted", () => {
-    // The bug this exists to stop, and it changed the colour you played as.
+    // The bug this exists to stop, and it changed the color you played as.
     //
     // Start a move, hit "Start again" before the search comes back, and the
     // reply lands on the restarted board. It was only checked for legality, so
     // if it happened to be legal from the puzzle position too it was applied --
     // as the *opponent's* move, from a position where it was the player's turn.
     // That flipped the side to move, and from then on the player was playing the
-    // other colour in a puzzle that had told them which one they were.
+    // other color in a puzzle that had told them which one they were.
     const puzzle = puzzlesInStage(firstStage)[0]!;
-    const mine = playerColour(puzzle);
+    const mine = playerColor(puzzle);
 
     let session = step(sessionIn(firstStage), {
       type: "play",
@@ -357,7 +357,7 @@ describe("explaining how it ended", () => {
     for (let ply = 0; ply < 80; ply += 1) {
       const state = boardOf(session, puzzle);
       if (isTerminal(state)) break;
-      if (state.toMove === playerColour(puzzle)) {
+      if (state.toMove === playerColor(puzzle)) {
         const options = playableSquares(state);
         const move = options.length === 0 ? passAction(state.size) : choose(state, ply);
         session = reduce(session, { type: "play", action: move }, inStage);

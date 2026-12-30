@@ -28,7 +28,7 @@ The candidates first considered for the held-out set do not clear the bar, becau
 | Noisy Greedy | Greedy with randomness added |
 | Minimax at another depth | The same table, searched deeper or shallower |
 
-An agent that has learned to beat Minimax-d4 has learned to beat that table. Winning against the table's parts, or against the same table searched to depth 6, shows the same thing again. These candidates are kept only as *seen-family* controls, never as held-out opponents. This is a rule about where an opponent's judgement comes from, and it is decided by construction; the measured check in section 5 is a second filter that catches near-copies, not a replacement for it.
+An agent that has learned to beat Minimax-d4 has learned to beat that table. Winning against the table's parts, or against the same table searched to depth 6, shows the same thing again. These candidates are kept only as *seen-family* controls, never as held-out opponents. This is a rule about where an opponent's judgment comes from, and it is decided by construction; the measured check in section 5 is a second filter that catches near-copies, not a replacement for it.
 
 ## 3. The sources available in Othello
 
@@ -39,7 +39,7 @@ An agent that has learned to beat Minimax-d4 has learned to beat that table. Win
 | Learned from recorded games | Edax 4.6; Egaroucid (an independent open-source engine, GPL-3, whose author reports about 58% against Edax 4.4); n-tuple networks trained by temporal-difference learning or coevolution on Othello, with published weights | Not seen by Group B. Edax levels are one engine with different search settings; Egaroucid is a second, independently written engine with its own evaluation |
 | Learned by self-play | Reversi-Zero checkpoints from other generations or other training runs; other AlphaZero-style Othello reimplementations | Same source as the agent itself. Useful for checking that strength has not dropped, not for testing transfer |
 | Human play | The WTHOR database (French Othello federation tournament games, 1977 to date). A small policy network trained to predict the human move gives a human-imitation opponent | Entirely different source, and the kind of real-world strategy distribution Czarnecki et al. (2020) describe. Availability of the raw files is unconfirmed |
-| Trained to beat this agent | An adversarial policy trained against a frozen checkpoint, as in Wang et al. (2023) | Measures exploitability rather than transfer. It is the direct analogue of the Go experiments and belongs in Phase 2 |
+| Trained to beat this agent | An adversarial policy trained against a frozen checkpoint, as in Wang et al. (2023) | Measures exploitability rather than transfer. It is the direct analog of the Go experiments and belongs in Phase 2 |
 
 ## 4. The held-out roster
 
@@ -97,7 +97,7 @@ Three things the table says beyond the verdicts:
 
 ## 6. Scorecard
 
-Reported for every training group, with the same colour-swapped opening pairs and the same agent-side MCTS budget as Step 1:
+Reported for every training group, with the same color-swapped opening pairs and the same agent-side MCTS budget as Step 1:
 
 - **Primary:** the score against each held-out opponent, one row per opponent, with a paired uncertainty interval. There is no single aggregate held-out number; an average can hide a regression against one opponent behind a gain against another.
 - **Retention:** the score against opponent 3 and against the strongest Edax level the agent can meaningfully be measured on. A group whose held-out scores rise while retention falls has traded general strength for a narrower one, and that is reported as such.
@@ -107,12 +107,12 @@ Reported for every training group, with the same colour-swapped opening pairs an
 
 Nothing in this document changes the protocol audit, the paired reproduction pilot, or the failure analysis. Those use Greedy, Minimax-d4, Random, and Edax as a reference evaluator, exactly as the proposal states. The only constraints this document adds are timing ones:
 
-- The roster and the similarity check are finalised before any mixed-opponent training starts.
+- The roster and the similarity check are finalized before any mixed-opponent training starts.
 - New opponents (the random-rollout MCTS, any imported engine) may be implemented at any time, but their results must not be used to choose training settings.
 
 ## 8. The playout budget for opponent 2
 
-The roster asks for a playout budget at which the knowledge-free search "scores roughly even against Minimax-d4", so that it tests the networks at about the strength of a training opponent while judging positions in a way no training opponent does. [`scripts/calibrate_rollout.py`](../scripts/calibrate_rollout.py) played each budget against Minimax-d4 and, for context, against Greedy: 100 games per match, 50 seeded 4-ply openings each played with both colours, seed 20261028, one process per match on the cluster's CPU partition. Report: [`results/step2/rollout-calibration.json`](results/step2/rollout-calibration.json).
+The roster asks for a playout budget at which the knowledge-free search "scores roughly even against Minimax-d4", so that it tests the networks at about the strength of a training opponent while judging positions in a way no training opponent does. [`scripts/calibrate_rollout.py`](../scripts/calibrate_rollout.py) played each budget against Minimax-d4 and, for context, against Greedy: 100 games per match, 50 seeded 4-ply openings each played with both colors, seed 20261028, one process per match on the cluster's CPU partition. Report: [`results/step2/rollout-calibration.json`](results/step2/rollout-calibration.json).
 
 | playouts per move | vs Minimax-d4 [95%] | vs Greedy [95%] | seconds per game, one core |
 |---:|---|---|---:|
@@ -121,7 +121,7 @@ The roster asks for a playout budget at which the knowledge-free search "scores 
 | **3,000** | **47.5% [38.0%, 57.2%]** | 100% [96.3%, 100%] | 134 |
 | 8,000 | 51.0% [41.3%, 60.6%] | 100% [96.3%, 100%] | 325 |
 
-**The budget is 3,000 playouts per move: `rollout-r3000`.** Its interval against Minimax-d4 is centred on even. A thousand playouts is clearly short of it, and a search that already beats Greedy in every game at 250 playouts is not a Greedy-like opponent, whatever its slight lean in the similarity check. The cost is about two and a quarter minutes a game on one cluster core, so a 200-game pairing is one core for seven or eight hours, which the evaluation runs as one job among many. The 8,000-playout row shows the shape of the curve: it gains three or four points over 3,000 against Minimax-d4 at two and a half times the cost, with the two intervals almost entirely overlapping, so the curve is flat by 3,000 and the cheaper budget is the right one.
+**The budget is 3,000 playouts per move: `rollout-r3000`.** Its interval against Minimax-d4 is centered on even. A thousand playouts is clearly short of it, and a search that already beats Greedy in every game at 250 playouts is not a Greedy-like opponent, whatever its slight lean in the similarity check. The cost is about two and a quarter minutes a game on one cluster core, so a 200-game pairing is one core for seven or eight hours, which the evaluation runs as one job among many. The 8,000-playout row shows the shape of the curve: it gains three or four points over 3,000 against Minimax-d4 at two and a half times the cost, with the two intervals almost entirely overlapping, so the curve is flat by 3,000 and the cheaper budget is the right one.
 
 Two things worth knowing about this opponent. It plays a perfect-information search with a noisy leaf estimate, so unlike Greedy and Minimax it is not deterministic: the same position can get a different move on a different seed, and every match seeds it from the game index, as the arena seeds Greedy's tie-breaks. And its strength comes entirely from search depth over random play, so it is at its weakest early, where playouts from a near-empty board say little, and at its strongest late, where a few thousand playouts cover most of what can happen. That is the opposite profile from Minimax-d4, which plays the opening well and stops four plies short of the end.
 

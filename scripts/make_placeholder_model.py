@@ -5,7 +5,7 @@ not in the repository -- but the browser tests still need *a* network at the URL
 the manifest names, or the page cannot finish loading and every one of them
 fails for a reason that has nothing to do with the change being tested.
 
-So this writes a randomly initialised network of the right architecture. It
+So this writes a randomly initialized network of the right architecture. It
 plays badly, which does not matter: these tests check that a move can be made,
 that the board advances, that a game reaches an end. None of them assert
 anything about strength, and none of them could -- an untrained agent has none.
