@@ -1,8 +1,8 @@
 # Reversi-Zero Research
 
-**Working topic:** Investigating Opponent-Specific Weaknesses in AlphaZero-Style Reversi Agents.
+**Topic:** Tactical blind spots in self-play game agents: where they live and what removes them. The case studied is a one-move weakness of an AlphaZero-style Othello agent.
 
-**Status:** Advisor-supported experiment planning, updated after October 22 discussion on unseen-opponent generalization and Edax training.
+**Status:** Steps 0 to 8 complete (eleven experiments, October 22 to November 9, 2026); the Phase 1 report is being written to the [outline](phase1-report-outline.md) from the [contribution page](contribution.md); Phase 2 (a second knowledge-free opponent, a second tactic or game) follows the report.
 
 - **[Updated experiment design and October 22 advisor feedback](experiment-design-proposal-2026-10.md)** — controlled anomaly replication, held-out opponent generalization, Edax integration and level semantics
 - [Held-out opponent roster for the opponent-diversity experiment](held-out-opponents.md) — which opponents count as unseen, the similarity check as run, and the frozen roster
@@ -34,10 +34,10 @@
 - **[What this study contributes](contribution.md)** — the claim in one sentence after Step 8: the value head cannot carry a one-move tactic by any of three routes, the policy head carries what it is shown when given a target where the search reads, the family first and the knowledge-free opponent once the signal is doubled, by more positions or by a weight on the same ones, at a cost only when the signal is bought with games, up to a weight of 8 at which the family keeps falling and the knowledge-free row does not, and an exact check carries the rule for nothing; tactical versus strategic weaknesses as a horizon of exact calculation, with the Go cyclic attack placed on it, and what would strengthen the claim
 - **[Phase 1 report outline](phase1-report-outline.md)** — the sections, tables and figures of the report after Step 8: five results sections (reproduction, mechanism, the three routes into the value head, the exact check and its budget curve, the policy route), where each number comes from, and the writing order
 
-## Research framing
+## What the study found
 
-Existing evaluations suggest that performance against Greedy and depth-4 Minimax can differ unexpectedly even when overall strength rises. The historical results motivate investigation, but **do not yet prove** that self-play distribution shift causes the behavior or that the pattern generalizes.
+An agent that beats a depth-4 minimax search 96% of the time loses a third of its games to a one-ply greedy player, and every one of those losses is a wipeout: the agent is left with no discs. The loss is a one-move tactic. The value head rates a one-disc position as a near-certain win because self-play taught it so: that position is usually a strong one, and the exception, one reply that takes every disc, is outnumbered in the training data by thousands of look-alike positions that say the opposite. Three ways of training the value head on it (Steps 3, 3b, 4) failed, each with the reason counted in the training rows. One exact rule in the search, a one-move look-ahead for a game-ending reply (Step 3c), removes 82 to 88% of the losses on every checkpoint for nothing, and sixteen times the search budget does not reach it. The policy head can be taught part of the lesson, by a search target at the position the search reads (Steps 5 to 8), in proportion to the weight of that signal and no further than the positions it is shown. The claim, what is and is not new in it, and the tactical-versus-strategic framing are on the [contribution page](contribution.md).
 
-First establish a reproducible, controlled baseline (paired colors/openings, game counts, MCTS budget, reference opponents), then examine failure modes. The advisor-requested next direction is a conditional opponent-diversity comparison: train against Greedy/Minimax or Edax, and evaluate on *unseen* strategies while accounting for compute. Edax levels are search-depth/selectivity configurations of the same engine, not independent neural-network versions.
+Every experiment was run under one frozen evaluation protocol audited before any run, against a held-out roster with a written admission rule, with its predictions committed before its runs; the failures are reported as failures.
 
 This directory is for research plans, reading notes, and future study results; existing benchmark claims and run details remain in [docs/experiments.md](../docs/experiments.md).
